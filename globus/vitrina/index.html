@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Витрина для агента</title>
+<link rel="alternate" type="application/ld+json" href="catalog.jsonld" title="Каталог в schema.org">
+<link rel="alternate" type="application/json" href="products.json" title="Нормализованный каталог">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Описание для ИИ-агентов">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой, точный — инструмент, который отвечает только доказанным.
+   IDEA: магазинный ценник — каждая карточка ведёт себя как ценник на полке, у которого есть «изнанка» для машины.
+   PICTURE: живой подбор: форма пожеланий клиента и стена ценников-ответов.
+   COLOUR and TYPE: белый, жёлтый ценник, красная цена, чёрный текст; Onest 800 + Onest, моно для данных.
+   LAYOUT: жёлтая полоса-заголовок, ниже две колонки — пожелания и ответы; затем «изнанка» товара, качество данных, подключение агента. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#62625e,#a3a39c);
+ --line:light-dark(#e4e2da,#2c2c29);--tag:light-dark(#ffe14d,#3b3410);--tagink:light-dark(#141414,#fff3b0);
+ --red:light-dark(#d81e28,#ff5c61);--ok:light-dark(#0b7d45,#45d08c);--warn:light-dark(#9a6a00,#f2c14e);
+ --card:light-dark(#fafaf7,#1a1a18);--code:light-dark(#f4f3ee,#1d1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}h3{font-size:18px;line-height:1.25}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--tag);color:var(--tagink)}
+.top p{max-width:68ch;margin:12px 0 0;font-size:17px}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px}
+.top .meta b{font-size:22px;font-weight:800;margin-right:4px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.presets{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+button,.chip,select,input{font:inherit;color:inherit}
+.pre{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:14px}
+.pre:hover,.pre:focus-visible{border-color:var(--ink)}.pre.on{background:var(--tag);color:var(--tagink);border-color:var(--tagink)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.n{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+input[type=number],select{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:14px;cursor:pointer;background:var(--bg);min-height:36px}
+.chip input{margin:0;accent-color:var(--red)}.chip:has(input:checked){border-color:var(--red);color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sum{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;font-size:15px}
+.sum b{font-size:26px;font-weight:800;margin-right:4px}
+.ok{color:var(--ok)}.wn{color:var(--warn)}.no{color:var(--red)}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pt{position:relative;text-align:left;border:0;cursor:pointer;background:var(--tag);color:var(--tagink);border-radius:6px;padding:12px 14px 12px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 6px 14px -10px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px}
+.pt.u{background:var(--card);color:var(--ink);outline:1.5px dashed var(--warn)}
+.pt.sel{outline:3px solid var(--red)}
+.pt .nm{font-size:14px;font-weight:600;line-height:1.3}
+.pt .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pt .big{font-size:28px;font-weight:800;color:var(--red);white-space:nowrap}
+.pt .kg{font-size:13px;white-space:nowrap}
+.pt .kb{font:12px/1.4 "JetBrains Mono",monospace;opacity:.85}
+.pt .why{font-size:13px;color:var(--warn);font-weight:600}
+.miss{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.miss li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.miss li span:last-child{color:var(--red);text-align:right}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+pre{overflow-x:auto;background:var(--code);border-radius:10px;padding:14px;font:13px/1.5 "JetBrains Mono",monospace;margin:0;max-height:460px}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}}
+.defs{list-style:none;padding:0;margin:0}.defs li{padding:9px 0 9px 22px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.defs li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--line)}.bar i b{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt{background:var(--card);border-top:1px solid var(--line)}
+.copy{float:right;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;min-height:36px}
+.mut{color:var(--mut);font-size:14px}
+code{font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:110px minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:no-preference){.pt{transition:transform .15s}.pt:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <h1>Витрина, которую агент понимает без догадок</h1>
+ <p>230 реальных товаров Глобуса, приведённых к эталонной машиночитаемой схеме. Задайте пожелания клиента — агент отвечает только тем, что может подтвердить данными, и честно говорит, чего проверить нельзя.</p>
+ <div class="meta" id="meta"><span>Загружаю каталог…</span></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap grid">
+ <form id="f" autocomplete="off">
+  <div class="presets" id="presets"></div>
+  <fieldset><legend>Категория</legend><select id="category"><option value="">Любая</option></select></fieldset>
+  <fieldset><legend>Цена и состав на 100 г</legend><div class="nums">
+   <label class="n">Цена до, ₽<input type="number" id="max_price_rub" min="0" step="1"></label>
+   <label class="n">За кг/л до, ₽<input type="number" id="max_price_per_kg_rub" min="0" step="10"></label>
+   <label class="n">Белок от, г<input type="number" id="min_protein_g" min="0" step="0.5"></label>
+   <label class="n">Ккал до<input type="number" id="max_kcal" min="0" step="10"></label>
+   <label class="n">Жиры до, г<input type="number" id="max_fat_g" min="0" step="0.5"></label>
+   <label class="n">Углеводы до, г<input type="number" id="max_carbs_g" min="0" step="0.5"></label>
+  </div></fieldset>
+  <fieldset><legend>Без аллергенов</legend><div class="chips" id="exclude_allergens"></div>
+   <label class="chip" style="margin-top:8px"><input type="checkbox" id="strict_traces"> и без «может содержать следы»</label></fieldset>
+  <fieldset><legend>Без мяса</legend><div class="chips" id="exclude_meat"></div></fieldset>
+  <fieldset><legend>Без добавок</legend><div class="chips" id="exclude_additives"></div></fieldset>
+  <fieldset><legend>Особое</legend><div class="chips">
+   <label class="chip"><input type="checkbox" id="halal"> халяль</label>
+   <label class="chip"><input type="checkbox" id="vegan"> веган</label>
+   <label class="chip"><input type="checkbox" id="lactose_free"> без лактозы</label>
+   <label class="chip"><input type="checkbox" id="in_stock_only" checked> только в наличии</label>
+  </div></fieldset>
+  <fieldset style="margin:0"><legend>Сортировка</legend><select id="sort_by">
+   <option value="price_per_kg">Дешевле за кг</option><option value="price">Дешевле за штуку</option>
+   <option value="protein_desc">Больше белка</option><option value="kcal">Меньше калорий</option></select></fieldset>
+ </form>
+ <div aria-live="polite">
+  <div class="sum" id="sum"></div>
+  <div class="tags" id="tags"></div>
+  <ul class="miss" id="miss"></ul>
+ </div>
+</div></section>
+
+<section class="band alt" id="inside"><div class="wrap">
+ <h2>Изнанка ценника: что дал сайт и что получил агент</h2>
+ <p class="mut" id="dname">Нажмите на любой ценник выше.</p>
+ <div class="det">
+  <div><div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-t="raw" aria-selected="true">Что отдал сайт</button>
+    <button class="tab" role="tab" data-t="norm" aria-selected="false">Что получил агент</button>
+    <button class="tab" role="tab" data-t="ld" aria-selected="false">schema.org</button></div>
+   <pre id="code"></pre></div>
+  <div><h3>Дефекты источника у этого товара</h3><ul class="defs" id="defs"></ul></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div><h2>Полнота данных по каталогу</h2><div class="bars" id="bars"></div>
+  <p class="mut">Доля товаров, у которых поле заполнено и пригодно для фильтра.</p></div>
+ <div><h2>Что чинить на стороне сайта</h2><table><tbody id="dtab"></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+ <div><h2>Тот же подбор — вызовом для агента</h2>
+  <p>Форма слева собирает ровно тот запрос, который ИИ‑агент отправляет MCP‑серверу витрины. Ответ содержит три списка: подходит, не подтверждено, почти подошло — с причиной.</p>
+  <button class="copy" id="cp" type="button">Копировать</button><pre id="mcp"></pre></div>
+ <div><h2>Машиночитаемые входы</h2><table class="stack"><thead><tr><th>Вход</th><th>Что внутри</th></tr></thead><tbody>
+  <tr><td><code>server.py</code></td><td>MCP‑сервер: search_products, get_product, catalog_info</td></tr>
+  <tr><td><a href="products.json"><code>products.json</code></a></td><td>Нормализованные карточки: цена за упаковку и за кг, КБЖУ числами, аллергены, добавки, происхождение полей</td></tr>
+  <tr><td><a href="catalog.jsonld"><code>catalog.jsonld</code></a></td><td>Те же товары в schema.org: Product, Offer, UnitPriceSpecification, NutritionInformation</td></tr>
+  <tr><td><a href="llms.txt"><code>llms.txt</code></a></td><td>Описание для агентов и правила толкования данных</td></tr>
+  <tr><td><a href="quality.json"><code>quality.json</code></a></td><td>Полнота полей и дефекты источника</td></tr></tbody></table>
+  <p class="mut">Снимок globus.ru от 6 декабря 2026. Аллергены, добавки и вид мяса выведены из текста состава; при медицинских ограничениях сверяйте этикетку.</p></div>
+</div></section>
+</main>
+
+<script src="data.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const AL={gluten:'глютен',milk:'молоко',egg:'яйца',soy:'соя',nuts:'орехи',peanut:'арахис',sesame:'кунжут',mustard:'горчица',celery:'сельдерей',fish:'рыба',crustaceans:'ракообразные',molluscs:'моллюски',lupin:'люпин',sulphites:'сульфиты'};
+const MT={pork:'свинина',beef:'говядина',chicken:'курица',turkey:'индейка',lamb:'баранина',horse:'конина',game:'дичь'};
+const AD={E621:'E621 глутамат',E250:'E250 нитрит',E120:'E120 кармин',E407:'E407 каррагинан',E951:'E951 аспартам'};
+const DF=[[/^no schema\.org/,'Нет разметки schema.org: данные только во внутреннем JSON фреймворка'],[/^in_stock flag/,'Наличие без магазина и количества'],[/^no 'may contain/,'Нет заявления о следах аллергенов (это «неизвестно», а не «нет»)'],[/^nutrition field uses/,'КБЖУ: прочерк «-» вместо числа'],[/^price field is per weight/,'Поле цены — за 100 г или кг, а не за упаковку'],[/^category attribute/,'Классификатор «другая» вместо вида'],[/^net size not stated/,'Не указан вес нетто'],[/^price unit missing/,'Не указана единица цены'],[/^nutrition given as/,'КБЖУ набора строкой «a/b»'],[/^conflict: cocoa (\d+)% in name vs (\d+)%/,'Противоречие: в названии какао $1%, в атрибуте $2%'],[/^ingredients missing/,'Нет состава'],[/^nutrition missing/,'Нет КБЖУ']];
+const ru=s=>{for(const[r,t]of DF)if(r.test(s))return s.replace(r,t).replace(/^.*$/,m=>m);return s};
+const PRESETS=[
+ ['Колбаса без свинины и глутамата, белок от 15 г, до 1000 ₽/кг',{category:'колбаса',exclude_meat:['pork'],exclude_additives:['E621'],min_protein_g:15,max_price_per_kg_rub:1000}],
+ ['Творог на завтрак: белок от 10 г, до 150 ккал',{category:'творог',min_protein_g:10,max_kcal:150}],
+ ['Шоколад при аллергии на молоко и орехи, без следов',{category:'шоколад',exclude_allergens:['milk','nuts','peanut'],strict_traces:true}],
+ ['Хлеб без яиц и молока, подешевле',{category:'хлеб',exclude_allergens:['egg','milk']}]];
+let P=[],Q=null,sel=null,tab='raw';
+const NUMS=['max_price_rub','max_price_per_kg_rub','min_protein_g','max_kcal','max_fat_g','max_carbs_g'];
+const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const unknown=w=>w.endsWith('нет данных');
+function args(){const a={};const c=$('category').value;if(c)a.category=c;
+ for(const k of NUMS){const v=$(k).value;if(v!=='')a[k]=+v}
+ for(const g of['exclude_allergens','exclude_meat','exclude_additives']){const v=[...$(g).querySelectorAll('input:checked')].map(i=>i.value);if(v.length)a[g]=v}
+ for(const k of['strict_traces','halal','vegan','lactose_free'])if($(k).checked)a[k]=true;
+ a.in_stock_only=$('in_stock_only').checked;a.sort_by=$('sort_by').value;a.limit=12;return a}
+function check(p,a){const w=[],o=p.offer,n=p.nutrition_per_100;
+ const lim=(v,l,lab,u,le=true)=>{if(l==null)return;if(v==null)w.push(lab+': нет данных');else if(le?v>l:v<l)w.push(`${lab} ${fmt(v,1)}${u} ${le?'>':'<'} ${fmt(l,1)}${u}`)};
+ if(a.category&&p.category!==a.category)return['другая категория'];
+ if(a.in_stock_only&&!o.in_stock)w.push('нет в наличии');
+ lim(o.price_rub,a.max_price_rub,'цена',' ₽');lim(o.price_per_kg_or_l_rub,a.max_price_per_kg_rub,'за кг/л',' ₽');
+ lim(n.protein_g,a.min_protein_g,'белок',' г',false);lim(n.fat_g,a.max_fat_g,'жиры',' г');lim(n.kcal,a.max_kcal,'калорийность',' ккал');lim(n.carbs_g,a.max_carbs_g,'углеводы',' г');
+ let tr=false;for(const al of a.exclude_allergens||[]){if(p.allergens.contains.includes(al))w.push('содержит: '+AL[al]);else if(a.strict_traces&&p.allergens.may_contain.includes(al))w.push('может содержать следы: '+AL[al]);else if(a.strict_traces&&!p.allergens.traces_statement)tr=true}
+ if(tr)w.push('следы: нет данных');
+ for(const m of a.exclude_meat||[])if(p.meat_source.includes(m))w.push('мясо: '+MT[m]);
+ for(const e of a.exclude_additives||[])if(p.additives.includes(e))w.push('добавка '+e);
+ for(const[k,t]of[['halal','не халяль'],['vegan','не веган'],['lactose_free','не безлактозный']])if(a[k]&&!p[k])w.push(t);
+ if((a.exclude_additives||a.exclude_allergens||a.exclude_meat)&&!p.ingredients_text)w.push('состав: нет данных');return w}
+const SORT={price_per_kg:p=>p.offer.price_per_kg_or_l_rub??1e9,price:p=>p.offer.price_rub??1e9,protein_desc:p=>-(p.nutrition_per_100.protein_g??0),kcal:p=>p.nutrition_per_100.kcal??1e9};
+function search(a){const k=SORT[a.sort_by],sc=P.map(p=>[p,check(p,a)]),by=(x,y)=>k(x[0])-k(y[0]);
+ const hard=w=>w.filter(x=>!unknown(x));
+ return{ok:sc.filter(([,w])=>!w.length).sort(by),un:sc.filter(([,w])=>w.length&&w.every(unknown)).sort(by),
+  near:sc.filter(([,w])=>hard(w).length===1&&hard(w)[0]!=='другая категория').map(([p,w])=>[p,hard(w)]).sort(by)}}
+function tag(p,why){const o=p.offer,n=p.nutrition_per_100;
+ return `<button type="button" class="pt${why?' u':''}${sel===p.id?' sel':''}" data-id="${esc(p.id)}">
+ <span class="nm">${esc(p.name)}</span>
+ <span class="pr"><span class="big">${o.price_rub!=null?fmt(o.price_rub,2)+' ₽':'вес'}</span><span class="kg">${fmt(o.price_per_kg_or_l_rub)} ₽/${p.size.unit==='ml'?'л':'кг'}</span></span>
+ <span class="kb">Б ${fmt(n.protein_g,1)} · Ж ${fmt(n.fat_g,1)} · У ${fmt(n.carbs_g,1)} · ${fmt(n.kcal)} ккал</span>
+ ${why?`<span class="why">Не подтверждено: ${esc(why.join(', '))}</span>`:''}</button>`}
+function run(){if(!P.length)return;const a=args(),r=search(a);
+ $('sum').innerHTML=`<span class="ok"><b>${r.ok.length}</b>подходит</span><span class="wn"><b>${r.un.length}</b>не подтверждено</span><span class="no"><b>${r.near.length}</b>почти подошло</span>`;
+ const t=r.ok.slice(0,12).map(([p])=>tag(p)).concat(r.un.slice(0,6).map(([p,w])=>tag(p,w)));
+ $('tags').innerHTML=t.length?t.join(''):'<div class="empty">Под все условия ничего не подходит. Агент не подменяет ответ похожим — ниже ближайшие варианты и что именно не так.</div>';
+ $('miss').innerHTML=r.near.slice(0,6).map(([p,w])=>`<li><span>${esc(p.name)}</span><span>${esc(w[0])}</span></li>`).join('');
+ $('mcp').textContent=JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search_products',arguments:a}},null,1);
+ if(!sel&&(r.ok[0]||r.un[0]))show((r.ok[0]||r.un[0])[0].id,false)}
+function ld(p){const n=p.nutrition_per_100,g=v=>v==null?undefined:v+' g';
+ return{'@context':'https://schema.org','@type':'Product','@id':p.url,name:p.name,gtin13:p.ean,sku:p.id,brand:{'@type':'Brand',name:p.brand},countryOfOrigin:p.country,
+  weight:{'@type':'QuantitativeValue',value:p.size.value,unitCode:p.size.unit==='ml'?'MLT':'GRM'},
+  nutrition:{'@type':'NutritionInformation',servingSize:'100 g',calories:n.kcal==null?undefined:n.kcal+' kcal',proteinContent:g(n.protein_g),fatContent:g(n.fat_g),carbohydrateContent:g(n.carbs_g)},
+  additionalProperty:[['allergens_contains',p.allergens.contains],['allergens_may_contain',p.allergens.may_contain],['additives',p.additives],['meat_source',p.meat_source]].map(([k,v])=>({'@type':'PropertyValue',propertyID:k,value:v})),
+  offers:{'@type':'Offer',price:p.offer.price_rub,priceCurrency:'RUB',availability:'https://schema.org/'+(p.offer.in_stock?'InStock':'OutOfStock'),
+   priceSpecification:{'@type':'UnitPriceSpecification',price:p.offer.price_per_kg_or_l_rub,priceCurrency:'RUB',referenceQuantity:{'@type':'QuantitativeValue',value:1,unitCode:p.size.unit==='ml'?'LTR':'KGM'}}}}}
+function show(id,scroll=true){const p=P.find(x=>x.id===id);if(!p)return;sel=id;
+ document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
+ $('dname').textContent=p.name+' · EAN '+p.ean;
+ const {raw,...norm}=p;$('code').textContent=JSON.stringify(tab==='raw'?raw:tab==='norm'?norm:ld(p),null,1);
+ $('defs').innerHTML=p.quality_issues.map(s=>`<li>${esc(ru(s))}</li>`).join('')||'<li>Нет</li>';
+ if(scroll)$('inside').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function fill(a){$('f').reset();$('in_stock_only').checked=true;$('category').value=a.category||'';
+ for(const k of NUMS)$(k).value=a[k]??'';
+ for(const g of['exclude_allergens','exclude_meat','exclude_additives'])$(g).querySelectorAll('input').forEach(i=>i.checked=(a[g]||[]).includes(i.value));
+ for(const k of['strict_traces','halal','vegan','lactose_free'])$(k).checked=!!a[k];sel=null;run()}
+$('presets').innerHTML=PRESETS.map(([t],i)=>`<button type="button" class="pre" data-i="${i}">${esc(t)}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.pre');if(!b)return;document.querySelectorAll('.pre').forEach(x=>x.classList.toggle('on',x===b));fill(PRESETS[+b.dataset.i][1])});
+$('exclude_allergens').innerHTML=Object.entries(AL).map(([k,v])=>`<label class="chip"><input type="checkbox" value="${k}"> ${v}</label>`).join('');
+$('exclude_meat').innerHTML=Object.entries(MT).map(([k,v])=>`<label class="chip"><input type="checkbox" value="${k}"> ${v}</label>`).join('');
+$('exclude_additives').innerHTML=Object.entries(AD).map(([k,v])=>`<label class="chip"><input type="checkbox" value="${k}"> ${v}</label>`).join('');
+$('f').addEventListener('input',()=>{document.querySelectorAll('.pre').forEach(x=>x.classList.remove('on'));sel=null;run()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('tags').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b)show(b.dataset.id)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));if(sel)show(sel,false)});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mcp').textContent);$('cp').textContent='Скопировано'}catch{$('cp').textContent='Не удалось'}setTimeout(()=>$('cp').textContent='Копировать',1500)});
+const FL={ean:'EAN',brand:'Бренд',price:'Цена',price_per_kg_or_l:'Цена за кг/л',net_size:'Вес нетто',nutrition:'КБЖУ',ingredients:'Состав',country:'Страна',shelf_life:'Срок годности'};
+// data.js позволяет открыть страницу двойным щелчком (file://), где fetch запрещён
+const D=window.VITRINA_DATA;
+(D?Promise.resolve([D.products,D.quality]):Promise.all([fetch('products.json').then(r=>r.json()),fetch('quality.json').then(r=>r.json())])).then(([p,q])=>{P=p;Q=q;
+ const cats=[...new Set(P.map(x=>x.category))].sort();$('category').insertAdjacentHTML('beforeend',cats.map(c=>`<option>${esc(c)}</option>`).join(''));
+ const iss=P.reduce((s,x)=>s+x.quality_issues.length,0);
+ $('meta').innerHTML=`<span><b>${P.length}</b>товаров</span><span><b>${cats.length}</b>категорий</span><span><b>${Math.round(Object.values(q.field_coverage).reduce((a,b)=>a+b,0)/Object.keys(q.field_coverage).length*100)}%</b>средняя полнота полей</span><span><b>${fmt(iss)}</b>дефектов источника найдено</span>`;
+ $('bars').innerHTML=Object.entries(q.field_coverage).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(FL[k]||k)}</span><i><b style="width:${v*100}%"></b></i><span>${fmt(v*100,1)}%</span></div>`).join('');
+ $('dtab').innerHTML=Object.entries(q.source_defects).map(([k,v])=>`<tr><td>${esc(ru(k))}</td><td class="r">${fmt(v)}</td></tr>`).join('');
+ const s=document.createElement('script');s.type='application/ld+json';
+ s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'Витрина для агента',numberOfItems:P.length,itemListElement:P.map((x,i)=>({'@type':'ListItem',position:i+1,item:ld(x)}))});
+ document.head.appendChild(s);
+ document.querySelector('.pre').click()}).catch(e=>{$('meta').textContent='Не удалось загрузить каталог: '+e.message});
+}
+</script>
+</body>
+</html>
