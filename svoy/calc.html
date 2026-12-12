@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор дохода партнёра «Свой в Альфе»</title>
+<meta name="description" content="Посчитайте свой доход в программе «Свой в Альфе» по своим числам: сколько клиентов в месяц, какие продукты, есть ли команда. Честный расчёт с порогами и сроками выплат.">
+<link rel="canonical" href="https://lucklyrics.ru/svoy/calc.html">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--good:#0f7b4f;--good-soft:#f0faf5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 28px 96px}
+header{border-bottom:3px solid var(--accent);padding-bottom:26px;margin-bottom:34px}
+h1{margin:0;font-size:44px;line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.sub{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:33px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px 32px}
+.card h2{font-size:21px;margin:0 0 22px;letter-spacing:-.01em}
+.f{margin:0 0 24px}
+.f label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;margin-bottom:9px}
+.f .val{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f .hint{display:block;color:var(--mute);font-size:12.5px;margin-top:7px;line-height:1.45}
+input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--accent);cursor:pointer}
+.out{display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:15px;align-items:baseline}
+.out dt{color:var(--mute)}
+.out dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.big{margin:24px 0 4px;padding:22px 24px;border-radius:11px;background:var(--accent-soft);border:1px solid #f6d9da}
+.big .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-weight:600}
+.big .num{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.big .per{font-size:14px;color:var(--mute);margin-top:6px}
+.warn{margin:20px 0 0;padding:16px 18px;border-radius:10px;font-size:14.5px;line-height:1.5;
+ background:#fff8e6;border:1px solid #f0dca8}
+.warn.bad{background:var(--accent-soft);border-color:#f6d9da}
+.warn.ok{background:var(--good-soft);border-color:#c7e8d8}
+.warn b{display:block;margin-bottom:4px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+tr.me td{background:var(--accent-soft);font-weight:700}
+.note{color:var(--mute);font-size:13.5px;line-height:1.6;margin:30px 0 0}
+.steps{list-style:none;margin:0;padding:0;font-size:14.5px}
+.steps li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.steps li span:last-child{color:var(--mute);white-space:nowrap}
+footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+footer a{color:var(--accent)}
+button{margin-top:20px;width:100%;padding:13px 18px;border-radius:10px;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Сколько я заработаю</h1>
+  <p class="sub">Программа «Свой в Альфе». Подвигайте ползунки под свои обстоятельства — расчёт по действующим условиям программы, включая пороги, ниже которых не платят, и реальные сроки выплат.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Мои обстоятельства</h2>
+
+    <div class="f">
+      <label for="cl">Клиентов в месяц <span class="val" id="cl-v">3</span></label>
+      <input type="range" id="cl" min="0" max="20" step="1" value="3">
+      <span class="hint">Сколько человек я реально приведу и доведу до активации. Клиент считается, когда он получил карту и потратил 500 ₽ одной покупкой в первые 45 дней.</span>
+    </div>
+
+    <div class="f">
+      <label for="pb">Средний балл за клиента <span class="val" id="pb-v">14,6</span></label>
+      <input type="range" id="pb" min="8" max="30" step="0.1" value="14.6">
+      <span class="hint">Зависит от продукта: дебетовая карта — меньше, кредитная, РКО или КАСКО — больше. 14,6 — обычный смешанный расклад.</span>
+    </div>
+
+    <div class="f">
+      <label for="sp">Успеваю предложить 3 группы продуктов <span class="val" id="sp-v">25 %</span></label>
+      <input type="range" id="sp" min="0" max="100" step="5" value="25">
+      <span class="hint">Доля клиентов, которым предложил три группы продуктов за 60 дней. За это дают до 24 баллов сверху — самая дешёвая добавка в программе.</span>
+    </div>
+
+    <hr>
+
+    <div class="f">
+      <label for="pt">Партнёров в команде <span class="val" id="pt-v">0</span></label>
+      <input type="range" id="pt" min="0" max="10" step="1" value="0">
+      <span class="hint">Люди, которых я привёл и которые реально работают. Неработающие не считаются вообще.</span>
+    </div>
+
+    <div class="f">
+      <label for="pc">Клиентов в месяц у каждого <span class="val" id="pc-v">3</span></label>
+      <input type="range" id="pc" min="0" max="10" step="1" value="3">
+      <span class="hint">Честно: у новичка это 2–3. Пять — уже хороший партнёр.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Что получится</h2>
+
+    <dl class="out">
+      <dt>Мои личные баллы</dt><dd id="o-own">62</dd>
+      <dt>Баллы команды</dt><dd id="o-team">0</dd>
+      <dt>Всего баллов за месяц</dt><dd id="o-total">62</dd>
+      <dt>Уровень</dt><dd id="o-lvl">2</dd>
+      <dt>Ставка за свой балл</dt><dd id="o-r1">102 ₽</dd>
+      <dt>Ставка за балл партнёра</dt><dd id="o-r2">0 ₽</dd>
+    </dl>
+
+    <div class="big">
+      <div class="lbl">Доход в месяц</div>
+      <div class="num" id="o-money">6 304 ₽</div>
+      <div class="per" id="o-per">за 10,5 часов работы — это 600 ₽ в час</div>
+    </div>
+
+    <dl class="out" style="margin-top:18px">
+      <dt>Из них мои клиенты</dt><dd id="o-m-own">6 304 ₽</dd>
+      <dt>Из них команда</dt><dd id="o-m-team">0 ₽</dd>
+      <dt>За 12 месяцев такой работы</dt><dd id="o-year">75 648 ₽</dd>
+    </dl>
+
+    <div id="o-warn"></div>
+
+    <button id="copy" type="button">Скопировать мой расчёт</button>
+    <p class="note" style="margin:9px 0 0">Отправьте его наставнику — это ваша заявленная цель. Через месяц будет с чем сравнить факт.</p>
+
+    <hr>
+    <h2 style="margin-bottom:6px">Что можно взять сверху</h2>
+    <p class="note" style="margin:0 0 14px">Не «потенциал», а конкретные действия с суммой и сроком.</p>
+    <ul class="steps" id="o-opp"></ul>
+
+    <hr>
+    <h2 style="margin-bottom:14px">Когда придут деньги</h2>
+    <ul class="steps">
+      <li><span>Оформил первого клиента</span><span>дни 7–14</span></li>
+      <li><span>Клиент получил карту</span><span>дни 14–24</span></li>
+      <li><span>Клиент потратил 500 ₽</span><span>дни 24–31</span></li>
+      <li><span>Балл стал фактическим</span><span>дни 31–36</span></li>
+      <li><span>Закрылся расчётный месяц</span><span>дни 36–45</span></li>
+      <li><span><b>Первая выплата</b></span><span><b>дни 45–55</b></span></li>
+    </ul>
+    <p class="note" style="margin-top:14px">Шесть-восемь недель до первых денег, и сократить этот срок нельзя — так устроена активация. Дальше выплаты идут каждый месяц.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:30px">
+  <h2>Вся лестница целиком</h2>
+  <table>
+    <thead><tr><th>Клиентов в месяц</th><th>Баллов</th><th>Уровень</th><th>Доход в месяц</th><th>Часов</th><th>₽ за час</th></tr></thead>
+    <tbody id="ladder"></tbody>
+  </table>
+  <p class="note">Часы считаны по 3,5 часа на клиента: найти, поговорить, оформить, напомнить про активацию. Команда в этой таблице не учтена — только свои клиенты.</p>
+</div>
+
+<footer>
+  <p><b>Что здесь важно знать.</b> Расчёт сделан по действующим условиям программы: ставки от 100 до 140 ₽ за свой балл в зависимости от уровня, выплаты на два поколения, квалификация с 40 личных баллов в месяц. Банк эти условия менял и может изменить снова — тогда поменяются и числа. Средний балл за клиента зависит от того, какие продукты вы продаёте, поэтому он здесь ползунок, а не константа.</p>
+  <p>Калькулятор ничего не отправляет и ничего не сохраняет: все расчёты идут в вашем браузере.</p>
+</footer>
+</div>
+
+<script>
+var LEVELS=[[1,40,100,0,0],[2,60,102,0,0],[3,100,105,10,0],[4,200,110,25,5],
+            [5,300,115,25,10],[6,500,120,27,15],[7,1200,125,30,20],
+            [8,2400,130,40,25],[9,5000,135,50,30],[10,10000,140,60,30]];
+var SPEED_B=24, H_PER_CLIENT=3.5, QUAL=40;
+function lvl(t){var r=[0,0,0,0,0];for(var i=0;i<LEVELS.length;i++){if(t>=LEVELS[i][1])r=LEVELS[i];}return r;}
+function ru(n){return Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');}
+function num(n,d){return n.toFixed(d).replace('.',',');}
+function el(id){return document.getElementById(id);}
+
+function points(clients,pb,share){return clients*pb + clients*share*SPEED_B;}
+
+function calc(){
+  var cl=+el('cl').value, pb=+el('pb').value, sp=+el('sp').value/100,
+      pt=+el('pt').value, pc=+el('pc').value;
+  el('cl-v').textContent=cl;
+  el('pb-v').textContent=num(pb,1);
+  el('sp-v').textContent=sp*100+' %';
+  el('pt-v').textContent=pt;
+  el('pc-v').textContent=pc;
+
+  var own=points(cl,pb,sp);
+  var perPartner=points(pc,pb,sp);
+  var team=pt*perPartner;
+  var total=own+team;
+  var L=lvl(total);
+  var qualified = own>=QUAL;
+  var mOwn = qualified ? own*L[2] : 0;
+  var mTeam = qualified ? team*L[3] : 0;
+  var money = mOwn+mTeam;
+  var hours = cl*H_PER_CLIENT;
+
+  el('o-own').textContent=num(own,1);
+  el('o-team').textContent=num(team,1);
+  el('o-total').textContent=num(total,1);
+  el('o-lvl').textContent = L[0] ? L[0] : '—';
+  el('o-r1').textContent = (qualified?L[2]:0)+' ₽';
+  el('o-r2').textContent = (qualified?L[3]:0)+' ₽';
+  el('o-money').textContent=ru(money)+' ₽';
+  el('o-m-own').textContent=ru(mOwn)+' ₽';
+  el('o-m-team').textContent=ru(mTeam)+' ₽';
+  el('o-year').textContent=ru(money*12)+' ₽';
+  el('o-per').textContent = hours>0
+    ? 'за '+num(hours,1)+' часов работы — это '+ru(money/hours)+' ₽ в час'
+    : 'без работы дохода нет';
+
+  var w='';
+  if(cl===0 && pt===0){
+    w='<div class="warn bad"><b>Ноль клиентов — ноль дохода.</b>Программа платит за активированных клиентов, а не за регистрацию.</div>';
+  } else if(!qualified){
+    var need=Math.ceil((QUAL-own)/(pb+sp*SPEED_B));
+    w='<div class="warn bad"><b>При таких числах выплата будет ноль.</b>'
+      +'Для выплаты нужно 40 личных баллов в месяц, у вас '+num(own,1)+'. '
+      +'Не хватает '+(need===1?'ещё одного клиента':'ещё '+need+' клиентов')+' в месяц. '
+      +'Баллы команды тут не помогают: пока нет своих 40, не платят вообще ничего.</div>';
+  } else if(cl<3){
+    w='<div class="warn"><b>Это самый край.</b>Двух клиентов в месяц хватает на выплату, но любой срыв активации — и месяц уходит в ноль. Три клиента — безопасный минимум.</div>';
+  } else {
+    w='<div class="warn ok"><b>Это рабочий режим.</b>Порог квалификации пройден, выплата будет каждый месяц, пока держится такой темп.</div>';
+  }
+  if(pt>0 && qualified){
+    var nodeRate=27;
+    w+='<div class="warn"><b>Сколько с вас получает наставник.</b>'
+      +'С каждого вашего балла ему платят около '+nodeRate+' ₽, а вам — '+L[2]+' ₽. '
+      +'Вы получаете в '+num(L[2]/nodeRate,1)+' раза больше, чем он. Это не ошибка: программа устроена так, что основные деньги идут тому, кто привёл клиента.</div>';
+  }
+  el('o-warn').innerHTML=w;
+
+  // что можно взять сверху: конкретное действие, сумма, срок
+  var opp=[];
+  if(qualified){
+    if(sp<1){
+      var more=cl*(1-sp)*SPEED_B;
+      if(more>=1){
+        var spL=lvl(total+more);
+        var spM=(own+more)*spL[2]+team*spL[3]-money;
+        opp.push(['Предложить вторую и третью группу продуктов остальным '
+          +Math.round(cl*(1-sp))+' клиентам', '+'+ru(spM)+' ₽',
+          'до 60-го дня клиента, если возьмут все три группы']);
+      }
+    }
+    if(cl<20){
+      var addB=points(cl+1,pb,sp)-own, addL=lvl(total+addB);
+      var addM=(own+addB)*addL[2]+team*addL[3]-money;
+      opp.push(['Привести ещё одного клиента', '+'+ru(addM)+' ₽', 'в этом месяце']);
+    }
+    var nxt=null;
+    for(var i=0;i<LEVELS.length;i++){ if(LEVELS[i][1]>total){ nxt=LEVELS[i]; break; } }
+    if(nxt){
+      var need=nxt[1]-total;
+      var after=own*nxt[2]+team*nxt[3];
+      opp.push(['До уровня '+nxt[0]+' не хватает '+num(need,1)+' баллов',
+                '+'+ru(after-money)+' ₽',
+                'только эффект ставки: она вырастет на весь объём задним числом']);
+    }
+  } else {
+    var needC=Math.ceil((QUAL-own)/(pb+sp*SPEED_B));
+    var aft=points(cl+needC,pb,sp), aftL=lvl(aft+team);
+    opp.push(['Дойти до 40 личных баллов: ещё '+needC+(needC===1?' клиент':' клиента'),
+              '+'+ru(aft*aftL[2]+team*aftL[3])+' ₽', 'иначе месяц = 0 ₽']);
+  }
+  el('o-opp').innerHTML = opp.length
+    ? opp.map(function(o){return '<li><span>'+o[0]+'<br><span style="color:var(--mute);font-size:12.5px">'
+        +o[2]+'</span></span><span style="color:var(--accent);font-weight:700;white-space:nowrap">'+o[1]+'</span></li>';}).join('')
+    : '<li><span>Начните с первого клиента</span><span>—</span></li>';
+
+  var rows='';
+  [1,2,3,5,7,10,15,20].forEach(function(n){
+    var b=points(n,pb,sp), l=lvl(b), q=b>=QUAL, m=q?b*l[2]:0, h=n*H_PER_CLIENT;
+    rows+='<tr'+(n===cl?' class="me"':'')+'><td>'+n+'</td><td>'+num(b,1)+'</td><td>'
+      +(q?l[0]:'—')+'</td><td>'+(m?ru(m)+' ₽':'0 ₽')+'</td><td>'+num(h,1)+'</td><td>'
+      +(m?ru(m/h)+' ₽':'—')+'</td></tr>';
+  });
+  el('ladder').innerHTML=rows;
+}
+el('copy').addEventListener('click',function(){
+  var cl=+el('cl').value, pt=+el('pt').value, pc=+el('pc').value;
+  var t='Мой расчёт по программе «Свой в Альфе»\n'
+   +'Клиентов в месяц: '+cl+'\n'
+   +'Средний балл за клиента: '+el('pb-v').textContent+'\n'
+   +'Три группы продуктов: '+el('sp-v').textContent+' клиентов\n'
+   +'Партнёров в команде: '+pt+(pt?' по '+pc+' клиентов':'')+'\n'
+   +'---\n'
+   +'Баллов за месяц: '+el('o-total').textContent+', уровень '+el('o-lvl').textContent+'\n'
+   +'Доход в месяц: '+el('o-money').textContent+'\n'
+   +'За 12 месяцев: '+el('o-year').textContent+'\n'
+   +'Первая выплата: через 6-8 недель после старта';
+  var b=el('copy');
+  function done(){b.textContent='Скопировано — это ваша цель';b.className='done';
+    setTimeout(function(){b.textContent='Скопировать мой расчёт';b.className='';},2600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,function(){window.prompt('Скопируйте текст:',t);});
+  } else { window.prompt('Скопируйте текст:',t); }
+});
+['cl','pb','sp','pt','pc'].forEach(function(id){
+  el(id).addEventListener('input',calc);
+});
+calc();
+</script>
+</body>
+</html>
