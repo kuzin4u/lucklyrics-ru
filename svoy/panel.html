@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Двадцать партнёров в таблице узла</title>
+<meta name="description" content="Смоделированная структура из 20 партнёров, разложенная по ступеням: десять работают ниже порога выплаты, один стоит на лестнице. Прогон года с инструментом и без, с проверкой устойчивости.">
+<link rel="canonical" href="https://lucklyrics.ru/svoy/panel.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="lucklyrics.ru">
+<meta property="og:url" content="https://lucklyrics.ru/svoy/panel.html">
+<meta property="og:title" content="Двадцать партнёров в таблице узла">
+<meta property="og:description" content="Смоделированная структура из 20 партнёров, разложенная по ступеням: десять работают ниже порога выплаты, один стоит на лестнице. Прогон года с инструментом и без, с проверкой устойчивости.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Двадцать партнёров в таблице узла">
+<meta name="twitter:description" content="Смоделированная структура из 20 партнёров, разложенная по ступеням: десять работают ниже порога выплаты, один стоит на лестнице. Прогон года с инструментом и без, с проверкой устойчивости.">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+ font-feature-settings:"liga" 1}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 28px 96px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+header{grid-column:1/-1;border-bottom:3px solid var(--accent);padding-bottom:26px;margin-bottom:10px}
+h1{margin:0;font-size:46px;line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.sub{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:70ch}
+.meta{margin:14px 0 0;color:var(--mute);font-size:13.5px}
+.toc{position:sticky;top:28px;font-size:13.5px;border-left:2px solid var(--line);padding-left:18px}
+.toc-h{text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:var(--mute);margin-bottom:12px;font-weight:600}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0 0 7px}
+.toc li.l3{padding-left:14px;font-size:12.5px}
+.toc a{color:var(--mute);text-decoration:none}
+.toc a:hover{color:var(--accent)}
+main{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 44px 52px}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:52px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+main>h2:first-child{margin-top:0}
+h3{font-size:19px;margin:34px 0 10px;color:#0f1115}
+p{margin:0 0 14px;max-width:78ch}
+ul,ol{margin:0 0 16px;padding-left:24px;max-width:78ch}
+li{margin:0 0 7px}
+li.cb{list-style:none;margin-left:-20px}
+li.cb .box{display:inline-block;width:1.3em;color:var(--accent)}
+strong{font-weight:650}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f3f4f6;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.tw{overflow-x:auto;margin:0 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 13px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:650;font-size:13px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--accent)}
+tbody tr:hover{background:#fafafa}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr;padding:28px 16px 64px;gap:26px}
+ .toc{position:static;border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+ main{padding:26px 20px 34px;border-radius:10px}
+ h1{font-size:32px}h2{font-size:22px;margin-top:38px}
+}
+@media print{
+ body{background:#fff}.toc{display:none}
+ .wrap{display:block;max-width:none;padding:0}
+ main{border:0;padding:0;border-radius:0}
+ h2{break-after:avoid}table,ul,ol,p{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Двадцать партнёров в таблице узла</h1>
+<p class="sub">Раскладка по ступеням лестницы и прогон на двенадцать месяцев в двух вариантах</p>
+<p class="meta">12.12.2026 · продолжение модели и лестницы</p>
+</header>
+<nav class="toc"><div class="toc-h">Содержание</div><ul>
+<li class="l2"><a href="#1-таблица-как-её-увидит-жанна">1. Таблица, как её увидит Жанна</a></li>
+<li class="l2"><a href="#2-что-видно-сразу-и-чего-не-видно-в-сводке">2. Что видно сразу, и чего не видно в сводке</a></li>
+<li class="l2"><a href="#3-прогон-двенадцати-месяцев">3. Прогон двенадцати месяцев</a></li>
+<li class="l3"><a href="#как-сейчас">Как сейчас</a></li>
+<li class="l3"><a href="#с-инструментом">С инструментом</a></li>
+<li class="l2"><a href="#4-устойчивость-а-если-инструмент-сработает-хуже">4. Устойчивость: а если инструмент сработает хуже</a></li>
+<li class="l2"><a href="#5-главный-вывод-и-он-поправляет-прежний">5. Главный вывод, и он поправляет прежний</a></li>
+<li class="l2"><a href="#6-что-делать-с-этой-конкретной-таблицей">6. Что делать с этой конкретной таблицей</a></li>
+<li class="l2"><a href="#7-чего-эта-модель-не-знает">7. Чего эта модель не знает</a></li>
+</ul></nav>
+<main>
+<p><strong>Та же смоделированная структура, разложенная по ступеням лестницы, и прогон на двенадцать месяцев</strong><br>12.12.2026 · расчёт воспроизводится скриптом <code>model-panel.py</code></p>
+<h2 id="1-таблица-как-её-увидит-жанна">1. Таблица, как её увидит Жанна</h2>
+<p>Всего 555 баллов, уровень узла 6, ставки 120 / 27 / 15 ₽.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Где стоит</th><th>Выдано</th><th>Активировано</th><th>Баллов</th><th>Узлу ₽/мес</th><th>Сгорает</th><th>Резерв</th><th>Первое действие</th></tr></thead><tbody>
+<tr><td>П1</td><td><strong>С1 Старт</strong></td><td>8</td><td>5,6</td><td>101,0</td><td>2 726</td><td>3 504</td><td>3 600</td><td>дожать 2 активации</td></tr>
+<tr><td>П2</td><td>у порога</td><td>6</td><td>4,2</td><td>75,7</td><td>2 044</td><td>2 628</td><td>3 600</td><td>ещё 1 клиент до С1</td></tr>
+<tr><td>П3</td><td>ниже порога</td><td>3</td><td>2,1</td><td>37,9</td><td>1 022</td><td>1 314</td><td>1 200</td><td>довести до 40 баллов</td></tr>
+<tr><td>П4</td><td>ниже порога</td><td>3</td><td>2,1</td><td>37,9</td><td>1 022</td><td>1 314</td><td>1 200</td><td>довести до 40 баллов</td></tr>
+<tr><td>П5</td><td>ниже порога</td><td>3</td><td>2,1</td><td>37,9</td><td>1 022</td><td>1 314</td><td>1 200</td><td>довести до 40 баллов</td></tr>
+<tr><td>П6</td><td>ниже порога</td><td>3</td><td>2,1</td><td>37,9</td><td>1 022</td><td>1 314</td><td>1 200</td><td>довести до 40 баллов</td></tr>
+<tr><td>П7</td><td>ниже порога</td><td>3</td><td>2,1</td><td>37,9</td><td>1 022</td><td>1 314</td><td>1 200</td><td>довести до 40 баллов</td></tr>
+<tr><td>П8–П12</td><td>ниже порога</td><td>1</td><td>0,7</td><td>12,6</td><td>341</td><td>438</td><td>—</td><td>довести до 40 баллов</td></tr>
+<tr><td>П13–П20</td><td>молчит</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>разбудить или отпустить</td></tr>
+</tbody></table></div>
+<h2 id="2-что-видно-сразу-и-чего-не-видно-в-сводке">2. Что видно сразу, и чего не видно в сводке</h2>
+<div class="tw"><table>
+<thead><tr><th>Ступень</th><th>Человек</th><th>Что это значит</th></tr></thead><tbody>
+<tr><td>С1 Старт</td><td><strong>1</strong></td><td>на лестнице стоит один из двадцати</td></tr>
+<tr><td>у порога</td><td>1</td><td>платят, но до первой ступени не дотянул</td></tr>
+<tr><td>ниже порога</td><td><strong>10</strong></td><td>работают, а выплата ноль</td></tr>
+<tr><td>молчит</td><td>8</td><td>ни одного продукта</td></tr>
+</tbody></table></div>
+<p>Три числа, которых нет ни в одном отчёте банка:</p>
+<p><strong>Десять человек работают бесплатно.</strong> Они выдают продукты, тратят время, приводят клиентов — и получают ноль, потому что их баллы ниже порога квалификации в 40. Суммарно у них 252 балла. Узлу с них 6 815 ₽ в месяц, и даже это под вопросом: платят ли за неквалифицированных, мы до сих пор не знаем.</p>
+<p><strong>У партнёров сгорает 14 892 ₽ в месяц</strong> — это их собственные деньги на неактивированных картах. Не узла, а их. И именно поэтому они уходят.</p>
+<p><strong>В открытом резерве лежит 13 200 ₽</strong> — сроки ещё не вышли, деньги ещё можно взять.</p>
+<p>Сводка «20 партнёров, 555 баллов, 18 779 ₽» не показывает ничего из этого. Таблица по ступеням показывает всё и сразу даёт список действий.</p>
+<h2 id="3-прогон-двенадцати-месяцев">3. Прогон двенадцати месяцев</h2>
+<p>Каждый партнёр ведётся как распределение по ступеням, без случайности. Допущения в месяц:</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>молчит</th><th>ниже порога</th><th>у порога</th><th>С1</th><th>С2</th></tr></thead><tbody>
+<tr><td><strong>Как сейчас</strong> — подъём</td><td>4 %</td><td>5 %</td><td>4 %</td><td>3 %</td><td>1,5 %</td></tr>
+<tr><td><strong>Как сейчас</strong> — отток</td><td>28 %</td><td>12 %</td><td>8 %</td><td>5 %</td><td>3 %</td></tr>
+<tr><td><strong>С инструментом</strong> — подъём</td><td>20 %</td><td>35 %</td><td>25 %</td><td>12 %</td><td>6 %</td></tr>
+<tr><td><strong>С инструментом</strong> — отток</td><td>10 %</td><td>4 %</td><td>3 %</td><td>2 %</td><td>1,5 %</td></tr>
+</tbody></table></div>
+<h3 id="как-сейчас">Как сейчас</h3>
+<div class="tw"><table>
+<thead><tr><th>Месяц</th><th>Живых</th><th>Своих баллов</th><th>Уровень</th><th>Доход узла</th></tr></thead><tbody>
+<tr><td>1</td><td>16,4</td><td>389</td><td>6</td><td>17 645 ₽</td></tr>
+<tr><td>3</td><td>11,6</td><td>357</td><td>5</td><td>15 433 ₽</td></tr>
+<tr><td>6</td><td>7,5</td><td>312</td><td>5</td><td>14 338 ₽</td></tr>
+<tr><td>12</td><td><strong>3,9</strong></td><td>245</td><td>5</td><td><strong>12 709 ₽</strong></td></tr>
+</tbody></table></div>
+<p>За год остаётся четверо из двадцати. Это сходится с тем, что мы считали раньше другим способом: срок жизни партнёра три-шесть месяцев.</p>
+<h3 id="с-инструментом">С инструментом</h3>
+<div class="tw"><table>
+<thead><tr><th>Месяц</th><th>Живых</th><th>Своих баллов</th><th>Команда</th><th>Уровень</th><th>Доход узла</th><th>Бонусов выплачено</th></tr></thead><tbody>
+<tr><td>1</td><td>18,8</td><td>551</td><td>—</td><td>6</td><td>22 012 ₽</td><td>1 197 ₽</td></tr>
+<tr><td>3</td><td>16,9</td><td>838</td><td>8</td><td>6</td><td>29 896 ₽</td><td>8 290 ₽</td></tr>
+<tr><td>6</td><td>15,0</td><td>1 243</td><td>65</td><td>7</td><td>46 347 ₽</td><td>26 602 ₽</td></tr>
+<tr><td>12</td><td><strong>12,9</strong></td><td>1 871</td><td>472</td><td><strong>8</strong></td><td><strong>95 043 ₽</strong></td><td>71 030 ₽</td></tr>
+</tbody></table></div>
+<p>Раскладка через год: 5,3 на С1, 4,5 на С2, 1,2 на С3, остальные ниже.</p>
+<p><strong>За двенадцать месяцев: 172 958 ₽ против 523 285 ₽ за вычетом всех бонусов. Разница — 350 327 ₽.</strong></p>
+<h2 id="4-устойчивость-а-если-инструмент-сработает-хуже">4. Устойчивость: а если инструмент сработает хуже</h2>
+<p>Базовый расчёт оптимистичен, и проверять его надо не на лучшем случае.</p>
+<div class="tw"><table>
+<thead><tr><th>Вариант</th><th>Доход через год</th><th>Если платят только за квалифицированных</th><th>Живых</th><th>На С1 и выше</th></tr></thead><tbody>
+<tr><td>Как сейчас, без инструмента</td><td>12 709 ₽</td><td>11 876 ₽</td><td>3,9</td><td>1,1</td></tr>
+<tr><td>Инструмент работает как задумано</td><td>95 043 ₽</td><td>94 769 ₽</td><td>12,9</td><td>11,0</td></tr>
+<tr><td>Подъёмы вдвое реже</td><td>40 109 ₽</td><td>35 103 ₽</td><td>11,6</td><td>6,1</td></tr>
+<tr><td>Подъёмы вчетверо реже</td><td>24 192 ₽</td><td>22 217 ₽</td><td>10,8</td><td>2,9</td></tr>
+<tr><td><strong>Подъёмов нет, только удержание</strong></td><td><strong>13 255 ₽</strong></td><td><strong>8 796 ₽</strong></td><td>9,9</td><td>0,8</td></tr>
+<tr><td>Подъёмы вдвое реже, отток вдвое выше</td><td>26 821 ₽</td><td>26 385 ₽</td><td>7,1</td><td>4,2</td></tr>
+</tbody></table></div>
+<p>Даже при вчетверо более редких подъёмах инструмент почти удваивает доход. Это и есть запас прочности.</p>
+<p>Отдельно про уровень: порог уровня 8 в 2 400 баллов переходится только в базовом варианте. При вдвое более редких подъёмах узел остаётся на уровне 7 или 6, и часть эффекта теряется — ретроактивная ставка работает скачками, а не плавно.</p>
+<h2 id="5-главный-вывод-и-он-поправляет-прежний">5. Главный вывод, и он поправляет прежний</h2>
+<p>Предпоследняя строка таблицы — самая важная во всём расчёте.</p>
+<p><strong>Удержание без подъёма не даёт ничего.</strong> Девять живых партнёров вместо четырёх — втрое больше людей — и доход 13 255 ₽ против 12 709 ₽. А если за неквалифицированных не платят, то удержание даёт <strong>8 796 ₽ против 11 876 ₽, то есть хуже, чем ничего не делать.</strong></p>
+<p>Механизм простой и неприятный. Удержание, применённое ко всем подряд, сохраняет живыми ровно тех, кто ничего не производит: людей ниже порога квалификации. Они остаются в структуре, требуют часов поддержки и приносят ноль. А без инструмента они отваливаются сами, и в структуре остаются непропорционально сильные.</p>
+<p>Раньше я формулировал это иначе — что удержание и есть курс обмена между часами узла и деньгами сети. Это было неточно. <strong>Правильная формулировка: удержание — множитель к подъёму, а не замена ему.</strong> Держать имеет смысл того, кто движется. Для того, кто стоит ниже порога и не двигается, честный выбор — поднять или отпустить, и «отпустить» здесь не грубость, а экономика: поддержка такого партнёра стоит узлу часов и не возвращает ничего.</p>
+<p>Отсюда и смысл колонки «первое действие» в таблице: для десяти человек там написано «довести до 40 баллов», а не «удержать».</p>
+<h2 id="6-что-делать-с-этой-конкретной-таблицей">6. Что делать с этой конкретной таблицей</h2>
+<p>Три действия, по убыванию отдачи, прямо из строк.</p>
+<p><strong>Первое. Десять человек ниже порога.</strong> Каждому не хватает от одного до трёх клиентов до 40 баллов. Это самое дешёвое действие во всей структуре: разговор на двадцать минут, в котором человеку показывают, что он работает бесплатно и до денег ему один клиент. Если из десяти дойдут четверо — это 160 баллов узлу, около 4 300 ₽ в месяц, и четыре человека, которые впервые получили выплату.</p>
+<p><strong>Второе. П2 у порога.</strong> Один клиент до первой ступени лестницы. Плюс бонус за подъём 2 025 ₽, который окупается за месяц.</p>
+<p><strong>Третье. Сгорающие активации.</strong> У П1 и П2 вместе 6 132 ₽ их собственных денег на неактивированных картах. Напоминание клиенту про 500 ₽ стоит одного сообщения.</p>
+<p>А восемь молчащих — последние в очереди, а не первые. Разбудить одного стоит столько же, сколько довести до порога двоих работающих, а шансов втрое меньше.</p>
+<h2 id="7-чего-эта-модель-не-знает">7. Чего эта модель не знает</h2>
+<div class="tw"><table>
+<thead><tr><th>Что принято</th><th>Чем может отличаться</th></tr></thead><tbody>
+<tr><td>Структура из 20 партнёров с таким распределением</td><td><strong>это модель, а не её кабинет</strong> — реальная раскладка может быть совсем другой</td></tr>
+<tr><td>Вероятности подъёма с инструментом: 20–35 % в месяц</td><td>это оценка; раздел 4 показывает, что будет, если вчетверо меньше</td></tr>
+<tr><td>Вероятности оттока</td><td>взяты из типичной картины для таких сетей</td></tr>
+<tr><td>Средний клиент 14,6 балла, активация 70 %</td><td>из прежних расчётов</td></tr>
+<tr><td>Платят ли узлу за неквалифицированных</td><td><strong>не знаем</strong>; обе колонки в разделе 4 посчитаны</td></tr>
+</tbody></table></div>
+<p>Первая строка — главная. Всю эту таблицу можно заменить фактической за полчаса: нужен список её партнёров с баллами за последние три месяца. Тогда исчезнут и допущения о распределении, и спор о том, сколько человек стоит ниже порога.</p>
+</main>
+</div>
+</body>
+</html>
