@@ -53,6 +53,8 @@ button{margin-top:20px;width:100%;padding:13px 18px;border-radius:10px;border:1p
  background:var(--card);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
 button:hover{border-color:var(--accent);color:var(--accent)}
 button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
+select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);font:15px/1.2 inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -157,6 +159,26 @@ button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
     <tbody id="steps"></tbody>
   </table>
   <p class="note">Бонус за подъём платит наставник из своего прироста, после второго месяца на новой ступени. Остался на ступени — только то, что положено по программе.</p>
+</div>
+
+<div class="card" style="margin-top:30px">
+  <h2>Варианты плана на выбранную сумму</h2>
+  <p class="note" style="margin:0 0 16px">Одна и та же сумма набирается разными путями. Смотрите на колонку «сделок»: где их меньше, там короче путь — но нужны другие знакомства.</p>
+  <div class="f" style="max-width:420px">
+    <label for="goal">Моя цель <span class="val" id="goal-v"></span></label>
+    <select id="goal">
+      <option value="0">С1 Старт — 8 160 ₽</option>
+      <option value="1" selected>С2 Продавец — 16 275 ₽</option>
+      <option value="2">С3 Наставник — 29 400 ₽</option>
+      <option value="3">С4 Структура — 86 625 ₽</option>
+      <option value="4">С5 Сеть — 113 250 ₽</option>
+    </select>
+  </div>
+  <table>
+    <thead><tr><th>План на месяц</th><th>Сделок</th><th>Баллов</th><th>Часов</th><th>Контактов перебрать</th></tr></thead>
+    <tbody id="plans"></tbody>
+  </table>
+  <p class="note" id="plans-note"></p>
 </div>
 
 <div class="card" style="margin-top:30px">
@@ -325,6 +347,32 @@ function calc(){
   });
   el('ladder').innerHTML=rows;
 }
+var PLANS=[
+ [['4 клиента на карты и Госуслуги',4,76,'4,0',16],
+  ['1 карта + 2 КАСКО или эквайринг',3,81,'5,8',24]],
+ [['8 клиентов на карты',8,152,'8,0',32],
+  ['3 карты + 1 HR-кандидат',4,153,'9,0',24],
+  ['5 карт + 1 кредитка или РКО + 1 КАСКО',7,147,'9,0',37]],
+ [['8 клиентов на карты, плюс 5 партнёров',8,152,'8,0',32],
+  ['3 карты + 1 HR-кандидат, плюс 5 партнёров',4,153,'9,0',24],
+  ['6 карт + 1 КАСКО, плюс 5 партнёров',7,145,'8,4',34]],
+ [['6 своих клиентов, плюс 10 партнёров',6,75,'6,0',26]],
+ [['9 своих клиентов, плюс 15 партнёров',9,150,'11,0',48]]];
+var PNOTE=['Контактов посчитано по опыту: на сделку с картой уходит около четырёх разговоров, на КАСКО или эквайринг — десять.',
+ 'Восемь продаж или четыре — сумма одна. Второй путь вдвое короче, но нужен выход на работодателя.',
+ 'Свои клиенты те же, что на С2. Разницу делают пять партнёров в команде — это 5–8 месяцев работы.',
+ 'На этой ступени личных продаж меньше, чем на С2: основной доход идёт от десяти партнёров.',
+ 'Верх лестницы: 2–3 года. Личные продажи здесь — поддержание квалификации, не источник дохода.'];
+function plans(){
+  var i=+el('goal').value;
+  el('plans').innerHTML=PLANS[i].map(function(r){
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';
+  }).join('');
+  el('plans-note').textContent=PNOTE[i];
+}
+el('goal').addEventListener('change',plans);
+plans();
+
 el('copy').addEventListener('click',function(){
   var cl=+el('cl').value, pt=+el('pt').value, pc=+el('pc').value;
   var t='Мой расчёт по программе «Свой в Альфе»\n'
