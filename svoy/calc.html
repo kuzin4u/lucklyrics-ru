@@ -123,6 +123,8 @@ button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
       <dt>За 12 месяцев такой работы</dt><dd id="o-year">75 648 ₽</dd>
     </dl>
 
+    <div id="o-step"></div>
+
     <div id="o-warn"></div>
 
     <button id="copy" type="button">Скопировать мой расчёт</button>
@@ -148,7 +150,17 @@ button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
 </div>
 
 <div class="card" style="margin-top:30px">
-  <h2>Вся лестница целиком</h2>
+  <h2>Лестница к Своим</h2>
+  <p class="note" style="margin:0 0 18px">Пять ступеней, собранные из реальных сценариев дохода. Доход показан повторяемый — тот, что приходит каждый месяц, без разовых бонусов за старт и за уровень.</p>
+  <table>
+    <thead><tr><th>Ступень</th><th>Что продаёт за месяц</th><th>Баллов</th><th>Доход в месяц</th><th>Срок</th><th>Бонус за подъём</th></tr></thead>
+    <tbody id="steps"></tbody>
+  </table>
+  <p class="note">Бонус за подъём платит наставник из своего прироста, после второго месяца на новой ступени. Остался на ступени — только то, что положено по программе.</p>
+</div>
+
+<div class="card" style="margin-top:30px">
+  <h2>Ваши клиенты по месяцам</h2>
   <table>
     <thead><tr><th>Клиентов в месяц</th><th>Баллов</th><th>Уровень</th><th>Доход в месяц</th><th>Часов</th><th>₽ за час</th></tr></thead>
     <tbody id="ladder"></tbody>
@@ -167,6 +179,13 @@ var LEVELS=[[1,40,100,0,0],[2,60,102,0,0],[3,100,105,10,0],[4,200,110,25,5],
             [5,300,115,25,10],[6,500,120,27,15],[7,1200,125,30,20],
             [8,2400,130,40,25],[9,5000,135,50,30],[10,10000,140,60,30]];
 var SPEED_B=24, H_PER_CLIENT=3.5, QUAL=40;
+// ступени: код, имя, всего баллов, доход, что продаёт, срок, бонус за подъём на неё
+var STEPS=[
+ ['С1','Старт',      80,   8160,'5 клиентов на карты и Госуслуги','1–2 месяца',    0],
+ ['С2','Продавец',  155,  16275,'10 клиентов, часть — дорогие',   '2–4 месяца', 2025],
+ ['С3','Наставник', 555,  29400,'10 клиентов и 5 партнёров',      '5–8 месяцев',6000],
+ ['С4','Структура',2430,  86625,'6 клиентов и 10 партнёров',      '1–1,5 года', 9840],
+ ['С5','Сеть',     3000, 113250,'9 клиентов и 15 партнёров',      '2–3 года',   6525]];
 function lvl(t){var r=[0,0,0,0,0];for(var i=0;i<LEVELS.length;i++){if(t>=LEVELS[i][1])r=LEVELS[i];}return r;}
 function ru(n){return Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');}
 function num(n,d){return n.toFixed(d).replace('.',',');}
@@ -230,6 +249,35 @@ function calc(){
   }
   el('o-warn').innerHTML=w;
 
+  // ступень лестницы
+  var si=-1;
+  for(var i=0;i<STEPS.length;i++){ if(total>=STEPS[i][2]) si=i; }
+  var sh='';
+  if(si<0){
+    sh='<div class="warn"><b>До первой ступени не хватает '+num(STEPS[0][2]-total,1)+' баллов.</b>'
+      +'Ступень С1 «Старт» — это 5 клиентов в месяц и 8 160 ₽ каждый месяц.</div>';
+  } else {
+    var cur=STEPS[si], nx=STEPS[si+1];
+    sh='<div class="warn ok"><b>Вы на ступени '+cur[0]+' — '+cur[1]+'.</b>';
+    if(nx){
+      var gap=nx[2]-total;
+      sh+='До '+nx[0]+' «'+nx[1]+'» не хватает '+(gap<100?num(gap,1):ru(gap))+' баллов — на этой ступени '+nx[4]+'. '
+        +'Обычный срок перехода — '+nx[5]+'. За подъём наставник доплачивает '+ru(nx[6])+' ₽ разово.';
+    } else {
+      sh+='Это верх лестницы. Дальше растут не ступени, а структура.';
+    }
+    sh+='</div>';
+  }
+  el('o-step').innerHTML=sh;
+
+  var srows='';
+  STEPS.forEach(function(st,i){
+    srows+='<tr'+(i===si?' class="me"':'')+'><td><b>'+st[0]+'</b> '+st[1]+'</td><td>'+st[4]
+      +'</td><td>'+st[2]+'</td><td>'+ru(st[3])+' ₽</td><td>'+st[5]+'</td><td>'
+      +(st[6]?ru(st[6])+' ₽':'—')+'</td></tr>';
+  });
+  el('steps').innerHTML=srows;
+
   // что можно взять сверху: конкретное действие, сумма, срок
   var opp=[];
   if(qualified){
@@ -287,6 +335,7 @@ el('copy').addEventListener('click',function(){
    +'---\n'
    +'Баллов за месяц: '+el('o-total').textContent+', уровень '+el('o-lvl').textContent+'\n'
    +'Доход в месяц: '+el('o-money').textContent+'\n'
+   +'Ступень: '+(el('o-step').textContent.match(/С\d — [^.]*/)||['ниже С1'])[0]+'\n'
    +'За 12 месяцев: '+el('o-year').textContent+'\n'
    +'Первая выплата: через 6-8 недель после старта';
   var b=el('copy');
