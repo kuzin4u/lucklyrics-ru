@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ядро: модель личных баллов</title>
+<meta name="description" content="Все параметры, из которых складываются личные баллы «Свой в Альфе»: сгруппированы по смыслу и отсортированы по замеренному влиянию на результат. Итоги сверху, параметры меняются прямо в таблице.">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--ok:#0f6e56;--ok-soft:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:34px 0 10px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.card{overflow-x:auto}#tp{min-width:620px}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.g td{background:#f6f7f9;border-bottom:1px solid var(--line);padding-top:11px;padding-bottom:9px}
+tr.g .gn{font-weight:600;font-size:14.5px}
+tr.g .gd{color:var(--mute);font-size:12.5px;font-weight:400}
+input[type=number]{width:100%;max-width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+button:hover{background:#f3f4f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.big{font-size:34px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.med{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.k{font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
+.hint i{font-style:normal;color:var(--ink);font-weight:600}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--mute)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--accent-soft);color:var(--accent)}
+.sp{height:6px;border-radius:3px;background:#eceef2;overflow:hidden;min-width:60px}
+.sp i{display:block;height:100%;background:var(--ink)}
+a{color:var(--accent)}
+.zero{color:var(--mute)}
+</style></head><body><div class="wrap">
+
+<h1>Ядро: модель личных баллов</h1>
+<p class="lead">Всё, из чего складываются личные баллы одного человека за месяц. Этот же расчёт подставляется за каждого партнёра первого и второго поколения — <a href="four.html">в развёрнутой модели</a>.</p>
+
+<div class="hero">
+<div class="note">Денег за месяц</div>
+<div class="big" id="rMoney">0 ₽</div>
+<div class="note" id="rSub"></div>
+<div class="grid4" style="margin-top:18px">
+<div><div class="note">Баллов</div><div class="med" id="rB">0</div></div>
+<div><div class="note">Часов</div><div class="med" id="rH">0</div></div>
+<div><div class="note">Контактов</div><div class="med" id="rC">0</div></div>
+<div><div class="note">Рублей за час</div><div class="med" id="rPH">0</div></div>
+</div>
+<div class="grid2" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+<div><div class="note">Квалификация</div><div style="margin-top:4px"><span class="tag" id="rQ"></span></div></div>
+<div><div class="note">Сделок всего</div><div class="med" id="rD">0</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="f">Б = Σ по классам: сделок × активация × (баллов за сделку + доп. условий + доля скорости × баллы за скорость)</div>
+<p class="hint">Балл начисляется за выполненное условие, а не за человека — это видно в детализации клиента в кабинете. Поэтому у каждого класса две разные колонки: баллы за сам продукт и число дополнительных условий, которые тот же клиент закрывает сверх него.</p>
+</div>
+
+<h2>Все параметры, которые на это влияют</h2>
+<div class="card">
+<div class="row">
+<span class="note">Влияние считать на</span>
+<select id="metric">
+<option value="money">деньги за месяц</option>
+<option value="points">баллы за месяц</option>
+<option value="perhour">рубли за час</option>
+<option value="contacts">контакты за месяц</option>
+</select>
+<button id="reset">Сбросить</button>
+</div>
+<p class="note" style="margin-top:4px">Группы и строки внутри них отсортированы по влиянию: каждый параметр меняется на одну пятую вниз и вверх, остальные держатся. Порядок строк пересчитывается, когда вы уходите из поля ввода, — чтобы таблица не прыгала под руками.</p>
+<table id="tp"><thead><tr><th style="width:34%">Параметр</th><th style="width:30%">Что это</th><th class="n" style="width:104px">Значение</th><th class="n" style="width:110px">Влияние</th><th style="width:96px">Доля</th></tr></thead><tbody></tbody></table>
+<p class="hint" id="pnote"></p>
+</div>
+
+<h2>Что из этой таблицы следует</h2>
+<div class="card" id="concl"></div>
+
+<h2>Что факт, что оценка</h2>
+<div class="card">
+<p><b>Факт.</b> Балл даётся за выполненное условие: «пополнение счёта от 10 000 ₽ в первом месяце» — 1 балл, «от 30 000 ₽» — ещё 1, «оплата ЖКУ» — ещё 1. Поэтому в списке личных клиентов один человек стоит 1 балл, а другой 8.</p>
+<p><b>Факт.</b> Ставка своего балла на уровне А6 — 120 ₽, на А9 — 135 ₽. Подтверждено делением на экране выплаты: 170 775 ₽ за 1 265 баллов.</p>
+<p><b>Факт.</b> Без активации — 500 ₽ одной операцией за 45 дней — клиент не даёт баллов вовсе.</p>
+<p><b>Оценка.</b> Доля активации, часы на сделку, контакты на сделку и число доп. условий по классам — из нашего замера, а не из кабинета. Баллы за продукты требуют сверки с витриной: банк их менял.</p>
+</div>
+
+<p class="note" style="margin-top:28px">Считает в браузере, ничего не отправляет. Введённое сохраняется в этом браузере.</p>
+
+<script>
+var CL=['A','B','C','D'];
+var CLN=['карта, Госуслуги, траты','кредитка, РКО, регистрация','КАСКО, эквайринг','HR-кандидат до договора'];
+var DEF={cls:[[23,4,8,5,1.0],[5,7,15,1,1.6],[0,10,25,0,2.4],[0,12,60,0,6.0]],
+         act:70, spd:10, spdB:24, rate:120, qual:40};
+var GROUPS=[
+ ['Сколько работы','Единственное, чем человек управляет напрямую: сколько сделок он доводит до продукта за месяц.'],
+ ['Что это за клиент','Насколько ценен один доведённый клиент. Баллы за продукт задаёт банк, число доп. условий — то, что можно вытащить из уже приведённого человека.'],
+ ['Доведение до денег','Множители, через которые проходит каждая сделка. Действуют на всё сразу.'],
+ ['Чего это стоит времени','На сумму эти параметры не влияют вовсе. Они определяют, какой ценой она получена и сколько людей придётся обойти.'],
+ ['Цена балла','Задаётся банком по уровню, который получается из баллов всей структуры за месяц.']
+];
+var S=null, SORTED=[], METRIC='money';
+
+function num(x){return isFinite(x)?x:0;}
+function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';}
+function bal(v){return (Math.round(v*10)/10).toLocaleString('ru-RU').replace(/ /g,' ');}
+function whole(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');}
+function el(id){return document.getElementById(id);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function lc(t){return t.charAt(0).toLowerCase()+t.slice(1);}
+function par(v){var d=v%100,e=v%10,w='параметров';
+  if(d<11||d>14){if(e===1)w='параметр';else if(e>=2&&e<=4)w='параметра';}
+  return v+' '+w;}
+
+function compute(S){
+  var B=0,H=0,C=0,D=0, ac=Math.min(num(S.act),100)/100, sp=Math.min(num(S.spd),100)/100;
+  S.cls.forEach(function(c){
+    B+=num(c[0])*ac*(num(c[2])+num(c[3])+sp*num(S.spdB));
+    H+=num(c[0])*num(c[4]); C+=num(c[0])*num(c[1]); D+=num(c[0]);
+  });
+  var M=B*num(S.rate);
+  return {B:B,H:H,C:C,D:D,M:M,PH:H>0?M/H:0};
+}
+function metricOf(S){
+  var R=compute(S);
+  if(METRIC==='points') return R.B;
+  if(METRIC==='perhour') return R.PH;
+  if(METRIC==='contacts') return R.C;
+  return R.M;
+}
+function fmtMetric(v){
+  if(METRIC==='points') return bal(v)+' Б';
+  if(METRIC==='contacts') return whole(v);
+  return money(v);
+}
+
+var P=[];
+function buildParams(){
+  P=[];
+  CL.forEach(function(L,i){
+    P.push({g:0,n:'Сделок · '+L,d:'Доведено до продукта за месяц',
+      get:function(S){return S.cls[i][0];}, set:function(S,v){S.cls[i][0]=v;}, step:1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:1,n:'Баллов за сделку · '+L,d:'За сам продукт, задаёт банк',
+      get:function(S){return S.cls[i][2];}, set:function(S,v){S.cls[i][2]=v;}, step:1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:1,n:'Доп. условий · '+L,d:'Сколько ещё условий закрывает тот же клиент, по баллу каждое',
+      get:function(S){return S.cls[i][3];}, set:function(S,v){S.cls[i][3]=v;}, step:1});
+  });
+  P.push({g:2,n:'Активация',d:'Доля клиентов, потративших 500 ₽ за 45 дней, %',
+    get:function(S){return S.act;}, set:function(S,v){S.act=v;}, step:1});
+  P.push({g:2,n:'Доля на скорость',d:'Доля клиентов, закрывших три группы за 60 дней, %',
+    get:function(S){return S.spd;}, set:function(S,v){S.spd=v;}, step:1});
+  P.push({g:2,n:'Баллов за скорость',d:'Сколько даёт выполненный разгон',
+    get:function(S){return S.spdB;}, set:function(S,v){S.spdB=v;}, step:1});
+  CL.forEach(function(L,i){
+    P.push({g:3,n:'Часов на сделку · '+L,d:'Вместе с поиском клиента',
+      get:function(S){return S.cls[i][4];}, set:function(S,v){S.cls[i][4]=v;}, step:0.1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:3,n:'Контактов на сделку · '+L,d:'Сколько людей тронуть ради одной сделки',
+      get:function(S){return S.cls[i][1];}, set:function(S,v){S.cls[i][1]=v;}, step:1});
+  });
+  P.push({g:4,n:'Ставка своего балла',d:'Рублей за балл на текущем уровне',
+    get:function(S){return S.rate;}, set:function(S,v){S.rate=v;}, step:1});
+}
+
+function influence(p){
+  var a=clone(S); p.set(a, num(p.get(S))*0.8); var lo=metricOf(a);
+  var b=clone(S); p.set(b, num(p.get(S))*1.2); var hi=metricOf(b);
+  return Math.abs(hi-lo);
+}
+
+function sortRows(){
+  P.forEach(function(p){ p.inf=influence(p); });
+  var gs=GROUPS.map(function(g,i){
+    var rows=P.filter(function(p){return p.g===i;});
+    rows.sort(function(a,b){return b.inf-a.inf;});
+    var tot=0; rows.forEach(function(r){tot+=r.inf;});
+    return {i:i,rows:rows,tot:tot};
+  });
+  gs.sort(function(a,b){return b.tot-a.tot;});
+  SORTED=gs;
+}
+
+function drawTable(){
+  var tb=el('tp').querySelector('tbody'); tb.innerHTML='';
+  var mx=0; P.forEach(function(p){ if(p.inf>mx) mx=p.inf; });
+  SORTED.forEach(function(g){
+    var tr=document.createElement('tr'); tr.className='g';
+    tr.innerHTML='<td colspan="3"><span class="gn">'+GROUPS[g.i][0]+'</span><br><span class="gd">'+GROUPS[g.i][1]+'</span></td>'+
+      '<td class="n k" data-gt="'+g.i+'"><b>'+fmtMetric(g.tot)+'</b></td><td class="n" style="color:var(--mute);font-size:12px">вся группа</td>';
+    tb.appendChild(tr);
+    g.rows.forEach(function(p){
+      var id=P.indexOf(p);
+      var r=document.createElement('tr');
+      r.innerHTML='<td>'+p.n+'</td><td style="color:var(--mute);font-size:12.5px">'+p.d+'</td>'+
+        '<td class="n"><input type="number" data-p="'+id+'" step="'+p.step+'" min="0"></td>'+
+        '<td class="n k'+(p.inf<=0?' zero':'')+'" data-inf="'+id+'">'+(p.inf>0?fmtMetric(p.inf):'не влияет')+'</td>'+
+        '<td><div class="sp"><i data-sp="'+id+'" style="width:'+(mx>0?p.inf/mx*100:0)+'%"></i></div></td>';
+      tb.appendChild(r);
+      r.querySelector('input').value=p.get(S);
+    });
+  });
+}
+
+function updateNumbers(){
+  var R=compute(S);
+  el('rMoney').textContent=money(R.M);
+  el('rB').textContent=bal(R.B);
+  el('rH').textContent=bal(R.H);
+  el('rC').textContent=whole(R.C);
+  el('rPH').textContent=money(R.PH);
+  el('rD').textContent=whole(R.D);
+  el('rSub').textContent=bal(R.B)+' Б × '+num(S.rate)+' ₽ · '+whole(R.D)+' сделок · '+bal(R.H)+' ч';
+  var q=el('rQ');
+  if(R.B>=num(S.qual)){q.className='tag ok';q.textContent=bal(R.B)+' Б из '+num(S.qual)+' Б — есть';}
+  else {q.className='tag bad';q.textContent=bal(R.B)+' Б из '+num(S.qual)+' Б — выплата ноль';}
+
+  P.forEach(function(p){ p.inf=influence(p); });
+  var mx=0; P.forEach(function(p){ if(p.inf>mx) mx=p.inf; });
+  P.forEach(function(p,i){
+    var c=document.querySelector('[data-inf="'+i+'"]');
+    if(c){ c.textContent = p.inf>0? fmtMetric(p.inf) : 'не влияет'; c.className='n k'+(p.inf<=0?' zero':''); }
+    var s=document.querySelector('[data-sp="'+i+'"]');
+    if(s) s.style.width=(mx>0?p.inf/mx*100:0)+'%';
+  });
+  SORTED.forEach(function(g){
+    var t=0; g.rows.forEach(function(r){t+=r.inf;}); g.tot=t;
+    var c=document.querySelector('[data-gt="'+g.i+'"]');
+    if(c) c.innerHTML='<b>'+fmtMetric(t)+'</b>';
+  });
+  note();
+  concl(R);
+  save();
+}
+
+function note(){
+  var zero=P.filter(function(p){return p.inf<=0;}).length;
+  var atzero=P.filter(function(p){return num(p.get(S))===0;}).length;
+  var m={money:'деньгах за месяц',points:'баллах',perhour:'рублях за час',contacts:'контактах'}[METRIC];
+  el('pnote').innerHTML='Влияние измерено в '+m+': на столько меняется результат, если качнуть параметр на пятую часть вниз и вверх.'+
+    (zero>0? ' Строк, которые на выбранную величину не влияют вовсе: <b>'+zero+'</b>. Это не лишние параметры — просто они отвечают за другое, переключите величину и они проявятся.' : '')+
+    (atzero>0? ' Отдельно: <b>'+par(atzero)+'</b> стоят на нуле, а нуль качать нечем — пятая часть от нуля тоже нуль. Поставьте в такой параметр хоть что-нибудь, и его влияние сразу проявится. Так и надо смотреть, стоит ли вообще заходить в класс, которым сейчас не занимаются.' : '');
+}
+
+function concl(R){
+  var all=P.slice().sort(function(a,b){return b.inf-a.inf;});
+  var top=all.slice(0,3), gTop=SORTED[0];
+  var h='<p><b>Сильнее всего на выбранную величину действуют:</b> '+
+    top.map(function(p){return lc(p.n)+' ('+fmtMetric(p.inf)+')';}).join(', ')+'.</p>';
+  h+='<p>Самая весомая группа — «'+GROUPS[gTop.i][0].toLowerCase()+'», '+fmtMetric(gTop.tot)+' суммарного размаха.</p>';
+  var ac=P.filter(function(p){return p.n==='Активация';})[0];
+  if(ac && METRIC==='money'){
+    h+='<p>Активация стоит особняком: она множитель, а не слагаемое. Она действует на каждую сделку каждого класса сразу, поэтому её пятая часть весит больше, чем пятая часть любого отдельного класса. По той же причине в развёрнутой модели она оказывается самым сильным параметром вообще: через ядро она множит и свои продажи, и оба поколения.</p>';
+  }
+  if(METRIC==='money'){
+    h+='<p>Вся группа «чего это стоит времени» показывает ноль — и это не ошибка. Часы и контакты не меняют сумму ни на рубль. Они решают другое: сколько этой суммы помещается в месяц. Переключите величину на «рубли за час», и группа встанет на первое место.</p>';
+  }
+  el('concl').innerHTML=h;
+}
+
+function save(){ try{localStorage.setItem('svoy-core-v1',JSON.stringify({S:S,m:METRIC}));}catch(e){} }
+function load(){ try{var x=JSON.parse(localStorage.getItem('svoy-core-v1')); if(x&&x.S&&x.S.cls){S=x.S;METRIC=x.m||'money';return true;} }catch(e){} return false; }
+
+function rebuild(){ sortRows(); drawTable(); updateNumbers(); }
+
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset.p!==undefined){ P[+t.dataset.p].set(S, num(parseFloat(t.value))); updateNumbers(); }
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.dataset.p!==undefined){ rebuild(); }
+  if(t.id==='metric'){ METRIC=t.value; rebuild(); }
+});
+el('reset').onclick=function(){ S=clone(DEF); el('metric').value=METRIC; rebuild(); };
+
+if(!load()) S=clone(DEF);
+buildParams();
+el('metric').value=METRIC;
+rebuild();
+</script>
+</div></body></html>
