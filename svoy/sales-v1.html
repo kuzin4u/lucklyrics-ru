@@ -1,335 +1,567 @@
-<!DOCTYPE html>
-<html lang="ru"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практики продаж и свойства продуктов</title>
-<meta name="description" content="Свойства четырёх классов продуктов «Свой в Альфе» и девятнадцать практик продаж, привязанных к драйверам модели, с инструментом для личной работы: каждая практика с ценой в рублях, усилием в часах и признаком того, что она работает.">
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Личные продажи: всё, что нужно знать, и что с этим делать</title>
+<meta name="description" content="Индекс знаний по личным продажам в «Свой в Альфе»: четыре класса продуктов, девятнадцать практик, порядок действий. У каждого тезиса — ссылка на продукт, инструмент, поиск канала и на то, что берёт на себя Альф.">
 <style>
-:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--ok:#0f6e56;--ok-soft:#e1f5ee;--warn:#8a5a00;--warn-soft:#fdf3e0;--you:#6b3fa0;--you-soft:#f2ecfa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:900px;margin:0 auto;padding:28px 18px 80px}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:600}
-h2{font-size:21px;margin:38px 0 10px;font-weight:600}
-h3{font-size:17px;margin:26px 0 6px;font-weight:600}
-h4{font-size:14px;margin:14px 0 3px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
-.lead{color:var(--mute);margin:0 0 20px}
-p{margin:8px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:16px 0;overflow:hidden}
-.prod .hd{padding:14px 18px;border-bottom:1px solid var(--line);background:#f8f9fb}
-.prod .hd h3{margin:0;font-size:18px}
-.prod .hd .m{color:var(--mute);font-size:13px;margin-top:3px}
-.prod .bd{padding:4px 18px 16px}
-.prod .bd p{font-size:14.5px;line-height:1.6}
-.prod .bd ul{margin:4px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}
-.prod .bd li{margin:3px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--mute);font-size:12.5px}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* VOICE: весёлый рабочий инструмент — ярко, крупно, но всё по делу
+   IDEA: витрина как у банковского приложения: чёрный фон, цветные карточки-баннеры, глянцевые шары
+   PICTURE: фиолетовый баннер с парящим Альфом и глянцевыми шарами, ниже цветные плитки сводки
+   COLOUR and TYPE: чёрный #111, фиолетовый #6b4ef6, бирюзовый #6be6ea, синий #3a6bf0, розовый #ff6fb1, красный #ef3124; Inter 800
+   LAYOUT: баннер, плитки, пилюли-вкладки, светлые карточки с крупным скруглением; на телефоне в столбик */
+:root{color-scheme:light;--bg:#111113;--panel:#f3f4f6;--card:#ffffff;--ink:#121418;--mut:#6b7280;--line:#e4e6ea;--acc:#ef3124;--vi:#6b4ef6;--cy:#6be6ea;--bl:#3a6bf0;--pk:#ff6fb1;--lm:#b8f35a;--or:#ff9a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(3vw,12px)}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,22vw,240px);gap:18px;align-items:center;background:var(--vi);border-radius:36px;padding:clamp(20px,3.5vw,40px);color:#fff;min-height:240px}
+.hero h1{margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:800;line-height:1.02;letter-spacing:-.02em;position:relative;z-index:2}
+.hero .s{font-size:15px;opacity:.9;margin-top:10px;position:relative;z-index:2}
+.hero .av{position:relative;z-index:2;animation:fly 4.5s ease-in-out infinite}
+.hero .av svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(20,0,80,.45))}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.orb{position:absolute;border-radius:50%;z-index:1}
+.o1{width:150px;height:150px;right:28%;top:-50px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffc2e0 14%,#ff6fb1 45%,#b0247a 100%)}
+.o2{width:90px;height:90px;right:6%;bottom:-24px;background:radial-gradient(circle at 32% 28%,#fff 0,#d4fbff 14%,#6be6ea 45%,#1b8f9c 100%)}
+.o3{width:54px;height:54px;left:60%;bottom:12px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffd9d4 14%,#ef3124 50%,#8e120a 100%)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero .av{width:150px;order:-1}.o1{right:-30px}}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{border-radius:24px;padding:14px 16px;color:#121418}.k b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.k span{font-size:13px;font-weight:600;opacity:.8}
+.k1{background:var(--cy)}.k2{background:var(--lm)}.k3{background:#ffd1e6}.k4{background:#ffd08a}.k5{background:var(--acc);color:#fff}.k6{background:#2a2b31;color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#26272d;color:#fff;font:700 15px "Inter",sans-serif;cursor:pointer}
+.tab.on{background:#fff;color:#121418}
+.tab .opt{font-size:11px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--pk);color:#fff}
+button{font:700 14px "Inter",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+:is(button,input,select):focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+input,select{font:15px "Inter",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--acc);padding:0}
+input[type=number]{border-radius:14px}
+.pane{display:none}.pane.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr);gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border-radius:32px;padding:16px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.f input{flex:1 1 180px}
+.list{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:2px}.list>*{flex:none}
+.side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);display:flex;flex-direction:column}.side .list{flex:1;min-height:0}
+@media(max-width:900px){.side{position:static;height:auto}.side .list{max-height:560px}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;text-align:left;padding:12px 14px;border-radius:24px;border:2px solid transparent;background:#fff;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;transition:transform .15s}
+.it:hover{transform:translateY(-2px)}
+.it.sel{border-color:var(--acc)}.it.dim{opacity:.55}
+.it>span:first-child{font-weight:700}.it small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.pr{width:58px;height:58px;border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;font-size:20px;line-height:1;color:#fff;background:radial-gradient(circle at 32% 28%,#ff9a8f 0,#ef3124 55%,#a5160c 100%);font-variant-numeric:tabular-nums;align-self:center}
+.it .pr small{font-size:9.5px;font-weight:700;color:#fff;margin-top:3px;letter-spacing:.02em}
+.pr.z{background:#d6d8dd;color:#555}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#eceef1;margin:5px 4px 0 0;white-space:nowrap}
+.tag.r{background:var(--acc);color:#fff}.tag.w{background:#ffd08a}.tag.v{background:var(--vi);color:#fff}
+.s-food{background:#ffd08a}.s-mp{background:#d9ceff}.s-it{background:var(--cy)}.s-trans{background:#cfe0ff}.s-serv{background:#ffd1e6}.s-build{background:var(--lm)}.s-ved{background:#c9f2ff}.s-trade{background:#e2e4e8}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 0 2px;line-height:1.1;letter-spacing:-.01em}h3{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700;text-transform:none}
+.mut{color:var(--mut);font-size:13px}
+#card{background:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.fa{background:var(--panel);border-radius:18px;padding:8px 12px}.fa span{display:block;font-size:11.5px;color:var(--mut)}.fa b{font-size:13.5px;overflow-wrap:anywhere}
+.why{display:grid;gap:6px;margin:6px 0}
+.wr{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.wb{height:12px;border-radius:999px;background:var(--panel);overflow:hidden}.wb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--vi),var(--pk),var(--acc))}
+.wr b{text-align:right;font-variant-numeric:tabular-nums}
+.pt{border-radius:28px;padding:16px;margin-top:12px;background:linear-gradient(135deg,#6be6ea,#9fd2ff 55%,#d9ceff)}
+.pt .mut{color:#1b3b4a}.pt .nm{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.1;color:#121418}
+.ptc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13.5px;margin-top:8px}@media(max-width:600px){.ptc{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink);font-weight:600;font-size:13px}.chip.on{background:#121418;color:#fff}
+.arg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 12px;margin-top:8px;border-radius:20px;background:var(--panel);font-size:14px}
+.arg .n{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;background:radial-gradient(circle at 32% 28%,#a99bff 0,#6b4ef6 60%,#3b23b0 100%)}
+.arg .o{color:var(--mut);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stp{min-height:40px;padding:0 14px;border-radius:999px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px}
+.stp.on{background:var(--acc);color:#fff}
+.stop{background:#ffe1dd;border-radius:20px;padding:12px 14px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#p-set .box:first-child{background:var(--cy)}#p-set .box:last-child{background:#ffd1e6}
+#p-xch .box:first-child{background:#d9ceff}#p-xch .box:last-child{background:#cfe0ff}
+#p-set .mut,#p-xch .mut{color:#2b2f36}
+.set{display:grid;gap:4px}.set label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;min-height:36px;background:rgba(255,255,255,.55);border-radius:999px;padding:0 14px}
+.log{display:grid;gap:8px;max-height:560px;overflow:auto}
+.ev{background:#fff;border-radius:18px;padding:10px 12px;font-size:13px}
+.ev code{display:block;font:12px/1.45 ui-monospace,Menlo,monospace;color:#3b23b0;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.ev .t{color:var(--mut);font-size:12px}
+#p-geo .box{background:#2a2b31;color:#fff}#p-geo .mut{color:#c2c6cd}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:28px;padding:16px;color:#121418}
+.place:nth-child(5n+1){background:var(--cy)}.place:nth-child(5n+2){background:#ffd1e6}.place:nth-child(5n+3){background:var(--lm)}.place:nth-child(5n+4){background:#d9ceff}.place:nth-child(5n){background:#ffd08a}
+.place .mut{color:#2b2f36}
+.place b{display:block;font-size:16px}.place .c{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:radial-gradient(circle at 32% 28%,#ff9a8f 0,#ef3124 55%,#a5160c 100%);font-variant-numeric:tabular-nums}
+.foot{margin-top:16px;font-size:12.5px;color:#9aa0a8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.avbtn{all:unset;cursor:pointer;display:block;position:relative;border-radius:40px}
+.avbtn:focus-visible{outline:3px solid var(--cy);outline-offset:4px}
+.avhint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#121418;font:700 12.5px "Inter",sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:3}.brand .em{height:clamp(44px,5vw,58px);width:auto;display:block}.brand .em svg{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 16px rgba(20,0,80,.35))}.logo{display:flex;align-items:center;gap:8px}
+.logo img{max-height:44px;max-width:160px;display:block;background:#fff;border-radius:12px;padding:6px 10px}
+.logo label{cursor:pointer;font:600 12px "Inter",sans-serif;color:#fff;border:1.5px dashed rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;background:rgba(0,0,0,.12)}
+.logo button{min-height:30px;padding:0 10px;font-size:12px;background:rgba(0,0,0,.25)}
+.chat{position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:none;flex-direction:column;z-index:20;overflow:hidden}
+.chat.on{display:flex}
+.ch{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--vi);color:#fff}
+.ch svg{width:48px;height:48px;flex:none}
+.ch b{display:block;font-size:17px}.ch span{font-size:12.5px;opacity:.9}
+.ch button{margin-left:auto;background:rgba(255,255,255,.2);min-height:36px;width:36px;padding:0;font-size:18px}
+.cctx{padding:8px 16px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.msgs{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.m{max-width:92%;padding:10px 14px;border-radius:20px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.m.e{align-self:center;background:#ffe1dd;font-size:13px}
+.qs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+.qs button{flex:none;min-height:34px;font-size:12.5px;background:#eee9ff;color:#3b23b0}
+.cin{display:flex;gap:8px;padding:10px 14px 14px}
+.cin textarea{flex:1;resize:none;font:15px "Inter",sans-serif;border:1px solid var(--line);border-radius:18px;padding:10px 12px;min-height:44px;max-height:120px}
+.cin button{align-self:flex-end}
+@media(max-width:600px){.chat{top:auto;height:82vh;right:8px;left:8px;width:auto;bottom:8px}}
+
+/* --- добавлено для индекса --- */
+a{color:inherit}
+a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .12s}
+a.chip:hover{transform:translateY(-2px)}
+.chip.go{background:#121418;color:#fff}
+.chip.al{background:var(--vi);color:#fff}
+.chip.ex{background:#fff;border:1.5px solid rgba(0,0,0,.12)}
+.chip.sr{background:var(--lm);color:#121418}
+.ln{text-decoration:none;border-bottom:2px solid currentColor;font-weight:700;white-space:nowrap}
+.ln:hover{opacity:.7}
+.card{background:var(--card);border-radius:28px;padding:16px 18px;margin-top:10px}
+.card p{margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.card p:last-of-type{margin-bottom:0}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;color:#fff;background:radial-gradient(circle at 32% 28%,#a99bff 0,#6b4ef6 60%,#3b23b0 100%)}
+.q b{display:block;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.q .tx{font-size:14.5px;line-height:1.5}
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:4px}
+.hd .big{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums;font-weight:800}
+.pk{border-radius:28px;padding:16px 18px;margin-top:14px;color:#121418}
+.pk1{background:var(--cy)}.pk2{background:#ffd1e6}.pk3{background:var(--lm)}.pk4{background:#d9ceff}.pk5{background:#ffd08a}
+.pk .mut{color:#2b2f36}
+.pr2{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid rgba(0,0,0,.12)}
+.pr2 .n{width:30px;height:30px;border-radius:50%;background:#121418;color:#fff;display:grid;place-items:center;font:800 13px Inter,sans-serif}
+.pr2 b{font-size:15.5px}
+.pr2 .say{background:rgba(255,255,255,.65);border-radius:16px;padding:8px 12px;margin:8px 0;font-size:14px;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-@media(max-width:640px){#tp,#tr{min-width:620px}}
-.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--mute);white-space:nowrap}
-.tag.ok{background:var(--ok-soft);color:var(--ok)}
-.tag.warn{background:var(--warn-soft);color:var(--warn)}
-.tag.bad{background:var(--accent-soft);color:var(--accent)}
-.tag.you{background:var(--you-soft);color:var(--you)}
-.pk{border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
-.pk .ph{padding:12px 16px;background:#f6f7f9;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pk .ph b{font-size:16px}
-.pk .ph .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.pk .ph .u{color:var(--mute);font-size:12.5px;font-weight:400}
-.pr{padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
-.pr:last-child{border-bottom:0}
-.pr .t{font-weight:600;font-size:15px}
-.pr .w{font-size:14px;margin:4px 0 0;line-height:1.6}
-.pr .s{font-size:13.5px;color:#3f444d;margin:6px 0 0;padding:8px 12px;background:#f8f9fb;border-left:2px solid var(--line);border-radius:0 6px 6px 0}
-.pr .mt{font-size:12.5px;color:var(--mute);margin:6px 0 0}
-.pr .mt b{color:var(--ink)}
-.note{color:var(--mute);font-size:13.5px}
-.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
-.bn{border-left:3px solid var(--accent);background:var(--accent-soft);padding:11px 15px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14.5px;line-height:1.6}
-.bn b{color:var(--accent)}
-.ok{border-left:3px solid var(--ok);background:var(--ok-soft);padding:11px 15px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14.5px;line-height:1.6}
-a{color:var(--accent)}
-.src{font-size:12.5px;color:var(--mute);line-height:1.6}
-.src a{color:var(--mute)}
+.warn{background:#ffe1dd;border-radius:22px;padding:12px 16px;margin-top:10px;font-size:14px}
+.ok{background:var(--lm);border-radius:22px;padding:12px 16px;margin-top:10px;font-size:14px;color:#121418}
+.lead{font-size:15.5px;line-height:1.6;margin:0 0 10px}
+h2 a,h3 a{text-decoration:none}
+.anchor{scroll-margin-top:14px}
 </style></head><body><div class="wrap">
+<header class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div>
+ <div class="brand"><div class="em" role="img" aria-label="Альф — помощник для бизнеса"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-label="Альф — помощник для бизнеса">
+  <defs>
+    <linearGradient id="eb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d22"/><stop offset="1" stop-color="#0e0e11"/></linearGradient>
+    <linearGradient id="er" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7ab8"/><stop offset=".5" stop-color="#8b6cff"/><stop offset="1" stop-color="#5fe3f0"/></linearGradient>
+    <linearGradient id="eh" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ff6a52"/><stop offset=".55" stop-color="#ef3124"/><stop offset="1" stop-color="#b3120a"/></linearGradient>
+    <radialGradient id="ee" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#bdf7ff"/><stop offset="1" stop-color="#3fd0e6"/></radialGradient>
+    <linearGradient id="et" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6be6ea"/><stop offset="1" stop-color="#ffb3d6"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="552" height="142" rx="71" fill="url(#eb)"/>
+  <rect x="4" y="4" width="552" height="142" rx="71" fill="none" stroke="url(#er)" stroke-width="5"/>
+  <circle cx="75" cy="75" r="56" fill="#6b4ef6"/>
+  <circle cx="75" cy="75" r="56" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <rect x="72" y="24" width="6" height="16" rx="3" fill="#c9ced6"/>
+  <circle cx="75" cy="22" r="7" fill="#e9ecf0"/>
+  <rect x="38" y="38" width="74" height="76" rx="34" fill="url(#eh)"/>
+  <path d="M50 54 Q60 44 80 44" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <rect x="46" y="62" width="58" height="26" rx="13" fill="#0b0c10"/>
+  <ellipse cx="64" cy="75" rx="6" ry="6.5" fill="url(#ee)"/><ellipse cx="86" cy="75" rx="6" ry="6.5" fill="url(#ee)"/>
+  <path d="M66 98 Q75 104 84 98" stroke="#5c0602" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <text x="152" y="86" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" fill="#fff" letter-spacing="-1">Альф</text>
+  <text x="155" y="118" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="url(#et)">помощник для бизнеса</text>
+  <path d="M498 38 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z" fill="#fff" opacity=".9"/>
+</svg></div></div>
+ <h1>Всё, что нужно знать для личных продаж — и что с этим делать прямо сейчас</h1>
+ <div class="s">Индексная страница · от каждого тезиса — ссылка на продукт, инструмент, поиск канала и на Альфа · <a class="ln" href="sales-v1-text.html">исходный текст без ссылок</a></div>
+</div><div class="av"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Альф — аватар помощника, v1.1">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab8"/><stop offset=".45" stop-color="#8b6cff"/><stop offset="1" stop-color="#5fe3f0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4fa0" stop-opacity=".85"/><stop offset=".55" stop-color="#7b5cff" stop-opacity=".35"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="podium" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6aa8"/><stop offset=".5" stop-color="#ff3b52"/><stop offset="1" stop-color="#9a6bff"/></linearGradient>
+    <linearGradient id="body" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ff6a52"/><stop offset=".55" stop-color="#ef3124"/><stop offset="1" stop-color="#b3120a"/></linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d36"/><stop offset=".6" stop-color="#0b0c10"/><stop offset="1" stop-color="#1b2a3a"/></linearGradient>
+    <radialGradient id="eye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bdf7ff"/><stop offset="1" stop-color="#3fd0e6"/></radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c0cc"/><stop offset="1" stop-color="#6b7380"/></linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#7fe6f2" stop-opacity=".8"/><stop offset="1" stop-color="#5a6cff" stop-opacity=".7"/></radialGradient>
+    <clipPath id="clip"><rect x="4" y="4" width="232" height="232" rx="54"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="54" fill="url(#tile)"/>
+  <g clip-path="url(#clip)">
+    <ellipse cx="120" cy="214" rx="120" ry="44" fill="url(#glow)"/>
+    <path d="M44 204 L196 204 L184 240 L56 240 Z" fill="url(#podium)" opacity=".95"/>
+    <ellipse cx="120" cy="204" rx="76" ry="12" fill="#ffd0e4" opacity=".9"/>
+    <ellipse cx="120" cy="204" rx="62" ry="8" fill="#ff7ab8" opacity=".6"/>
+  </g>
+  <rect x="4" y="4" width="232" height="232" rx="54" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  <!-- антенна -->
+  <rect x="117" y="32" width="6" height="24" rx="3" fill="#c9ced6"/>
+  <circle cx="120" cy="30" r="10" fill="url(#chrome)"/><circle cx="117" cy="27" r="3.5" fill="#fff"/>
+  <!-- тень корпуса -->
+  <ellipse cx="120" cy="200" rx="50" ry="7" fill="#000" opacity=".35"/>
+  <!-- корпус -->
+  <rect x="50" y="52" width="140" height="146" rx="62" fill="url(#body)"/>
+  <path d="M70 80 Q90 58 128 58" stroke="#ffffff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="164" cy="168" rx="18" ry="10" fill="#7a0904" opacity=".35"/>
+  <!-- визор -->
+  <rect x="64" y="94" width="112" height="50" rx="25" fill="url(#visor)"/>
+  <rect x="64" y="94" width="112" height="50" rx="25" fill="none" stroke="#5fe3f0" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M78 104 Q100 98 124 102" stroke="#ffffff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="98" cy="120" rx="10" ry="11" fill="url(#eye)"/><ellipse cx="142" cy="120" rx="10" ry="11" fill="url(#eye)"/>
+  <circle cx="101" cy="116" r="3" fill="#fff"/><circle cx="145" cy="116" r="3" fill="#fff"/>
+  <!-- улыбка -->
+  <path d="M104 162 Q120 174 136 162" stroke="#5c0602" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- лупа -->
+  <line x1="186" y1="184" x2="206" y2="206" stroke="#b9c0cc" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="172" cy="168" r="25" fill="url(#lens)"/>
+  <circle cx="172" cy="168" r="25" fill="none" stroke="url(#chrome)" stroke-width="7"/>
+  <path d="M159 158 Q165 150 174 150" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+  <!-- искра -->
+  <path d="M52 52 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffffff" opacity=".9"/>
+</svg></div></header>
 
-<h1>Практики продаж и свойства продуктов</h1>
-<p class="lead">Первая половина — что именно продаётся в каждом из четырёх классов и за что человек говорит «да». Вторая — девятнадцать практик, и у каждой проставлено, какой драйвер она двигает, сколько это стоит в рублях и по чему понять, что она работает. Цены взяты из <a href="drivers.html">модели драйверов</a> на её исходных значениях.</p>
-
-<div class="bn">
-<b>Как этим пользоваться.</b> Практики нельзя брать по одной сверху списка. Модель показала, что поодиночке драйверы почти бессильны: охват зажат между временем и базой, а конверсия — произведение, где сомножители перемножаются. Поэтому практики собраны в пакеты, и брать надо пакет целиком. Внутри пакета порядок уже произвольный.
-</div>
-
-<h2>Часть первая. Свойства продуктов</h2>
-<p class="note">Для продажи важны не банковские формулировки, а четыре вещи: что человек получает, по какому признаку узнать, что ему это нужно сейчас, чем предложение выигрывает у того, что у него уже есть, и обо что разговор обычно спотыкается. Цифры тарифов ниже помечены как требующие сверки: в открытых источниках они противоречат друг другу и быстро устаревают, поэтому перед разговором их надо брать из витрины в кабинете, а не отсюда.</p>
-
-<div class="prod">
-<div class="hd"><h3>A — дебетовая карта, Госуслуги, траты</h3>
-<div class="m">13 баллов · 1,0 часа на клиента · около четырёх контактов на сделку · самый массовый класс</div></div>
-<div class="bd">
-<h4>Что человек получает</h4>
-<p>Бесплатную карту, которой можно не пользоваться без всяких последствий, и кешбэк за то, что он и так покупает. Главное в разговоре — именно отсутствие риска: обслуживание бесплатное без условий по обороту и остатку, то есть карта, которая просто лежит, не стоит ничего.</p>
-<h4>Кому нужно сейчас</h4>
-<ul>
-<li>У кого основная карта с платным обслуживанием или с условием «трать от стольких-то».</li>
-<li>Кто недоволен своим кешбэком или не понимает, за что его дают.</li>
-<li>Кому нужна вторая карта «под подписки» или «под отпуск», чтобы не смешивать.</li>
-<li>Кто недавно сменил работу: зарплатный проект меняется, момент открыт.</li>
-<li>Кто заходит на Госуслуги и жалуется на подтверждение личности.</li>
-</ul>
-<h4>Чем выигрывает</h4>
-<p>Повышенный кешбэк в выбранных категориях и случайная категория с высоким процентом каждую неделю; подтверждение личности на Госуслугах через банк, без похода в МФЦ. Потолок кешбэка от банка — 5 000 ₽ в месяц: об этом лучше сказать самому, потому что человек всё равно его найдёт.</p>
-<h4>Обо что спотыкается</h4>
-<ul>
-<li><b>«У меня уже три карты».</b> Ответ не «возьмите четвёртую», а «какая из них платная — её и закроете».</li>
-<li><b>«Кешбэк баллами, а не деньгами».</b> Баллы переводятся в рубли на счёт в приложении, курс один к одному. Надо знать и говорить прямо.</li>
-<li><b>«Там наверняка подвох».</b> Подвох назвать самому: уведомления платные, лимит кешбэка 5 000 ₽.</li>
-</ul>
-<h4>Как превращается в баллы</h4>
-<p>Не за карту, а за каждое выполненное условие отдельно: пополнение от 10 000 ₽ в первом месяце — балл, от 30 000 ₽ — ещё, оплата ЖКУ или штрафов — ещё. Отсюда разброс: один клиент стоит 1 балл, другой 8. Значит, работа не заканчивается оформлением — она с него начинается.</p>
-<p class="hint"><span class="tag warn">сверить</span> Размер кешбэка по категориям, стоимость уведомлений и лимит — только из витрины.</p>
-</div>
-</div>
-
-<div class="prod">
-<div class="hd"><h3>B — кредитная карта, расчётный счёт, регистрация бизнеса</h3>
-<div class="m">15 баллов · 1,6 часа на клиента · около десяти контактов на сделку · решение принимает банк</div></div>
-<div class="bd">
-<h4>Что человек получает</h4>
-<p>По кредитке — длинный беспроцентный период и возможность не трогать свои деньги. По счёту для ИП и ООО — бесплатное открытие и тариф, который можно подобрать под обороты, вплоть до нулевого обслуживания при небольших поступлениях. По регистрации бизнеса — что всё делается за него.</p>
-<h4>Кому нужно сейчас</h4>
-<ul>
-<li>Кто собирается на крупную покупку и думает про рассрочку в магазине.</li>
-<li>Кто уже платит за обслуживание счёта в другом банке.</li>
-<li>Кто открывает ИП или ООО — тут повод одноразовый и острый.</li>
-<li>Самозанятые, которым стало тесно: это самый частый переход в ИП.</li>
-<li>У кого сезонный бизнес: в низкий сезон обороты падают, а плата за счёт остаётся.</li>
-</ul>
-<h4>Чем выигрывает</h4>
-<p>По счёту — тариф без абонентской платы при поступлениях до миллиона в месяц; бесплатные переводы между юрлицами и ИП внутри банка. По кредитке — длинный грейс-период, часть которого включается отдельно в приложении.</p>
-<h4>Обо что спотыкается</h4>
-<ul>
-<li><b>«Мне не одобрят».</b> Отказы здесь обычное дело, и это не ваша вина. Но заведомо непроходные заявки лучше не подавать: они съедают время и портят вашу статистику. Модель оценивает отказы в четверть заявок.</li>
-<li><b>«Сто дней — это правда?».</b> Источники расходятся: базовый период короче, а продление подключается отдельно и в разное время бывает платным. Отвечать надо по витрине, а не по рекламе — иначе разговор сгорит на следующем шаге.</li>
-<li><b>«Я уже где-то обслуживаюсь».</b> Считать вместе, сколько он платит сейчас: переход окупается именно арифметикой.</li>
-</ul>
-<p class="hint"><span class="tag warn">сверить</span> Длину беспроцентного периода, условия и стоимость его продления, границы тарифов РКО.</p>
-</div>
-</div>
-
-<div class="prod">
-<div class="hd"><h3>C — КАСКО, эквайринг</h3>
-<div class="m">25 баллов · 2,4 часа на клиента · около тридцати контактов на сделку · продаётся только по поводу</div></div>
-<div class="bd">
-<h4>Что человек получает</h4>
-<p>Страховку на машину или приём карт в своей точке. Ни то ни другое не покупается «вообще»: покупается тогда, когда покупается машина или открывается торговля.</p>
-<h4>Кому нужно сейчас</h4>
-<ul>
-<li>Кто берёт машину — особенно в кредит, где КАСКО фактически обязательно.</li>
-<li>У кого заканчивается полис: дата известна заранее, её можно записать.</li>
-<li>Кто открывает точку, кофейню, барбершоп, пункт выдачи.</li>
-<li>Кто торгует и до сих пор принимает переводом на карту.</li>
-</ul>
-<h4>Чем выигрывает</h4>
-<p>Оформление в одном месте со счётом и картой, без отдельного похода к страховому агенту. Для эквайринга — связка со счётом, то есть деньги приходят туда же.</p>
-<h4>Обо что спотыкается</h4>
-<ul>
-<li><b>Повода нет.</b> Это главное: тридцать контактов на сделку означают, что класс не масштабируется усилием. Его нельзя продавать чаще — можно только оказаться там, где повод возникает сам.</li>
-<li><b>Цена.</b> По КАСКО сравнение идёт жёстко, и выиграть можно не всегда.</li>
-</ul>
-<div class="ok">Правильная практика по этому классу — не обзвон, а договорённость с теми, у кого поводы появляются каждый день: автосалон, автоподбор, бухгалтер, который ведёт десяток ИП, площадка для аренды помещений. Один такой источник заменяет сотню холодных контактов.</div>
-<p class="hint"><span class="tag warn">сверить</span> Тарифы эквайринга и условия КАСКО: в открытых источниках их практически нет, они обсуждаются индивидуально.</p>
-</div>
+<div class="kpi">
+ <a class="k k1" href="#cls-a"><b>13</b><span>баллов класс A · 1,0 ч · 4 контакта</span></a>
+ <a class="k k2" href="#cls-b"><b>15</b><span>класс B · 1,6 ч · 10 контактов</span></a>
+ <a class="k k3" href="#cls-c"><b>25</b><span>класс C · 2,4 ч · 29 контактов</span></a>
+ <a class="k k4" href="#cls-d"><b>90</b><span>класс D · 6,0 ч · 81 контакт</span></a>
+ <a class="k k5" href="#prak"><b>19</b><span>практик в пяти пакетах</span></a>
+ <a class="k k6" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener"><b>120&nbsp;₽</b><span>ставка своего балла на А6 → кабинет</span></a>
 </div>
 
-<div class="prod">
-<div class="hd"><h3>D — HR-кандидат до трудового договора</h3>
-<div class="m">90 баллов · 6,0 часов на клиента · около восьмидесяти контактов на сделку · самый дорогой и самый непроверенный</div></div>
-<div class="bd">
-<h4>Что человек получает</h4>
-<p>Работу. Это не продажа продукта, и разговор устроен совсем иначе: вы не уговариваете, а сообщаете о возможности тому, кто и так в поиске.</p>
-<h4>Кому нужно сейчас</h4>
-<ul>
-<li>Кто только что уволился или говорит, что «надоело».</li>
-<li>Студенты старших курсов и выпускники.</li>
-<li>Люди из закрывшихся точек и сокращённых отделов.</li>
-<li>Те, кто уже пробовал продавать: страховые агенты, риелторы, продавцы в салонах связи.</li>
-</ul>
-<h4>Чем интересен для узла</h4>
-<p>Девяносто баллов — это примерно семь клиентов класса A за одного человека. При шести часах работы класс всё равно даёт около 870 ₽ в час, что выше, чем у любого другого класса, кроме доведения уже приведённых клиентов. При этом ему сейчас отдан один процент внимания — отсюда и ноль сделок.</p>
-<h4>Обо что спотыкается</h4>
-<ul>
-<li><b>Длинный цикл.</b> До договора доходит меньше одного из восьмидесяти тронутых, и между разговором и баллом проходят недели.</li>
-<li><b>Непроверенные условия.</b> Мы не сверяли, за что именно и в какой момент начисляется балл. Это первое, что надо спросить в банке: на девяноста баллах легко построить план, который не выполнится.</li>
-</ul>
-<p class="hint"><span class="tag bad">проверить в первую очередь</span> Момент начисления, сумма, требования к кандидату.</p>
+<p class="lead" style="color:#c2c6cd;margin-top:14px">Страница устроена так: слева тезис, справа и снизу — что по нему открыть, где это посмотреть у банка, где найти такого клиента и что из этого делает <a class="ln" href="alf.html" style="color:#fff">Альф</a> вместо вас. Читать подряд не нужно — нужно нажимать.</p>
+
+<nav class="tabs" role="tablist">
+ <button class="tab on" data-p="cls" role="tab">Четыре класса<span class="opt">4 вопроса</span></button>
+ <button class="tab" data-p="prak" role="tab">Девятнадцать практик<span class="opt">5 пакетов</span></button>
+ <button class="tab" data-p="ord" role="tab">Порядок</button>
+ <button class="tab" data-p="num" role="tab">Числа и модели</button>
+ <button class="tab" data-p="chk" role="tab">Сверить и спросить</button>
+</nav>
+<section class="pane on" id="p-cls">
+<div class="box"><h2>Для продажи важны не банковские формулировки, а четыре вещи</h2>
+<p class="mut">Эти четыре вопроса задаёт себе клиент, когда смотрит на продукт. Ответ на каждый — ниже по каждому классу, и рядом ссылка туда, где это написано у банка.</p>
+<div class="chips" style="margin-top:10px">
+ <a class="chip go" href="#cls-a">1 · Что получает</a>
+ <a class="chip go" href="#cls-a">2 · Кому нужно сейчас</a>
+ <a class="chip go" href="#cls-a">3 · Чем выигрывает</a>
+ <a class="chip go" href="#cls-a">4 · Обо что спотыкается</a>
+ <a class="chip al" href="alf.html">Что из этого делает Альф</a>
+ <a class="chip ex" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Витрина в кабинете</a>
 </div>
+<div class="warn">Цифры тарифов на этой странице помечены как требующие сверки: в открытых источниках они противоречат друг другу и быстро устаревают. Перед разговором берите их из витрины в кабинете, а не отсюда. <a class="ln" href="#chk">Список того, что сверить →</a></div>
 </div>
 
-<h2>Часть вторая. Практики продаж</h2>
-<p class="note">Каждая практика привязана к драйверу из модели. Рубли в заголовке пакета — это то, что даёт пакет целиком при исходных значениях модели; часы — дополнительная нагрузка в месяц. Пакеты идут в том порядке, в каком их стоит брать, а не по размеру денег.</p>
-
-<div class="pk">
-<div class="ph"><b>Пакет 1. Второе предложение и выбор класса</b><span class="v">+2 702 ₽ <span class="u">за 3 ч в месяц · 901 ₽ за час</span></span></div>
-<div class="pr">
-<div class="t">1. Второй продукт тому же клиенту</div>
-<p class="w">Самая дешёвая сделка — у человека, который уже сказал «да». Его не надо искать, ему не надо объяснять, кто вы, и он не стоит ни одного нового контакта. После оформления карты спросить про счёт, про машину, про работу — это две минуты разговора, а не новая продажа.</p>
-<div class="s">«Карту сделали. Вы говорили, что ИП открываете, — счёт где будете держать? Посчитаем, во что обойдётся.»</div>
-<p class="mt">Драйвер: <b>второе предложение своему клиенту</b>, +2 702 ₽ за 3 часа. Признак: доля сделок не-A в общем числе.</p>
-</div>
-<div class="pr">
-<div class="t">2. Квота на класс B — не раньше сегментации</div>
-<p class="w">Здесь мы сами сначала ошиблись, и модель это поймала. Класс B даёт 15 баллов против 13 у A, и кажется, что холодные контакты выгоднее отдавать ему. Но считать надо не баллы за сделку, а баллы за контакт: у A это 2,66 балла, у B — 1,49. Конверсия A вдвое выше, и она съедает всю разницу в баллах. Квота на B при нынешних настройках <b>теряет около 2 100 ₽ в месяц</b>.</p>
-<p class="w">Квота становится осмысленной после сегментации базы: когда вопрос про бизнес задаётся не каждому четвёртому подряд, а тем, у кого бизнес есть. Тогда повод у класса B поднимается с 35 % до 45 %, отдача на контакт растёт до 1,92 — и размен перестаёт быть убыточным.</p>
-<p class="mt">Драйвер: <b>доля внимания на класс B</b>. Сначала практика 10 из третьего пакета, только потом эта.</p>
-</div>
-<div class="pr">
-<div class="t">3. Один HR-разговор в неделю — после календаря поводов</div>
-<p class="w">Та же ловушка в самом остром виде. Девяносто баллов за человека — это семь клиентов с картой, и соблазн велик. Но при поводе в 5 % конверсия класса даёт 1,11 балла на контакт против 2,66 у A, и перевод внимания <b>теряет около 1 500 ₽</b>.</p>
-<p class="w">Зато после работы с поводом картина переворачивается: при 15 % повода класс D даёт <b>3,33 балла на контакт</b> — больше, чем A. Это единственный класс, который обгоняет карту, и именно он оправдывает всю возню с поводами. Но порядок жёсткий: сначала повод, потом внимание.</p>
-<p class="mt">Драйвер: <b>доля внимания на класс D</b>. Сначала практика 11, только потом эта.</p>
-</div>
-</div>
-
-<div class="card" style="margin-top:4px">
-<p style="margin-top:0"><b>Баллов на один контакт — главная таблица для выбора класса.</b> Это конверсия класса, умноженная на его баллы: сколько приносит один контакт, отданный этому классу.</p>
-<div class="scroll">
-<table><thead><tr><th>Класс</th><th class="n">Баллов за сделку</th><th class="n">Конверсия</th><th class="n">Б на контакт</th><th class="n">После работы с поводом</th></tr></thead><tbody>
-<tr><td>A · карта</td><td class="n">13</td><td class="n">20,5 %</td><td class="n"><b>2,66</b></td><td class="n">3,14</td></tr>
-<tr><td>B · кредитка, РКО</td><td class="n">15</td><td class="n">10,0 %</td><td class="n">1,49</td><td class="n">1,92</td></tr>
-<tr><td>C · КАСКО, эквайринг</td><td class="n">25</td><td class="n">3,4 %</td><td class="n">0,85</td><td class="n">2,13</td></tr>
-<tr><td>D · HR-кандидат</td><td class="n">90</td><td class="n">1,2 %</td><td class="n">1,11</td><td class="n"><b>3,33</b></td></tr>
-</tbody></table>
-</div>
-<p class="hint">Левая колонка объясняет, почему класс A остаётся основным, несмотря на самые низкие баллы за сделку. Правая объясняет, ради чего стоит работать с поводом: только там классы C и D перестают быть декоративными, а D выходит на первое место.</p>
-</div>
-
-<div class="pk">
-<div class="ph"><b>Пакет 2. Воронка разговора</b><span class="v">+19 712 ₽ <span class="u">за 13 ч в месяц · 1 516 ₽ за час</span></span></div>
-<div class="pr">
-<div class="t">4. Один вопрос вместо презентации</div>
-<p class="w">Презентация продукта работает против вас: она заставляет человека обороняться. Вопрос о его собственной ситуации переводит разговор в режим, где он сам ищет повод. Конверсия разговора в модели — 62 %, и это самый большой запас хода среди всех сомножителей.</p>
-<div class="s">Вместо «у нас бесплатная карта с кешбэком до тридцати процентов» — «а вы за свою карту платите что-нибудь?»</div>
-<p class="mt">Драйвер: <b>конверсия разговора</b>, +9 981 ₽ за 5 часов. Признак: доля разговоров, дошедших до согласия.</p>
-</div>
-<div class="pr">
-<div class="t">5. Разбор каждого отказа в тот же день</div>
-<p class="w">Отказ забывается за сутки, и вместе с ним исчезает единственный бесплатный источник улучшений. Одна строка в тетради: кто, на каком месте остановился, какими словами. Через месяц в этих строках видно три-четыре повторяющихся причины, и на каждую готовится ответ заранее.</p>
-<p class="mt">Драйвер: <b>конверсия разговора</b>. Признак: список причин отказа существует и сокращается.</p>
-</div>
-<div class="pr">
-<div class="t">6. Оформление здесь и сейчас</div>
-<p class="w">Между «да» и оформлением теряется каждый десятый. Причина почти всегда механическая: ссылку пришлю позже, у меня не с собой, давайте вечером. Ссылка должна быть в руках, заявка заполняться при человеке, а не после.</p>
-<p class="mt">Драйвер: <b>простота оформления</b>, +2 578 ₽ за 2 часа. Признак: доля согласившихся, кто оформил в тот же день.</p>
-</div>
-<div class="pr">
-<div class="t">7. Рекомендация вместо холодного захода</div>
-<p class="w">Доверие в модели стоит 80 % и поднимается до 90 % не словами, а тем, через кого вы пришли. Переход от «я звоню предложить» к «мне ваш номер дал Сергей, он у меня карту делал» меняет не вежливость, а конверсию.</p>
-<p class="mt">Драйвер: <b>доверие</b>, +4 834 ₽ за 6 часов. Признак: доля контактов, пришедших по рекомендации.</p>
-</div>
-</div>
-
-<div class="pk">
-<div class="ph"><b>Пакет 3. Место и повод</b><span class="v">+30 259 ₽ <span class="u">за 36 ч в месяц · 841 ₽ за час</span></span></div>
-<div class="pr">
-<div class="t">8. Продавать там, где решается смежная задача</div>
-<p class="w">Самый весомый отдельный драйвер во всей модели: место предложения даёт +17 404 ₽. Одно и то же предложение в разговоре ни о чём и в точке, где человек уже занят смежным делом, срабатывает с разной частотой почти в полтора раза. Автосалон для КАСКО, бухгалтерия и коворкинг для счёта, пункт выдачи и кофейня для эквайринга.</p>
-<p class="mt">Драйвер: <b>место предложения</b>. Признак: доля сделок, пришедших не из личного круга.</p>
-</div>
-<div class="pr">
-<div class="t">9. Три постоянные точки присутствия</div>
-<p class="w">Разовая вылазка не считается. Нужна договорённость, по которой вы бываете там регулярно и вас там знают. Три точки — это и место, и пополнение базы одновременно, то есть практика работает сразу на два драйвера.</p>
-<p class="mt">Драйверы: <b>место</b> и <b>пополнение базы</b>. Признак: точки названы поимённо, есть расписание.</p>
-</div>
-<div class="pr">
-<div class="t">10. Сегментация базы по маркерам повода</div>
-<p class="w">Повод у класса A — 55 %, у B — 35 %. Поднимаются они не уговорами, а отбором: прежде чем звонить, разметить базу по признакам. Платит за карту · есть ИП · меняет работу · покупает машину · торгует. Разметка один раз делается за вечер и дальше только дополняется.</p>
-<p class="mt">Драйверы: <b>повод у классов A и B</b>, +7 699 ₽ за 8 часов. Признак: перед обходом известно, кому что предлагать.</p>
-</div>
-<div class="pr">
-<div class="t">11. Календарь поводов</div>
-<p class="w">Повод чаще всего имеет дату: заканчивается полис, сдаётся отчётность, начинается сезон, выходит из декрета. Записанная дата превращает холодный контакт в своевременный — и это единственный способ поднять повод у класса C, где ждать приходится событие, а не решение.</p>
-<p class="mt">Драйвер: <b>повод у класса C</b>. Признак: в календаре есть записи на месяцы вперёд.</p>
-</div>
-<div class="pr">
-<div class="t">12. Поставщики поводов вместо обзвона</div>
-<p class="w">Для класса C тридцать контактов на сделку — приговор обзвону. Зато у автосалона, автоподбора или бухгалтера поводы возникают ежедневно. Договорённость с одним таким человеком заменяет сотню звонков и переводит класс C из декоративного в рабочий.</p>
-<p class="mt">Драйвер: <b>повод у класса C</b>. Признак: есть хотя бы один источник, который приводит людей сам.</p>
-</div>
-</div>
-
-<div class="pk">
-<div class="ph"><b>Пакет 4. Охват целиком</b><span class="v">+40 433 ₽ <span class="u">за 56 ч в месяц · 722 ₽ за час</span></span></div>
-<div class="pr">
-<div class="t">13. Список базы на бумаге</div>
-<p class="w">База в голове всегда меньше настоящей раза в три. Выписать всех: телефонная книга, переписки, бывшие коллеги, родители одноклассников детей, соседи, мастера, врачи. Пока база не выписана, все разговоры о её размере — догадки.</p>
-<p class="mt">Драйвер: <b>размер базы</b>. Признак: список существует в одном файле и у каждого проставлена отметка.</p>
-</div>
-<div class="pr">
-<div class="t">14. Правило одной рекомендации с каждой сделки</div>
-<p class="w">Без пополнения база выгорает за несколько месяцев, и никакая конверсия этого не исправит. Одна рекомендация с каждой состоявшейся сделки — это примерно тридцать новых людей в месяц, то есть удвоение нынешнего притока.</p>
-<div class="s">«Кому из ваших знакомых это было бы так же полезно? Не обязательно сейчас — просто назовите, я напишу.»</div>
-<p class="mt">Драйвер: <b>пополнение базы</b>. Признак: число новых людей за месяц, а не ощущение.</p>
-</div>
-<div class="pr">
-<div class="t">15. Блоки обхода по два часа</div>
-<p class="w">Контакты в разбивку по десять минут стоят вдвое дороже по времени, чем те же контакты подряд: каждый раз заново входишь в разговор. Два часа подряд без переключений поднимают темп с четырёх человек в час до шести, и это обходится почти даром.</p>
-<p class="mt">Драйвер: <b>темп контактов</b>, 714 ₽ за час усилия. Признак: в календаре есть блоки, и они не переносятся.</p>
-</div>
-<div class="pr">
-<div class="t">16. Короткое первое касание</div>
-<p class="w">В первом контакте не продавать, а выяснять повод. Это противоречит привычке, зато втрое сокращает время на тех, у кого повода нет, и освобождает его для тех, у кого есть.</p>
-<p class="mt">Драйвер: <b>темп контактов</b>. Признак: средняя длина первого разговора.</p>
-</div>
-<div class="pr">
-<div class="t">17. Часы обхода отдельной строкой</div>
-<p class="w">Главная ловушка узла: оформление и сопровождение уже приведённых клиентов съедают время обхода, и число новых сделок тихо падает. Часы обхода надо планировать первыми, а не остатком.</p>
-<div class="bn"><b>Что показала модель.</b> Поодиночке эти пять практик дают гроши: нарастить базу бесполезно, пока не хватает времени её обойти, а нарастить часы бесполезно, когда база заканчивается. Вместе они дают в четырнадцать раз больше, чем по отдельности. Поэтому пакет берётся целиком или не берётся вовсе.</div>
-<p class="mt">Драйвер: <b>часы обхода</b>. Признак: обход стоит в календаре раньше, чем всё остальное.</p>
-</div>
-</div>
-
-<div class="pk">
-<div class="ph"><b>Пакет 5. После сделки</b><span class="v">множитель на всё <span class="u">см. страницу ядра</span></span></div>
-<div class="pr">
-<div class="t">18. Звонок на третий день: «потратьте пятьсот рублей»</div>
-<p class="w">Этого пакета нет в таблице драйверов, потому что он действует не на число сделок, а на то, превратятся ли они в баллы. Клиент без активации стоит ровно ноль. Получасовая работа по напоминанию — самое дорогое занятие во всей системе: около 3 700 ₽ в час, втрое дороже собственной продажи.</p>
-<div class="s">«Карту получили? Оплатите ей что-нибудь от пятисот рублей — иначе она считается неактивированной. Хоть продукты.»</div>
-<p class="mt">Драйвер: <b>активация</b> на <a href="core.html">странице ядра</a>. Признак: доля клиентов с баллами от числа оформленных.</p>
-</div>
-<div class="pr">
-<div class="t">19. Чек-лист условий сразу при оформлении</div>
-<p class="w">Балл даётся за выполненное условие, а не за человека, и клиент об этом не знает. Список из четырёх строк, отданный ему в день оформления, превращает клиента за один балл в клиента за восемь. Это и есть «доп. условия» из модели — самый дешёвый балл в системе, потому что искать никого не надо.</p>
-<p class="mt">Драйвер: <b>доп. условий на клиента</b>. Признак: среднее число баллов на одного личного клиента.</p>
-</div>
-</div>
-
-<h2>В каком порядке брать</h2>
+<article class="box anchor" id="cls-a" style="background:var(--cy)">
+<div class="hd"><span class="big">A — дебетовая карта, Госуслуги, траты</span><span class="tag r">самый массовый</span></div>
+<p class="mut"><b class="num">13</b> баллов · <b class="num">1,0</b> часа на клиента · около <b class="num">4</b> контактов на сделку · <b class="num">2,66</b> балла на контакт — лучший показатель из всех классов</p>
 <div class="card">
-<div class="scroll">
-<table id="tr"><thead><tr><th>Очередь</th><th>Пакет</th><th class="n">Даёт</th><th class="n">Усилие</th><th class="n">₽ за час</th><th>Почему здесь</th></tr></thead><tbody>
-<tr><td><b>1</b></td><td>После сделки</td><td class="n">множитель</td><td class="n">~4 ч</td><td class="n">≈3 700 ₽</td><td>Дороже всего и ничего не требует: клиенты уже есть.</td></tr>
-<tr><td><b>2</b></td><td>Второе предложение</td><td class="n">+2 702 ₽</td><td class="n">3 ч</td><td class="n">901 ₽</td><td>Контакта не стоит: человек уже ваш. Выбор класса для холодных контактов — только после пакета 4.</td></tr>
-<tr><td><b>3</b></td><td>Воронка разговора</td><td class="n">+19 712 ₽</td><td class="n">13 ч</td><td class="n">1 516 ₽</td><td>Лучшая цена часа среди пакетов. Делать то же самое лучше.</td></tr>
-<tr><td><b>4</b></td><td>Место и повод</td><td class="n">+30 259 ₽</td><td class="n">36 ч</td><td class="n">841 ₽</td><td>Требует договорённостей с людьми, то есть времени на созревание.</td></tr>
-<tr><td><b>5</b></td><td>Охват целиком</td><td class="n">+40 433 ₽</td><td class="n">56 ч</td><td class="n">722 ₽</td><td>Самый большой и самый тяжёлый: 56 часов сверх нынешних, то есть уже не в одиночку.</td></tr>
-</tbody></table>
+ <div class="q"><span class="qn">1</span><div><b>Что человек получает</b><div class="tx">Бесплатную карту, которой можно не пользоваться без последствий, и кешбэк за то, что он и так покупает. Главное в разговоре — именно отсутствие риска: обслуживание бесплатное без условий по обороту и остатку, то есть карта, которая просто лежит, не стоит ничего.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/alfacard/" target="_blank" rel="noopener">Альфа-Карта у банка</a><a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/" target="_blank" rel="noopener">Все дебетовые</a><a class="chip go" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Моя ссылка на оформление</a></div></div></div></div>
+ <div class="q"><span class="qn">2</span><div><b>Кому нужно сейчас</b><div class="tx">У кого основная карта платная или с условием «трать от стольких-то» · кто недоволен кешбэком или не понимает, за что его дают · кому нужна вторая карта под подписки или отпуск · кто недавно сменил работу — зарплатный проект меняется, момент открыт · кто заходит на Госуслуги и жалуется на подтверждение личности.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/help/t/?query=%D0%93%D0%BE%D1%81%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8" target="_blank" rel="noopener">Госуслуги: как подтвердить</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8" target="_blank" rel="noopener">Найти: ремонт техники</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D1%82%D1%83%D1%80%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%B2%D0%BE" target="_blank" rel="noopener">Найти: турагентство</a><a class="chip go" href="sales.html">56 готовых организаций</a></div></div></div></div>
+ <div class="q"><span class="qn">3</span><div><b>Чем выигрывает у того, что уже есть</b><div class="tx">Повышенный кешбэк в выбранных категориях и случайная категория с высоким процентом каждую неделю; подтверждение личности на Госуслугах через банк, без похода в МФЦ. Потолок кешбэка — 5 000 ₽ в месяц: об этом лучше сказать самому, потому что человек всё равно его найдёт.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/cards/" target="_blank" rel="noopener">Сравнить карты у банка</a><a class="chip go" href="sales.html">Свойства в рабочей таблице</a></div></div></div></div>
+ <div class="q"><span class="qn">4</span><div><b>Обо что разговор спотыкается</b><div class="tx"><b>«У меня уже три карты»</b> — ответ не «возьмите четвёртую», а «какая из них платная — её и закроете». <b>«Кешбэк баллами, а не деньгами»</b> — баллы переводятся в рубли на счёт в приложении, курс один к одному; надо знать и говорить прямо. <b>«Там наверняка подвох»</b> — подвох назвать самому: уведомления платные, лимит кешбэка 5 000 ₽.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="#p4">Практика 4: вопрос вместо презентации</a><a class="chip go" href="#p5">Практика 5: разбор отказа в тот же день</a><a class="chip al" href="alf.html">Альф: аргументы и возражения по клиенту</a></div></div></div></div>
 </div>
-<p class="hint">Порядок не по размеру денег, а по тому, что можно начать завтра без чужого участия. Первые два пакета не требуют ни новых людей, ни новых часов — только другого поведения с теми, кто уже есть. Обратите внимание: перевод холодных контактов на классы B и D привязан к третьему пакету, потому что до работы с поводом он убыточен. Последний требует пятидесяти шести дополнительных часов в месяц, а узел уже сейчас тратит около ста восьмидесяти: это прямой разговор о втором человеке, а не о самодисциплине.</p>
-</div>
+<div class="ok" style="background:rgba(255,255,255,.75)"><b>Как превращается в баллы.</b> Не за карту, а за каждое выполненное условие отдельно: пополнение от 10 000 ₽ в первом месяце — балл, от 30 000 ₽ — ещё, оплата ЖКУ или штрафов — ещё. Отсюда разброс: один клиент стоит 1 балл, другой 8. Работа не заканчивается оформлением — она с него начинается.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="#p19">Практика 19: чек-лист условий</a><a class="chip go" href="#p18">Практика 18: звонок на третий день</a><a class="chip go" href="core.html">Параметр «доп. условий» в ядре</a><a class="chip al" href="alf.html">Альф напоминает сам</a></div></div>
+<div class="warn"><b>Сверить в витрине:</b> размер кешбэка по категориям, стоимость уведомлений, лимит. <a class="ln" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Открыть кабинет →</a></div>
+</article>
 
-<h2>Что факт, что оценка</h2>
+<article class="box anchor" id="cls-b" style="background:#ffd1e6">
+<div class="hd"><span class="big">B — кредитная карта, расчётный счёт, регистрация бизнеса</span><span class="tag w">решает банк</span></div>
+<p class="mut"><b class="num">15</b> баллов · <b class="num">1,6</b> часа · около <b class="num">10</b> контактов на сделку · <b class="num">1,49</b> балла на контакт — вдвое меньше A, несмотря на бóльшие баллы</p>
 <div class="card">
-<p><b>Факт.</b> Балл начисляется за выполненное условие, а не за клиента. Ставка своего балла на А6 — 120 ₽. Без активации клиент не даёт баллов.</p>
-<p><b>Из модели.</b> Все рубли в этой странице посчитаны <a href="drivers.html">моделью драйверов</a> на её исходных значениях и меняются вместе с ней. Это не обещание дохода, а вес рычага относительно других рычагов.</p>
-<p><b>Оценка.</b> Свойства продуктов собраны из открытых источников, которые противоречат друг другу по тарифам и срокам. Всё, помеченное «сверить», перед разговором берётся из витрины в кабинете. Условия начисления по HR-классу не проверены вовсе.</p>
-<p class="src">Источники по свойствам продуктов: <a href="https://alfabank.ru/everyday/debit-cards/alfacard/">Альфа-Банк — дебетовая Альфа-Карта</a>, <a href="https://alfabank.ru/sme/tariffs/">Альфа-Банк — тарифы РКО</a>, <a href="https://alfabank.ru/get-money/credit-cards/60-days-grace/">Альфа-Банк — кредитная карта</a>, <a href="https://brobank.ru/banki/alfabank/debit-cards/alfacard/obzor/">Brobank — обзор Альфа-Карты</a>, <a href="https://www.sravni.ru/text/obzor-na-kreditnuyu-kartu-alfa-banka/">Сравни — обзор кредитной карты</a>, <a href="https://www.vbr.ru/novosti/kreditnye-karty/2026/03/16/100-dnei-bez-procentov-alfabank/">Выберу.ru — о сроке беспроцентного периода</a>.</p>
+ <div class="q"><span class="qn">1</span><div><b>Что человек получает</b><div class="tx">По кредитке — длинный беспроцентный период и возможность не трогать свои деньги. По счёту для ИП и ООО — бесплатное открытие и тариф под обороты, вплоть до нулевого обслуживания при небольших поступлениях. По регистрации бизнеса — что всё делается за него.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/get-money/credit-cards/100-days/" target="_blank" rel="noopener">Кредитка 100 дней</a><a class="chip ex" href="https://alfabank.ru/sme/raschetnyj-schet/" target="_blank" rel="noopener">Расчётный счёт</a><a class="chip ex" href="https://alfabank.ru/sme/start-ip/" target="_blank" rel="noopener">Регистрация ИП</a><a class="chip ex" href="https://alfabank.ru/sme/start-ooo/" target="_blank" rel="noopener">Регистрация ООО</a></div></div></div></div>
+ <div class="q"><span class="qn">2</span><div><b>Кому нужно сейчас</b><div class="tx">Кто собирается на крупную покупку и думает про рассрочку · кто уже платит за обслуживание счёта в другом банке · кто открывает ИП или ООО — повод одноразовый и острый · самозанятые, которым стало тесно: самый частый переход в ИП · у кого сезонный бизнес: в низкий сезон обороты падают, а плата за счёт остаётся.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/selfemployed/" target="_blank" rel="noopener">Самозанятым</a><a class="chip go" href="sales.html">Готовые каналы класса B</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8" target="_blank" rel="noopener">Найти: бухгалтеры</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%9E%D0%9E%D0%9E" target="_blank" rel="noopener">Найти: регистраторы</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BA%D0%B8%D0%BD%D0%B3" target="_blank" rel="noopener">Найти: коворкинги</a><a class="chip go" href="#p10">Практика 10: сегментация базы</a></div></div></div></div>
+ <div class="q"><span class="qn">3</span><div><b>Чем выигрывает</b><div class="tx">По счёту — тариф без абонентской платы при поступлениях до миллиона в месяц; бесплатные переводы между юрлицами и ИП внутри банка. По кредитке — длинный грейс-период, часть которого включается отдельно в приложении. Переход окупается арифметикой: считайте вместе, сколько он платит сейчас.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/sme/tariffs/calculator/" target="_blank" rel="noopener">Калькулятор тарифа</a><a class="chip ex" href="https://alfabank.ru/sme/tariffs/compare/" target="_blank" rel="noopener">Сравнение тарифов</a><a class="chip ex" href="https://alfabank.ru/sme/tariffs/nullforservice/" target="_blank" rel="noopener">Нулевое обслуживание</a></div></div></div></div>
+ <div class="q"><span class="qn">4</span><div><b>Обо что спотыкается</b><div class="tx"><b>«Мне не одобрят»</b> — отказы здесь обычное дело и не ваша вина, модель оценивает их в четверть заявок; но заведомо непроходные заявки лучше не подавать. <b>«Сто дней — это правда?»</b> — источники расходятся: базовый период короче, продление подключается отдельно и бывает платным. Отвечать по витрине, а не по рекламе, иначе разговор сгорит на следующем шаге. <b>«Я уже где-то обслуживаюсь»</b> — считать вместе.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Проверить срок в витрине</a><a class="chip go" href="#p2">Практика 2: квота на B — не раньше сегментации</a><a class="chip al" href="alf.html">Альф размечает, у кого есть ИП или ООО</a></div></div></div></div>
+</div>
+<div class="warn"><b>Сверить в витрине:</b> длину беспроцентного периода, условия и стоимость его продления, границы тарифов РКО.</div>
+</article>
+<article class="box anchor" id="cls-c" style="background:var(--lm)">
+<div class="hd"><span class="big">C — КАСКО, эквайринг</span><span class="tag v">только по поводу</span></div>
+<p class="mut"><b class="num">25</b> баллов · <b class="num">2,4</b> часа · около <b class="num">29</b> контактов на сделку · <b class="num">0,85</b> балла на контакт — худший показатель, пока нет повода; <b class="num">2,13</b> после работы с поводом</p>
+<div class="card">
+ <div class="q"><span class="qn">1</span><div><b>Что человек получает</b><div class="tx">Страховку на машину или приём карт в своей точке. Ни то ни другое не покупается «вообще»: покупается тогда, когда покупается машина или открывается торговля.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/retail/insurance-digital/" target="_blank" rel="noopener">Страхование у банка</a><a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/" target="_blank" rel="noopener">Торговый эквайринг</a><a class="chip ex" href="https://alfabank.ru/sme/payservice/internet-acquiring/" target="_blank" rel="noopener">Интернет-эквайринг</a><a class="chip ex" href="https://alfabank.ru/sme/payservice/alfa-kassa/" target="_blank" rel="noopener">Альфа-Касса</a></div></div></div></div>
+ <div class="q"><span class="qn">2</span><div><b>Кому нужно сейчас</b><div class="tx">Кто берёт машину — особенно в кредит, где КАСКО фактически обязательно · у кого заканчивается полис: дата известна заранее, её можно записать · кто открывает точку, кофейню, барбершоп, пункт выдачи · кто торгует и до сих пор принимает переводом на карту.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="#p11">Практика 11: календарь поводов</a><a class="chip go" href="sales.html">Готовые каналы класса C</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B0%D0%BB%D0%BE%D0%BD" target="_blank" rel="noopener">Добрать: автосалоны</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80" target="_blank" rel="noopener">Найти: страховые брокеры</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D0%BE-%D0%BA%D0%B0%D1%81%D1%81%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B" target="_blank" rel="noopener">Найти: кассы</a></div></div></div></div>
+ <div class="q"><span class="qn">3</span><div><b>Чем выигрывает</b><div class="tx">Оформление в одном месте со счётом и картой, без отдельного похода к страховому агенту. Для эквайринга — связка со счётом: деньги приходят туда же.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/terminals-comparison/" target="_blank" rel="noopener">Сравнение терминалов</a><a class="chip go" href="#p1">Практика 1: второй продукт тому же клиенту</a></div></div></div></div>
+ <div class="q"><span class="qn">4</span><div><b>Обо что спотыкается</b><div class="tx"><b>Повода нет</b> — это главное. Двадцать девять контактов на сделку означают, что класс не масштабируется усилием. Его нельзя продавать чаще — можно только оказаться там, где повод возникает сам. <b>Цена</b> — по КАСКО сравнение идёт жёстко, и выиграть можно не всегда.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="#p12">Практика 12: поставщики поводов вместо обзвона</a><a class="chip go" href="#p8">Практика 8: продавать там, где решается смежная задача</a><a class="chip al" href="alf.html">Альф следит за датами полисов и покупок</a></div></div></div></div>
+</div>
+<div class="ok" style="background:rgba(255,255,255,.8)"><b>Правильная практика по этому классу — не обзвон, а договорённость с теми, у кого поводы появляются каждый день:</b> автосалон, автоподбор, бухгалтер, который ведёт десяток ИП, площадка для аренды помещений. Один такой источник заменяет сотню холодных контактов.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="sales.html">Список каналов с телефонами</a><a class="chip go" href="work.html">Поставить в недельный план</a></div></div>
+<div class="warn"><b>Сверить:</b> тарифы эквайринга и условия КАСКО — в открытых источниках их практически нет, они обсуждаются индивидуально.</div>
+</article>
+
+<article class="box anchor" id="cls-d" style="background:#d9ceff">
+<div class="hd"><span class="big">D — HR-кандидат до трудового договора</span><span class="tag r">непроверенный</span></div>
+<p class="mut"><b class="num">90</b> баллов · <b class="num">6,0</b> часов · около <b class="num">81</b> контакта на сделку · <b class="num">1,11</b> балла на контакт сейчас, <b class="num">3,33</b> после работы с поводом — единственный класс, который обгоняет карту</p>
+<div class="card">
+ <div class="q"><span class="qn">1</span><div><b>Что человек получает</b><div class="tx">Работу. Это не продажа продукта, и разговор устроен иначе: вы не уговариваете, а сообщаете о возможности тому, кто и так в поиске.
+ <div class="chips" style="margin-top:8px"><a class="chip ex" href="https://alfabank.ru/job/vacancies/" target="_blank" rel="noopener">Вакансии банка</a><a class="chip ex" href="https://alfabank.ru/alfafuture/ichoosealfa/vacancies/" target="_blank" rel="noopener">Я выбираю Альфу</a></div></div></div></div>
+ <div class="q"><span class="qn">2</span><div><b>Кому нужно сейчас</b><div class="tx">Кто только что уволился или говорит, что «надоело» · студенты старших курсов и выпускники · люди из закрывшихся точек и сокращённых отделов · те, кто уже пробовал продавать: страховые агенты, риелторы, продавцы в салонах связи.
+ <div class="chips" style="margin-top:8px"><a class="chip sr" href="https://2gis.ru/moscow/search/%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%BE%D1%81%D1%82%D0%B8" target="_blank" rel="noopener">Найти: центры занятости</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%B4%D0%B6" target="_blank" rel="noopener">Найти: колледжи</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B8" target="_blank" rel="noopener">Найти: курсы переподготовки</a><a class="chip go" href="sales.html">9 готовых адресов в списке</a></div></div></div></div>
+ <div class="q"><span class="qn">3</span><div><b>Чем интересен для узла</b><div class="tx">Девяносто баллов — примерно семь клиентов класса A за одного человека. При шести часах работы класс даёт около 870 ₽ в час, выше, чем у любого другого класса, кроме доведения уже приведённых клиентов. При этом ему сейчас отдан один процент внимания — отсюда и ноль сделок.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="strategy.html">Юнит-экономика в стратегии</a><a class="chip go" href="drivers.html">Доля внимания на класс D</a><a class="chip go" href="core.html">Параметр в ядре</a></div></div></div></div>
+ <div class="q"><span class="qn">4</span><div><b>Обо что спотыкается</b><div class="tx"><b>Длинный цикл</b> — до договора доходит меньше одного из восьмидесяти тронутых, и между разговором и баллом проходят недели. <b>Непроверенные условия</b> — мы не сверяли, за что именно и в какой момент начисляется балл. Это первое, что надо спросить в банке: на девяноста баллах легко построить план, который не выполнится.
+ <div class="chips" style="margin-top:8px"><a class="chip go" href="#chk">Что спросить в банке</a><a class="chip go" href="#p3">Практика 3: один HR-разговор в неделю</a></div></div></div></div>
+</div>
+<div class="warn"><b>Проверить в первую очередь:</b> момент начисления, сумма, требования к кандидату. Это самое большое непроверенное число во всей модели.</div>
+</article>
+
+<div class="box"><h2>Баллов на один контакт — главная таблица для выбора класса</h2>
+<p class="mut">Это конверсия класса, умноженная на его баллы: сколько приносит один контакт, отданный этому классу. Левая колонка объясняет, почему класс A остаётся основным несмотря на самые низкие баллы за сделку. Правая — ради чего стоит работать с поводом.</p>
+<div class="scroll"><table>
+<tr><th>Класс</th><th class="n">Баллов за сделку</th><th class="n">Конверсия</th><th class="n">Б на контакт</th><th class="n">После работы с поводом</th><th>Открыть</th></tr>
+<tr><td><a class="ln" href="#cls-a">A · карта</a></td><td class="n">13</td><td class="n">20,5 %</td><td class="n">2,66</td><td class="n">3,14</td><td><a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/alfacard/" target="_blank" rel="noopener">продукт</a></td></tr>
+<tr><td><a class="ln" href="#cls-b">B · кредитка, РКО</a></td><td class="n">15</td><td class="n">10,0 %</td><td class="n">1,49</td><td class="n">1,92</td><td><a class="chip ex" href="https://alfabank.ru/sme/raschetnyj-schet/" target="_blank" rel="noopener">продукт</a></td></tr>
+<tr><td><a class="ln" href="#cls-c">C · КАСКО, эквайринг</a></td><td class="n">25</td><td class="n">3,4 %</td><td class="n">0,85</td><td class="n">2,13</td><td><a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/" target="_blank" rel="noopener">продукт</a></td></tr>
+<tr><td><a class="ln" href="#cls-d">D · HR-кандидат</a></td><td class="n">90</td><td class="n">1,2 %</td><td class="n">1,11</td><td class="n">3,33</td><td><a class="chip ex" href="https://alfabank.ru/job/vacancies/" target="_blank" rel="noopener">вакансии</a></td></tr>
+</table></div>
+<div class="chips" style="margin-top:10px"><a class="chip go" href="drivers.html">Откуда эти конверсии</a><a class="chip go" href="core.html">Пересчитать в ядре</a><a class="chip go" href="calc2.html">Подставить свои числа</a><a class="chip al" href="alf.html">Альф отсеивает тех, кому не нужно</a></div>
+</div>
+</section>
+<section class="pane" id="p-prak">
+<div class="box"><h2 class="anchor" id="prak">Практики нельзя брать по одной сверху списка</h2>
+<p class="mut">Модель показала, что поодиночке драйверы почти бессильны: охват зажат между временем и базой, а конверсия — произведение, где сомножители перемножаются. Поэтому практики собраны в пакеты, и брать надо пакет целиком. Внутри пакета порядок произвольный. Рубли в заголовке пакета — то, что даёт пакет целиком при исходных значениях модели; часы — дополнительная нагрузка в месяц.</p>
+<div class="chips" style="margin-top:10px"><a class="chip go" href="drivers.html">Модель драйверов, откуда рубли</a><a class="chip go" href="work.html">Включить практики и замерить факт</a><a class="chip go" href="#ord">В каком порядке брать</a></div>
 </div>
 
-<p class="note" style="margin-top:28px">Эти же практики как рабочий инструмент с переключателями, недельным планом и замером факта — <a href="work.html">на отдельной странице</a>. Рядом: <a href="drivers.html">драйверы числа сделок</a>, <a href="core.html">параметры ядра</a>, <a href="four.html">развёрнутая модель выплаты</a>.</p>
+<div class="pk pk1"><div class="hd"><span class="big">Пакет 1. Второе предложение и выбор класса</span><span class="tag r">+2 702 ₽ за 3 ч · 901 ₽/час</span></div>
+ <div class="pr2 anchor" id="p1"><span class="n">1</span><div><b>Второй продукт тому же клиенту</b>
+  <p>Самая дешёвая сделка — у человека, который уже сказал «да». Его не надо искать, ему не надо объяснять, кто вы, и он не стоит ни одного нового контакта. После оформления карты спросить про счёт, про машину, про работу — это две минуты разговора, а не новая продажа.</p>
+  <div class="say">«Карту сделали. Вы говорили, что ИП открываете, — счёт где будете держать? Посчитаем, во что обойдётся.»</div>
+  <div class="chips"><a class="chip go" href="#cls-b">Что предлагать: класс B</a><a class="chip ex" href="https://alfabank.ru/sme/tariffs/calculator/" target="_blank" rel="noopener">Посчитать тариф при нём</a><a class="chip go" href="drivers.html">Драйвер: второе предложение</a><a class="chip al" href="alf.html">Альф подсказывает второе, пока повод не остыл</a></div>
+  <p class="mut">Признак, что работает: доля сделок не-A в общем числе.</p></div></div>
+ <div class="pr2 anchor" id="p2"><span class="n">2</span><div><b>Квота на класс B — не раньше сегментации</b>
+  <p>Здесь мы сами сначала ошиблись, и модель это поймала. Класс B даёт 15 баллов против 13 у A, и кажется, что холодные контакты выгоднее отдавать ему. Но считать надо не баллы за сделку, а баллы за контакт: у A это 2,66, у B — 1,49. Конверсия A вдвое выше, и она съедает всю разницу. Квота на B при нынешних настройках теряет около 2 100 ₽ в месяц.</p>
+  <p>Квота становится осмысленной после сегментации базы: когда вопрос про бизнес задаётся не каждому четвёртому подряд, а тем, у кого бизнес есть. Тогда повод у класса B поднимается с 35 % до 45 %, отдача на контакт растёт до 1,92 — и размен перестаёт быть убыточным.</p>
+  <div class="chips"><a class="chip go" href="#p10">Сначала практика 10</a><a class="chip go" href="drivers.html">Драйвер: доля внимания на B</a><a class="chip go" href="core.html">Проверить на своих числах</a></div></div></div>
+ <div class="pr2 anchor" id="p3"><span class="n">3</span><div><b>Один HR-разговор в неделю — после календаря поводов</b>
+  <p>Та же ловушка в самом остром виде. Девяносто баллов за человека — это семь клиентов с картой, и соблазн велик. Но при поводе в 5 % конверсия класса даёт 1,11 балла на контакт против 2,66 у A, и перевод внимания теряет около 1 500 ₽.</p>
+  <p>Зато после работы с поводом картина переворачивается: при 15 % повода класс D даёт 3,33 балла на контакт — больше, чем A. Это единственный класс, который обгоняет карту, и именно он оправдывает всю возню с поводами. Но порядок жёсткий: сначала повод, потом внимание.</p>
+  <div class="chips"><a class="chip go" href="#p11">Сначала практика 11</a><a class="chip go" href="#cls-d">Класс D целиком</a><a class="chip ex" href="https://alfabank.ru/job/vacancies/" target="_blank" rel="noopener">Вакансии под руку</a><a class="chip go" href="#chk">Спросить банк про начисление</a></div></div></div>
+</div>
 
-</div></body></html>
+<div class="pk pk2"><div class="hd"><span class="big">Пакет 2. Воронка разговора</span><span class="tag r">+19 712 ₽ за 13 ч · 1 516 ₽/час</span></div>
+ <p class="mut">Лучшая цена часа среди пакетов: делать то же самое, но лучше.</p>
+ <div class="pr2 anchor" id="p4"><span class="n">4</span><div><b>Один вопрос вместо презентации</b>
+  <p>Презентация продукта работает против вас: она заставляет человека обороняться. Вопрос о его собственной ситуации переводит разговор в режим, где он сам ищет повод. Конверсия разговора в модели — 62 %, и это самый большой запас хода среди всех сомножителей.</p>
+  <div class="say">Вместо «у нас бесплатная карта с кешбэком до тридцати процентов» — «а вы за свою карту платите что-нибудь?»</div>
+  <div class="chips"><a class="chip go" href="drivers.html">Драйвер: конверсия разговора, +9 981 ₽</a><a class="chip go" href="sales.html">Вопросы по каждому классу</a><a class="chip al" href="alf.html">Альф даёт аргументы под клиента</a></div>
+  <p class="mut">Признак: доля разговоров, дошедших до согласия.</p></div></div>
+ <div class="pr2 anchor" id="p5"><span class="n">5</span><div><b>Разбор каждого отказа в тот же день</b>
+  <p>Отказ забывается за сутки, и вместе с ним исчезает единственный бесплатный источник улучшений. Одна строка в тетради: кто, на каком месте остановился, какими словами. Через месяц в этих строках видно три-четыре повторяющихся причины, и на каждую готовится ответ заранее.</p>
+  <div class="chips"><a class="chip go" href="work.html">Куда записывать</a><a class="chip go" href="calc.html">Посчитать цену отказа</a><a class="chip al" href="alf.html">Альф хранит, что сказал клиент</a></div>
+  <p class="mut">Признак: список причин отказа существует и сокращается.</p></div></div>
+ <div class="pr2 anchor" id="p6"><span class="n">6</span><div><b>Оформление здесь и сейчас</b>
+  <p>Между «да» и оформлением теряется каждый десятый. Причина почти всегда механическая: ссылку пришлю позже, у меня не с собой, давайте вечером. Ссылка должна быть в руках, заявка заполняться при человеке, а не после.</p>
+  <div class="chips"><a class="chip go" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Моя ссылка — держать открытой</a><a class="chip go" href="drivers.html">Драйвер: простота оформления, +2 578 ₽</a></div>
+  <p class="mut">Признак: доля согласившихся, кто оформил в тот же день.</p></div></div>
+ <div class="pr2 anchor" id="p7"><span class="n">7</span><div><b>Рекомендация вместо холодного захода</b>
+  <p>Доверие в модели стоит 80 % и поднимается до 90 % не словами, а тем, через кого вы пришли. Переход от «я звоню предложить» к «мне ваш номер дал Сергей, он у меня карту делал» меняет не вежливость, а конверсию.</p>
+  <div class="chips"><a class="chip go" href="#p14">Где брать рекомендации: практика 14</a><a class="chip go" href="drivers.html">Драйвер: доверие, +4 834 ₽</a></div>
+  <p class="mut">Признак: доля контактов, пришедших по рекомендации.</p></div></div>
+</div>
+
+<div class="pk pk3"><div class="hd"><span class="big">Пакет 3. Место и повод</span><span class="tag r">+30 259 ₽ за 36 ч · 841 ₽/час</span></div>
+ <p class="mut">Требует договорённостей с людьми, то есть времени на созревание. Открывает классы B, C и D.</p>
+ <div class="pr2 anchor" id="p8"><span class="n">8</span><div><b>Продавать там, где решается смежная задача</b>
+  <p>Самый весомый отдельный драйвер во всей модели: место предложения даёт +17 404 ₽. Одно и то же предложение в разговоре ни о чём и в точке, где человек уже занят смежным делом, срабатывает с разной частотой почти в полтора раза. Автосалон для КАСКО, бухгалтерия и коворкинг для счёта, пункт выдачи и кофейня для эквайринга.</p>
+  <div class="chips"><a class="chip go" href="sales.html">56 организаций с телефонами</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B0%D0%BB%D0%BE%D0%BD" target="_blank" rel="noopener">Добрать: автосалоны</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BA%D0%B8%D0%BD%D0%B3" target="_blank" rel="noopener">Добрать: коворкинги</a><a class="chip al" href="alf.html">Альф: где ожидать новых клиентов</a></div>
+  <p class="mut">Признак: доля сделок, пришедших не из личного круга.</p></div></div>
+ <div class="pr2 anchor" id="p9"><span class="n">9</span><div><b>Три постоянные точки присутствия</b>
+  <p>Разовая вылазка не считается. Нужна договорённость, по которой вы бываете там регулярно и вас там знают. Три точки — это и место, и пополнение базы одновременно, то есть практика работает сразу на два драйвера.</p>
+  <div class="chips"><a class="chip go" href="work.html">Поставить в расписание</a><a class="chip go" href="sales.html">Выбрать три из списка</a></div>
+  <p class="mut">Признак: точки названы поимённо, есть расписание.</p></div></div>
+ <div class="pr2 anchor" id="p10"><span class="n">10</span><div><b>Сегментация базы по маркерам повода</b>
+  <p>Повод у класса A — 55 %, у B — 35 %. Поднимаются они не уговорами, а отбором: прежде чем звонить, разметить базу по признакам. Платит за карту · есть ИП · меняет работу · покупает машину · торгует. Разметка один раз делается за вечер и дальше только дополняется.</p>
+  <div class="chips"><a class="chip go" href="#p13">Сначала выписать базу: практика 13</a><a class="chip go" href="drivers.html">Драйвер: повод у A и B, +7 699 ₽</a><a class="chip al" href="alf.html">Альф размечает сам</a></div>
+  <p class="mut">Признак: перед обходом известно, кому что предлагать.</p></div></div>
+ <div class="pr2 anchor" id="p11"><span class="n">11</span><div><b>Календарь поводов</b>
+  <p>Повод чаще всего имеет дату: заканчивается полис, сдаётся отчётность, начинается сезон, выходит из декрета. Записанная дата превращает холодный контакт в своевременный — и это единственный способ поднять повод у класса C, где ждать приходится событие, а не решение.</p>
+  <div class="chips"><a class="chip go" href="#cls-c">Класс C целиком</a><a class="chip go" href="work.html">Недельный план</a><a class="chip al" href="alf.html">Альф ведёт даты за вас</a></div>
+  <p class="mut">Признак: в календаре есть записи на месяцы вперёд.</p></div></div>
+ <div class="pr2 anchor" id="p12"><span class="n">12</span><div><b>Поставщики поводов вместо обзвона</b>
+  <p>Для класса C двадцать девять контактов на сделку — приговор обзвону. Зато у автосалона, автоподбора или бухгалтера поводы возникают ежедневно. Договорённость с одним таким человеком заменяет сотню звонков и переводит класс C из декоративного в рабочий.</p>
+  <div class="chips"><a class="chip go" href="sales.html">Каналы по классу C</a><a class="chip sr" href="https://2gis.ru/moscow/search/%D0%B0%D0%B2%D1%82%D0%BE%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">Найти: автоподбор</a><a class="chip go" href="#chk">Спросить банк про долю каналу</a></div>
+  <p class="mut">Признак: есть хотя бы один источник, который приводит людей сам.</p></div></div>
+</div>
+<div class="pk pk4"><div class="hd"><span class="big">Пакет 4. Охват целиком</span><span class="tag r">+40 433 ₽ за 56 ч · 722 ₽/час</span></div>
+ <p class="mut">Самый большой и самый тяжёлый: 56 часов сверх нынешних — это уже разговор о втором человеке, а не о самодисциплине.</p>
+ <div class="pr2 anchor" id="p13"><span class="n">13</span><div><b>Список базы на бумаге</b>
+  <p>База в голове всегда меньше настоящей раза в три. Выписать всех: телефонная книга, переписки, бывшие коллеги, родители одноклассников детей, соседи, мастера, врачи. Пока база не выписана, все разговоры о её размере — догадки.</p>
+  <div class="chips"><a class="chip go" href="work.html">Куда выписывать</a><a class="chip go" href="#p10">Потом разметить: практика 10</a><a class="chip go" href="drivers.html">Драйвер: размер базы</a></div>
+  <p class="mut">Признак: список существует в одном файле и у каждого проставлена отметка.</p></div></div>
+ <div class="pr2 anchor" id="p14"><span class="n">14</span><div><b>Правило одной рекомендации с каждой сделки</b>
+  <p>Без пополнения база выгорает за несколько месяцев, и никакая конверсия этого не исправит. Одна рекомендация с каждой состоявшейся сделки — это примерно тридцать новых людей в месяц, то есть удвоение нынешнего притока.</p>
+  <div class="say">«Кому из ваших знакомых это было бы так же полезно? Не обязательно сейчас — просто назовите, я напишу.»</div>
+  <div class="chips"><a class="chip go" href="#p7">Как заходить по рекомендации: практика 7</a><a class="chip go" href="drivers.html">Драйвер: пополнение базы</a></div>
+  <p class="mut">Признак: число новых людей за месяц, а не ощущение.</p></div></div>
+ <div class="pr2 anchor" id="p15"><span class="n">15</span><div><b>Блоки обхода по два часа</b>
+  <p>Контакты в разбивку по десять минут стоят вдвое дороже по времени, чем те же контакты подряд: каждый раз заново входишь в разговор. Два часа подряд без переключений поднимают темп с четырёх человек в час до шести, и это обходится почти даром.</p>
+  <div class="chips"><a class="chip go" href="work.html">Блоки в недельном плане</a><a class="chip go" href="drivers.html">Драйвер: темп контактов, 714 ₽/час</a></div>
+  <p class="mut">Признак: в календаре есть блоки, и они не переносятся.</p></div></div>
+ <div class="pr2 anchor" id="p16"><span class="n">16</span><div><b>Короткое первое касание</b>
+  <p>В первом контакте не продавать, а выяснять повод. Это противоречит привычке, зато втрое сокращает время на тех, у кого повода нет, и освобождает его для тех, у кого есть.</p>
+  <div class="chips"><a class="chip go" href="#p4">Один вопрос: практика 4</a><a class="chip al" href="alf.html">Альф отсеивает до звонка</a></div>
+  <p class="mut">Признак: средняя длина первого разговора.</p></div></div>
+ <div class="pr2 anchor" id="p17"><span class="n">17</span><div><b>Часы обхода отдельной строкой</b>
+  <p>Главная ловушка узла: оформление и сопровождение уже приведённых клиентов съедают время обхода, и число новых сделок тихо падает. Часы обхода надо планировать первыми, а не остатком.</p>
+  <div class="ok" style="background:rgba(255,255,255,.7)"><b>Что показала модель.</b> Поодиночке эти пять практик дают гроши: нарастить базу бесполезно, пока не хватает времени её обойти, а нарастить часы бесполезно, когда база заканчивается. Вместе они дают в четырнадцать раз больше, чем по отдельности. Поэтому пакет берётся целиком или не берётся вовсе.</div>
+  <div class="chips"><a class="chip go" href="drivers.html">Проверить в модели драйверов</a><a class="chip go" href="core.html">Часы на сделку в ядре</a><a class="chip go" href="strategy.html">Когда брать второго человека</a></div>
+  <p class="mut">Признак: обход стоит в календаре раньше, чем всё остальное.</p></div></div>
+</div>
+
+<div class="pk pk5"><div class="hd"><span class="big">Пакет 5. После сделки</span><span class="tag r">множитель на всё · ≈3 700 ₽/час</span></div>
+ <p class="mut">Этого пакета нет в таблице драйверов, потому что он действует не на число сделок, а на то, превратятся ли они в баллы. Брать его первым: дороже всего и ничего не требует — клиенты уже есть.</p>
+ <div class="pr2 anchor" id="p18"><span class="n">18</span><div><b>Звонок на третий день: «потратьте пятьсот рублей»</b>
+  <p>Клиент без активации стоит ровно ноль. Получасовая работа по напоминанию — самое дорогое занятие во всей системе: около 3 700 ₽ в час, втрое дороже собственной продажи.</p>
+  <div class="say">«Карту получили? Оплатите ей что-нибудь от пятисот рублей — иначе она считается неактивированной. Хоть продукты.»</div>
+  <div class="chips"><a class="chip go" href="core.html">Параметр «активация» в ядре</a><a class="chip go" href="four.html">Как активация входит в выплату</a><a class="chip al" href="alf.html">Альф напоминает до 45-го дня</a></div>
+  <p class="mut">Признак: доля клиентов с баллами от числа оформленных.</p></div></div>
+ <div class="pr2 anchor" id="p19"><span class="n">19</span><div><b>Чек-лист условий сразу при оформлении</b>
+  <p>Балл даётся за выполненное условие, а не за человека, и клиент об этом не знает. Список из четырёх строк, отданный ему в день оформления, превращает клиента за один балл в клиента за восемь. Это и есть «доп. условия» из модели — самый дешёвый балл в системе, потому что искать никого не надо.</p>
+  <div class="say">«Вот четыре вещи: пополнить от десяти тысяч, потом от тридцати, оплатить ЖКУ, оплатить штрафы. Сделаете — мне засчитают, вам ничего не стоит.»</div>
+  <div class="chips"><a class="chip go" href="core.html">«Доп. условий» в ядре</a><a class="chip go" href="#cls-a">Условия по классу A</a><a class="chip ex" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Сверить список в витрине</a></div>
+  <p class="mut">Признак: среднее число баллов на одного личного клиента.</p></div></div>
+</div>
+</section>
+
+<section class="pane" id="p-ord">
+<div class="box"><h2 class="anchor" id="ord">В каком порядке брать</h2>
+<p class="mut">Порядок не по размеру денег, а по тому, что можно начать завтра без чужого участия. Первые два пакета не требуют ни новых людей, ни новых часов — только другого поведения с теми, кто уже есть.</p>
+<div class="scroll"><table>
+<tr><th class="n">Очередь</th><th>Пакет</th><th class="n">Даёт</th><th class="n">Усилие</th><th class="n">₽ за час</th><th>Почему здесь</th><th>Начать</th></tr>
+<tr><td class="n">1</td><td><a class="ln" href="#p18">После сделки</a></td><td class="n">множитель</td><td class="n">~4 ч</td><td class="n">≈3 700 ₽</td><td>Дороже всего и ничего не требует: клиенты уже есть.</td><td><a class="chip go" href="#p18">к практике 18</a></td></tr>
+<tr><td class="n">2</td><td><a class="ln" href="#p1">Второе предложение</a></td><td class="n">+2 702 ₽</td><td class="n">3 ч</td><td class="n">901 ₽</td><td>Контакта не стоит: человек уже ваш. Выбор класса для холодных контактов — только после пакета 4.</td><td><a class="chip go" href="#p1">к практике 1</a></td></tr>
+<tr><td class="n">3</td><td><a class="ln" href="#p4">Воронка разговора</a></td><td class="n">+19 712 ₽</td><td class="n">13 ч</td><td class="n">1 516 ₽</td><td>Лучшая цена часа среди пакетов. Делать то же самое лучше.</td><td><a class="chip go" href="#p4">к практике 4</a></td></tr>
+<tr><td class="n">4</td><td><a class="ln" href="#p8">Место и повод</a></td><td class="n">+30 259 ₽</td><td class="n">36 ч</td><td class="n">841 ₽</td><td>Требует договорённостей с людьми, то есть времени на созревание.</td><td><a class="chip go" href="sales.html">к списку каналов</a></td></tr>
+<tr><td class="n">5</td><td><a class="ln" href="#p13">Охват целиком</a></td><td class="n">+40 433 ₽</td><td class="n">56 ч</td><td class="n">722 ₽</td><td>Самый большой и самый тяжёлый: 56 часов сверх нынешних.</td><td><a class="chip go" href="partner.html">к разговору о втором человеке</a> <a class="chip go" href="model.html">к модели узла</a></td></tr>
+</table></div>
+<div class="warn">Перевод холодных контактов на классы B и D привязан к третьему пакету, потому что до работы с поводом он убыточен. Последний пакет требует пятидесяти шести дополнительных часов в месяц, а узел уже сейчас тратит около ста восьмидесяти: это прямой разговор о втором человеке, а не о самодисциплине. <a class="ln" href="partner.html">Предложение партнёру →</a></div>
+<div class="chips" style="margin-top:10px"><a class="chip go" href="work.html">Собрать неделю из выбранных практик</a><a class="chip go" href="ladder.html">Лестница к Своим</a><a class="chip go" href="cycle.html">Цикл: план → факт → коррекция</a><a class="chip al" href="alf.html">Что из этого Альф берёт на себя</a></div>
+</div>
+</section>
+<section class="pane" id="p-num">
+<div class="box"><h2>Где лежат числа, на которых всё это посчитано</h2>
+<p class="mut">Все рубли на этой странице посчитаны моделью драйверов на её исходных значениях и меняются вместе с ней. Это не обещание дохода, а вес рычага относительно других рычагов. Любое число можно открыть и пересчитать на своих данных.</p>
+<div class="pl">
+ <a class="place" href="core.html"><div><b>Ядро: модель личных баллов</b><span class="mut">24 параметра, из которых складывается личная выплата. Кто каждый задаёт — банк, вы, замер или Альф.</span></div><span class="c">24</span></a>
+ <a class="place" href="drivers.html"><div><b>Драйверы числа сделок</b><span class="mut">Откуда берутся все рубли этой страницы: охват, конверсия, место, повод, доверие.</span></div><span class="c">₽</span></a>
+ <a class="place" href="four.html"><div><b>Четыре составляющие выплаты</b><span class="mut">Свои баллы, команда, бонусы, прочее — из чего вообще складывается сумма.</span></div><span class="c">4</span></a>
+ <a class="place" href="calc2.html"><div><b>Модель баллов и денег</b><span class="mut">Подставить свои продажи и команду, получить выплату с уровнем банка и ступенью узла.</span></div><span class="c">=</span></a>
+ <a class="place" href="guide.html"><div><b>Инструкция к модели</b><span class="mut">Что означает каждый задаваемый параметр и шесть ошибок при чтении расчёта.</span></div><span class="c">?</span></a>
+ <a class="place" href="work.html"><div><b>Рабочий инструмент</b><span class="mut">Те же практики с переключателями, недельным планом и замером факта.</span></div><span class="c">19</span></a>
+ <a class="place" href="sales.html"><div><b>Свойства продуктов и каналы</b><span class="mut">Рабочая таблица по классам плюс 56 организаций Москвы с телефонами и адресами.</span></div><span class="c">56</span></a>
+ <a class="place" href="strategy.html"><div><b>Стратегия узла</b><span class="mut">Шесть стратегий в цифрах и где наибольший доход на час работы.</span></div><span class="c">6</span></a>
+ <a class="place" href="money.html"><div><b>Разговор о деньгах</b><span class="mut">Как говорить о доходе до входа и после: точность, прозрачность, формулировка возможностей.</span></div><span class="c">₽</span></a>
+ <a class="place" href="ladder.html"><div><b>Лестница к Своим</b><span class="mut">Пять ступеней партнёра и что узел получает на каждой.</span></div><span class="c">5</span></a>
+ <a class="place" href="cycle.html"><div><b>Инструментарий лестницы</b><span class="mut">Цикл из шести шагов: от видео до подбивки месяца и коррекции плана.</span></div><span class="c">6</span></a>
+ <a class="place" href="partner.html"><div><b>Предложение партнёру</b><span class="mut">Честный доход, когда он увидит первые деньги, что можно гарантировать.</span></div><span class="c">!</span></a>
+ <a class="place" href="calc.html"><div><b>Калькулятор баллов и денег</b><span class="mut">Первая интерактивная модель: быстро прикинуть выплату по своим продажам.</span></div><span class="c">∑</span></a>
+ <a class="place" href="panel.html"><div><b>Панель узла</b><span class="mut">Сводка по узлу целиком: партнёры, баллы, ступени.</span></div><span class="c">▦</span></a>
+ <a class="place" href="model.html"><div><b>Модель узла на 20 партнёрах</b><span class="mut">Как сегодняшние двадцать человек раскладываются по ступеням и что дают.</span></div><span class="c">20</span></a>
+ <a class="place" href="raschety.xlsx"><div><b>Расчёты в Excel</b><span class="mut">Те же числа таблицей — считать и править у себя.</span></div><span class="c">XLS</span></a>
+ <a class="place" href="alf.html"><div><b>Альф — помощник</b><span class="mut">Четвёртый участник: берёт на себя поиск, разметку и напоминания.</span></div><span class="c">А</span></a>
+</div>
+</div>
+<div class="box"><h2>Что факт, что оценка</h2>
+<div class="card"><p><b>Факт.</b> Балл начисляется за выполненное условие, а не за клиента. Ставка своего балла на А6 — 120 ₽. Без активации клиент не даёт баллов.</p>
+<div class="chips"><a class="chip go" href="core.html">Ставка и уровень в ядре</a><a class="chip ex" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Проверить уровень в кабинете</a></div></div>
+<div class="card"><p><b>Из модели.</b> Все рубли в этой странице посчитаны моделью драйверов на её исходных значениях и меняются вместе с ней. Это вес рычага, а не обещание дохода.</p>
+<div class="chips"><a class="chip go" href="drivers.html">Открыть модель</a><a class="chip go" href="guide.html">Как читать результат</a></div></div>
+<div class="card"><p><b>Оценка.</b> Свойства продуктов собраны из открытых источников, которые противоречат друг другу по тарифам и срокам. Всё, помеченное «сверить», перед разговором берётся из витрины в кабинете. Условия начисления по HR-классу не проверены вовсе.</p>
+<div class="chips"><a class="chip go" href="#chk">Список к сверке</a></div></div>
+</div>
+</section>
+
+<section class="pane" id="p-chk">
+<div class="box"><h2 class="anchor" id="chk">Сверить в витрине перед разговором</h2>
+<p class="mut">Открывается в кабинете, не здесь. Каждая строка — то, что в открытых источниках противоречиво и быстро устаревает.</p>
+<div class="scroll"><table>
+<tr><th>Класс</th><th>Что сверить</th><th>Где</th></tr>
+<tr><td><a class="ln" href="#cls-a">A</a></td><td>Размер кешбэка по категориям, стоимость уведомлений, лимит 5 000 ₽</td><td><a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/alfacard/" target="_blank" rel="noopener">страница продукта</a> <a class="chip go" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">витрина</a></td></tr>
+<tr><td><a class="ln" href="#cls-b">B</a></td><td>Длина беспроцентного периода, условия и стоимость продления, границы тарифов РКО</td><td><a class="chip ex" href="https://alfabank.ru/get-money/credit-cards/100-days/" target="_blank" rel="noopener">кредитка</a> <a class="chip ex" href="https://alfabank.ru/sme/tariffs/compare/" target="_blank" rel="noopener">тарифы</a></td></tr>
+<tr><td><a class="ln" href="#cls-c">C</a></td><td>Тарифы эквайринга и условия КАСКО — в открытых источниках их практически нет</td><td><a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/" target="_blank" rel="noopener">эквайринг</a> <a class="chip ex" href="https://alfabank.ru/retail/insurance-digital/" target="_blank" rel="noopener">страхование</a></td></tr>
+<tr><td><a class="ln" href="#cls-d">D</a></td><td>Момент начисления, сумма, требования к кандидату — не проверено вовсе</td><td><a class="chip ex" href="https://alfabank.ru/job/vacancies/" target="_blank" rel="noopener">вакансии</a></td></tr>
+</table></div>
+</div>
+<div class="box"><h2>Что спросить в банке и у своих</h2>
+<div class="card"><p><b>В банке.</b> Условия HR-начислений: за что именно и в какой момент начисляются девяносто баллов. Это самое большое непроверенное число во всей модели — на нём легко построить план, который не выполнится. Там же: можно ли делиться вознаграждением с каналом, который приводит людей.</p>
+<div class="chips"><a class="chip ex" href="https://svoy.alfabank.ru/" target="_blank" rel="noopener">Кабинет «Свой в Альфе»</a><a class="chip go" href="#cls-d">Класс D целиком</a></div></div>
+<div class="card"><p><b>У себя.</b> Сверить одну выплату с баллами · сколько не хватает до А7 · выгрузить партнёров за три месяца · разложить их по ступеням · замерить контакты на сделку · решить с бухгалтером про бонусные выплаты.</p>
+<div class="chips"><a class="chip go" href="calc2.html">Сверка с настоящими данными</a><a class="chip go" href="panel.html">Панель узла</a><a class="chip go" href="raschety.xlsx">Расчёты в Excel</a><a class="chip go" href="ladder.html">Ступени узла</a><a class="chip go" href="guide.html">Уровни банка</a></div></div>
+</div>
+<div class="box"><h2>Источники по свойствам продуктов</h2>
+<p class="mut">Открытые страницы банка, по которым собраны свойства. Противоречия между ними и есть причина пометок «сверить».</p>
+<div class="chips" style="margin-top:8px">
+ <a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/alfacard/" target="_blank" rel="noopener">Альфа-Карта</a>
+ <a class="chip ex" href="https://alfabank.ru/everyday/debit-cards/" target="_blank" rel="noopener">Дебетовые карты</a>
+ <a class="chip ex" href="https://alfabank.ru/get-money/credit-cards/100-days/" target="_blank" rel="noopener">Кредитная карта</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/raschetnyj-schet/" target="_blank" rel="noopener">Расчётный счёт</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/tariffs/compare/" target="_blank" rel="noopener">Тарифы РКО</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/tariffs/calculator/" target="_blank" rel="noopener">Калькулятор тарифа</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/tariffs/nullforservice/" target="_blank" rel="noopener">Нулевое обслуживание</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/start-ip/" target="_blank" rel="noopener">Регистрация ИП</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/start-ooo/" target="_blank" rel="noopener">Регистрация ООО</a>
+ <a class="chip ex" href="https://alfabank.ru/selfemployed/" target="_blank" rel="noopener">Самозанятым</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/" target="_blank" rel="noopener">Торговый эквайринг</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/payservice/acquiring/terminals-comparison/" target="_blank" rel="noopener">Терминалы</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/payservice/internet-acquiring/" target="_blank" rel="noopener">Интернет-эквайринг</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/payservice/alfa-kassa/" target="_blank" rel="noopener">Альфа-Касса</a>
+ <a class="chip ex" href="https://alfabank.ru/retail/insurance-digital/" target="_blank" rel="noopener">Страхование</a>
+ <a class="chip ex" href="https://alfabank.ru/job/vacancies/" target="_blank" rel="noopener">Вакансии</a>
+ <a class="chip ex" href="https://alfabank.ru/help/t/?query=%D0%93%D0%BE%D1%81%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8" target="_blank" rel="noopener">Госуслуги</a>
+ <a class="chip ex" href="https://alfabank.ru/sme/partners/" target="_blank" rel="noopener">Партнёрам</a>
+</div>
+</div>
+</section>
+
+<footer class="foot">Индексная страница собрана из текста «Практики продаж и свойства продуктов» — он сохранён целиком и без изменений: <a class="ln" href="sales-v1-text.html" style="color:#c2c6cd">sales-v1-text.html</a>. Рубли посчитаны моделью драйверов на исходных значениях и меняются вместе с ней. Тарифы и сроки перед разговором берутся из витрины в кабинете.</footer>
+</div>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ var panes=[].slice.call(document.querySelectorAll('.pane'));
+ function show(p){
+  tabs.forEach(function(t){t.classList.toggle('on',t.dataset.p===p)});
+  panes.forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
+  try{history.replaceState(null,'','#'+p)}catch(e){}
+ }
+ tabs.forEach(function(t){t.onclick=function(){show(t.dataset.p)}});
+ // ссылка внутрь другой вкладки открывает её
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=a.getAttribute('href').slice(1); if(!id) return;
+  var el=document.getElementById(id);
+  var pane=el?el.closest('.pane'):document.getElementById('p-'+id);
+  if(pane && !pane.classList.contains('on')) show(pane.id.slice(2));
+  if(el){e.preventDefault(); el.scrollIntoView({block:'start',behavior:'smooth'}); try{history.replaceState(null,'','#'+id)}catch(e2){}}
+ });
+ var h=(location.hash||'').slice(1);
+ if(h){var el=document.getElementById(h);var pane=el?el.closest('.pane'):document.getElementById('p-'+h);
+  if(pane) show(pane.id.slice(2)); if(el) el.scrollIntoView({block:'start'});}
+})();
+</script>
+</body></html>
