@@ -1,136 +1,228 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Стать Своим — состав технического задания</title>
-<meta name="description" content="Структура технического задания на систему привлечения и запуска партнёров «Свой в Альфе». Состав разделов и функциональных блоков.">
-<link rel="canonical" href="https://lucklyrics.ru/svoy/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="lucklyrics.ru">
-<meta property="og:url" content="https://lucklyrics.ru/svoy/">
-<meta property="og:title" content="Стать Своим — состав технического задания">
-<meta property="og:description" content="Структура технического задания на систему привлечения и запуска партнёров «Свой в Альфе». Состав разделов и функциональных блоков.">
-<meta name="twitter:card" content="summary">
+<title>Свой в Альфе: рабочие страницы узла</title>
+<meta name="description" content="Все страницы по программе «Свой в Альфе»: индекс знаний по личным продажам, панель партнёров, рабочий инструмент, модели баллов и денег, стратегия узла и предложение партнёру.">
 <style>
-:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--soft:#fdf2f2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
-header{border-bottom:3px solid var(--accent);padding-bottom:26px}
-h1{margin:0;font-size:48px;line-height:1.06;letter-spacing:-.025em}
-.sub{margin:14px 0 0;color:var(--mute);font-size:16.5px}
-.ver{margin:12px 0 0;color:var(--mute);font-size:13.5px}
-.lead{margin:30px 0 0;font-size:17px;max-width:62ch}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
-.facts li{background:var(--soft);border:1px solid #f3d3d4;border-radius:999px;padding:6px 14px;font-size:13.5px}
-.facts b{font-weight:650}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:var(--mute);
- margin:52px 0 18px;font-weight:600}
-.toc{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
- border-radius:14px;padding:12px 8px}
-.toc>li.sec{display:block;padding:13px 16px;border-bottom:1px solid var(--line);font-size:17px}
-.toc>li.sec:last-child{border-bottom:0}
-.num{display:inline-block;min-width:1.9em;color:var(--accent);font-weight:650}
-.nm{font-weight:600}
-.subs{list-style:none;margin:10px 0 2px;padding:0 0 0 1.9em}
-.subs li{font-size:14.5px;color:#434852;padding:4px 0;display:flex;gap:8px;align-items:baseline}
-.subs li:before{content:"—";color:var(--line);flex:none}
-.p{flex:none;margin-left:auto;font-size:11px;font-weight:650;letter-spacing:.04em;
- border-radius:5px;padding:2px 6px;border:1px solid}
-.p1{color:#b3151b;background:var(--soft);border-color:#f3d3d4}
-.p2{color:#6b7280;background:#f4f5f7;border-color:var(--line)}
-.p3{color:#9aa1ab;background:#fafbfc;border-color:var(--line)}
-.note{margin:34px 0 0;padding:20px 22px;background:var(--card);border:1px solid var(--line);
- border-left:3px solid var(--accent);border-radius:12px;font-size:15.5px;color:#434852}
-.note b{color:var(--ink)}
-footer{margin:46px 0 0;color:var(--mute);font-size:13px}
-@media (max-width:620px){
- .wrap{padding:30px 16px 64px}h1{font-size:33px}
- .subs li{flex-wrap:wrap}.p{margin-left:0}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<h1>Стать Своим</h1>
-<p class="sub">Техническое задание v2 · Система привлечения и запуска партнёров «Свой в Альфе»</p>
-<p class="ver">Версия 2.0 · 11.12.2026</p>
-</header>
+/* VOICE: весёлый рабочий инструмент — ярко, крупно, но всё по делу
+   IDEA: витрина как у банковского приложения: чёрный фон, цветные карточки-баннеры, глянцевые шары
+   PICTURE: фиолетовый баннер с парящим Альфом и глянцевыми шарами, ниже цветные плитки сводки
+   COLOUR and TYPE: чёрный #111, фиолетовый #6b4ef6, бирюзовый #6be6ea, синий #3a6bf0, розовый #ff6fb1, красный #ef3124; Inter 800
+   LAYOUT: баннер, плитки, пилюли-вкладки, светлые карточки с крупным скруглением; на телефоне в столбик */
+:root{color-scheme:light;--bg:#111113;--panel:#f3f4f6;--card:#ffffff;--ink:#121418;--mut:#6b7280;--line:#e4e6ea;--acc:#ef3124;--vi:#6b4ef6;--cy:#6be6ea;--bl:#3a6bf0;--pk:#ff6fb1;--lm:#b8f35a;--or:#ff9a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(3vw,12px)}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,22vw,240px);gap:18px;align-items:center;background:var(--vi);border-radius:36px;padding:clamp(20px,3.5vw,40px);color:#fff;min-height:240px}
+.hero h1{margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:800;line-height:1.02;letter-spacing:-.02em;position:relative;z-index:2}
+.hero .s{font-size:15px;opacity:.9;margin-top:10px;position:relative;z-index:2}
+.hero .av{position:relative;z-index:2;animation:fly 4.5s ease-in-out infinite}
+.hero .av svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(20,0,80,.45))}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.orb{position:absolute;border-radius:50%;z-index:1}
+.o1{width:150px;height:150px;right:28%;top:-50px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffc2e0 14%,#ff6fb1 45%,#b0247a 100%)}
+.o2{width:90px;height:90px;right:6%;bottom:-24px;background:radial-gradient(circle at 32% 28%,#fff 0,#d4fbff 14%,#6be6ea 45%,#1b8f9c 100%)}
+.o3{width:54px;height:54px;left:60%;bottom:12px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffd9d4 14%,#ef3124 50%,#8e120a 100%)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero .av{width:150px;order:-1}.o1{right:-30px}}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{border-radius:24px;padding:14px 16px;color:#121418}.k b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.k span{font-size:13px;font-weight:600;opacity:.8}
+.k1{background:var(--cy)}.k2{background:var(--lm)}.k3{background:#ffd1e6}.k4{background:#ffd08a}.k5{background:var(--acc);color:#fff}.k6{background:#2a2b31;color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#26272d;color:#fff;font:700 15px "Inter",sans-serif;cursor:pointer}
+.tab.on{background:#fff;color:#121418}
+.tab .opt{font-size:11px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--pk);color:#fff}
+button{font:700 14px "Inter",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+:is(button,input,select):focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+input,select{font:15px "Inter",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--acc);padding:0}
+input[type=number]{border-radius:14px}
+.pane{display:none}.pane.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr);gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border-radius:32px;padding:16px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.f input{flex:1 1 180px}
+.list{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:2px}.list>*{flex:none}
+.side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);display:flex;flex-direction:column}.side .list{flex:1;min-height:0}
+@media(max-width:900px){.side{position:static;height:auto}.side .list{max-height:560px}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;text-align:left;padding:12px 14px;border-radius:24px;border:2px solid transparent;background:#fff;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;transition:transform .15s}
+.it:hover{transform:translateY(-2px)}
+.it.sel{border-color:var(--acc)}.it.dim{opacity:.55}
+.it>span:first-child{font-weight:700}.it small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.pr{width:58px;height:58px;border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;font-size:20px;line-height:1;color:#fff;background:radial-gradient(circle at 32% 28%,#ff9a8f 0,#ef3124 55%,#a5160c 100%);font-variant-numeric:tabular-nums;align-self:center}
+.it .pr small{font-size:9.5px;font-weight:700;color:#fff;margin-top:3px;letter-spacing:.02em}
+.pr.z{background:#d6d8dd;color:#555}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#eceef1;margin:5px 4px 0 0;white-space:nowrap}
+.tag.r{background:var(--acc);color:#fff}.tag.w{background:#ffd08a}.tag.v{background:var(--vi);color:#fff}
+.s-food{background:#ffd08a}.s-mp{background:#d9ceff}.s-it{background:var(--cy)}.s-trans{background:#cfe0ff}.s-serv{background:#ffd1e6}.s-build{background:var(--lm)}.s-ved{background:#c9f2ff}.s-trade{background:#e2e4e8}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 0 2px;line-height:1.1;letter-spacing:-.01em}h3{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:700;text-transform:none}
+.mut{color:var(--mut);font-size:13px}
+#card{background:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.fa{background:var(--panel);border-radius:18px;padding:8px 12px}.fa span{display:block;font-size:11.5px;color:var(--mut)}.fa b{font-size:13.5px;overflow-wrap:anywhere}
+.why{display:grid;gap:6px;margin:6px 0}
+.wr{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.wb{height:12px;border-radius:999px;background:var(--panel);overflow:hidden}.wb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--vi),var(--pk),var(--acc))}
+.wr b{text-align:right;font-variant-numeric:tabular-nums}
+.pt{border-radius:28px;padding:16px;margin-top:12px;background:linear-gradient(135deg,#6be6ea,#9fd2ff 55%,#d9ceff)}
+.pt .mut{color:#1b3b4a}.pt .nm{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.1;color:#121418}
+.ptc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13.5px;margin-top:8px}@media(max-width:600px){.ptc{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink);font-weight:600;font-size:13px}.chip.on{background:#121418;color:#fff}
+.arg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 12px;margin-top:8px;border-radius:20px;background:var(--panel);font-size:14px}
+.arg .n{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;background:radial-gradient(circle at 32% 28%,#a99bff 0,#6b4ef6 60%,#3b23b0 100%)}
+.arg .o{color:var(--mut);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stp{min-height:40px;padding:0 14px;border-radius:999px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px}
+.stp.on{background:var(--acc);color:#fff}
+.stop{background:#ffe1dd;border-radius:20px;padding:12px 14px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#p-set .box:first-child{background:var(--cy)}#p-set .box:last-child{background:#ffd1e6}
+#p-xch .box:first-child{background:#d9ceff}#p-xch .box:last-child{background:#cfe0ff}
+#p-set .mut,#p-xch .mut{color:#2b2f36}
+.set{display:grid;gap:4px}.set label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;min-height:36px;background:rgba(255,255,255,.55);border-radius:999px;padding:0 14px}
+.log{display:grid;gap:8px;max-height:560px;overflow:auto}
+.ev{background:#fff;border-radius:18px;padding:10px 12px;font-size:13px}
+.ev code{display:block;font:12px/1.45 ui-monospace,Menlo,monospace;color:#3b23b0;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.ev .t{color:var(--mut);font-size:12px}
+#p-geo .box{background:#2a2b31;color:#fff}#p-geo .mut{color:#c2c6cd}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:28px;padding:16px;color:#121418}
+.place:nth-child(5n+1){background:var(--cy)}.place:nth-child(5n+2){background:#ffd1e6}.place:nth-child(5n+3){background:var(--lm)}.place:nth-child(5n+4){background:#d9ceff}.place:nth-child(5n){background:#ffd08a}
+.place .mut{color:#2b2f36}
+.place b{display:block;font-size:16px}.place .c{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:radial-gradient(circle at 32% 28%,#ff9a8f 0,#ef3124 55%,#a5160c 100%);font-variant-numeric:tabular-nums}
+.foot{margin-top:16px;font-size:12.5px;color:#9aa0a8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.avbtn{all:unset;cursor:pointer;display:block;position:relative;border-radius:40px}
+.avbtn:focus-visible{outline:3px solid var(--cy);outline-offset:4px}
+.avhint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#121418;font:700 12.5px "Inter",sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:3}.brand .em{height:clamp(44px,5vw,58px);width:auto;display:block}.brand .em svg{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 16px rgba(20,0,80,.35))}.logo{display:flex;align-items:center;gap:8px}
+.logo img{max-height:44px;max-width:160px;display:block;background:#fff;border-radius:12px;padding:6px 10px}
+.logo label{cursor:pointer;font:600 12px "Inter",sans-serif;color:#fff;border:1.5px dashed rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;background:rgba(0,0,0,.12)}
+.logo button{min-height:30px;padding:0 10px;font-size:12px;background:rgba(0,0,0,.25)}
+.chat{position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:none;flex-direction:column;z-index:20;overflow:hidden}
+.chat.on{display:flex}
+.ch{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--vi);color:#fff}
+.ch svg{width:48px;height:48px;flex:none}
+.ch b{display:block;font-size:17px}.ch span{font-size:12.5px;opacity:.9}
+.ch button{margin-left:auto;background:rgba(255,255,255,.2);min-height:36px;width:36px;padding:0;font-size:18px}
+.cctx{padding:8px 16px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.msgs{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.m{max-width:92%;padding:10px 14px;border-radius:20px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.m.e{align-self:center;background:#ffe1dd;font-size:13px}
+.qs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+.qs button{flex:none;min-height:34px;font-size:12.5px;background:#eee9ff;color:#3b23b0}
+.cin{display:flex;gap:8px;padding:10px 14px 14px}
+.cin textarea{flex:1;resize:none;font:15px "Inter",sans-serif;border:1px solid var(--line);border-radius:18px;padding:10px 12px;min-height:44px;max-height:120px}
+.cin button{align-self:flex-end}
+@media(max-width:600px){.chat{top:auto;height:82vh;right:8px;left:8px;width:auto;bottom:8px}}
 
-<p class="lead">Система доводит человека от первого контакта до квалификации A1 и удерживает
-активным, минимизируя ручную работу наставника. Кабинет банка остаётся источником истины:
-второй кабинет не строится, надстраивается тонкий слой привлечения и контроля.</p>
+a{color:inherit;text-decoration:none}
+.grp{margin-top:22px}
+.grp h2{color:#fff;margin-bottom:2px}
+.grp .sub{color:#9aa0a8;font-size:13.5px;margin:0 0 10px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.item{display:block;background:var(--card);border-radius:24px;padding:14px 16px;transition:transform .14s}
+.item:hover{transform:translateY(-3px)}
+.item b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.item span{display:block;color:var(--mut);font-size:13px;margin-top:5px;line-height:1.45}
+.item .f{display:inline-block;margin-top:8px;font:11.5px ui-monospace,Menlo,monospace;color:#8a9099;background:var(--panel);border-radius:999px;padding:3px 9px}
+.item.main{background:linear-gradient(135deg,#6be6ea,#9fd2ff 55%,#d9ceff)}
+.item.main b{font-size:19px}
+.item.day{background:#ffd1e6}
+.item.num{background:#fff}
+.item.node{background:var(--lm)}
+.item.talk{background:#ffd08a}
+.item.old{background:#2a2b31}.item.old b{color:#fff}.item.old span{color:#c2c6cd}.item.old .f{background:#3a3b42;color:#c2c6cd}
+.foot{margin-top:26px;font-size:12.5px;color:#9aa0a8;line-height:1.6}
+.foot a{border-bottom:1px solid #4a4b52}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div>
+ <div class="brand"><span class="tag v" style="font-size:12.5px;padding:6px 14px">Свой в Альфе</span><span class="tag" style="font-size:12.5px;padding:6px 14px">узловой центр</span></div>
+ <h1>Рабочие страницы узла</h1>
+ <div class="s">Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.</div>
+</div></header>
 
-<ul class="facts">
-<li><b>13</b> разделов</li>
-<li><b>12</b> функциональных блоков</li>
-<li><b>10</b> метрик</li>
-<li><b>3</b> релиза</li>
-</ul>
-
-<h2>Состав документа</h2>
-<ul class="toc">
-<li class="sec"><span class="num">0</span><span class="nm">Чем эта версия отличается от первой</span>
-</li>
-<li class="sec"><span class="num">1</span><span class="nm">Цель</span>
-<ul class="subs">
-<li>Что система не делает</li>
-</ul>
-</li>
-<li class="sec"><span class="num">2</span><span class="nm">Принципы разработки</span>
-</li>
-<li class="sec"><span class="num">3</span><span class="nm">Метрики</span>
-</li>
-<li class="sec"><span class="num">4</span><span class="nm">Модель данных</span>
-</li>
-<li class="sec"><span class="num">5</span><span class="nm">Функциональные блоки</span>
-<ul class="subs">
-<li>F1. Единая точка входа и атрибуция<span class="p p1">P1</span></li>
-<li>F2. Квалификация лида<span class="p p1">P1</span></li>
-<li>F3. Клиентский трек<span class="p p1">P1</span></li>
-<li>F4. Партнёрский трек: вход<span class="p p1">P1</span></li>
-<li>F5. Окно A1: запуск новичка<span class="p p1">P1</span></li>
-<li>F6. Таймеры по продуктам<span class="p p1">P1</span></li>
-<li>F7. Справочник продуктов<span class="p p1">P1</span><span class="p p2">P2</span></li>
-<li>F8. Панель наставника<span class="p p1">P1</span><span class="p p3">P3</span></li>
-<li>F9. Дубликация<span class="p p2">P2</span></li>
-<li>F10. Напоминания и реактивация<span class="p p2">P2</span></li>
-<li>F11. Материалы и шаблоны<span class="p p2">P2</span></li>
-<li>F12. Сверка данных и администрирование<span class="p p1">P1</span></li>
-</ul>
-</li>
-<li class="sec"><span class="num">6</span><span class="nm">Ключевые сценарии</span>
-</li>
-<li class="sec"><span class="num">7</span><span class="nm">Интеграции и ограничения</span>
-</li>
-<li class="sec"><span class="num">8</span><span class="nm">Нефункциональные требования</span>
-</li>
-<li class="sec"><span class="num">9</span><span class="nm">Комплаенс</span>
-</li>
-<li class="sec"><span class="num">10</span><span class="nm">Этапы</span>
-<ul class="subs">
-<li>Релиз 1 — «Доводим до первого балла» (6–8 недель)</li>
-<li>Релиз 2 — «Удерживаем и растим баллы» (6 недель)</li>
-<li>Релиз 3 — «Масштабируем команду» (6–8 недель)</li>
-<li>Что сделать до начала разработки</li>
-</ul>
-</li>
-<li class="sec"><span class="num">11</span><span class="nm">Открытые вопросы</span>
-</li>
-<li class="sec"><span class="num">12</span><span class="nm">Критерии приёмки</span>
-</li>
-</ul>
-
-<div class="note"><b>Это оглавление, а не сам документ.</b> Полный текст — требования по каждому
-блоку, модель данных, сценарии, интеграции, этапы и критерии приёмки — передаётся после
-согласования объёма и условий работы.</div>
-
-<footer>Подготовлено на основе разбора маркетинг-плана программы, публичного лендинга
-и личного кабинета партнёра.</footer>
+<div class="grp">
+ <h2>Начать здесь</h2>
+ <p class="sub">Одна страница, из которой открывается всё остальное.</p>
+ <div class="items">
+  <a class="item main" href="sales-v1.html"><b>Личные продажи: всё, что нужно знать</b><span>Четыре класса продуктов, девятнадцать практик, порядок действий. От каждого тезиса — переход на продукт у банка, на расчёт, на готовый список каналов или на поиск, где добрать таких же.</span><span class="f">sales-v1.html</span></a>
+ </div>
 </div>
-</body>
-</html>
+
+<div class="grp">
+ <h2>Каждый день</h2>
+ <p class="sub">Инструменты, которые открываются перед работой и в конце недели.</p>
+ <div class="items">
+  <a class="item day" href="sales.html"><b>Свойства продуктов и каналы</b><span>Что говорить по каждому классу и 56 организаций Москвы с телефонами, адресами, статусом и датой следующего шага.</span><span class="f">sales.html</span></a>
+  <a class="item day" href="work.html"><b>Рабочий инструмент</b><span>Личный план продаж: включить практики пакетами, увидеть узкое место, собрать неделю и замерить факт.</span><span class="f">work.html</span></a>
+  <a class="item day" href="partners.html"><b>Панель партнёров</b><span>План месяца каждому в клиентах, факт баллов из выгрузки кабинета, разрыв из четырёх частей и одна задача на неделю.</span><span class="f">partners.html</span></a>
+  <a class="item day" href="drivers.html"><b>Отчего зависит число сделок</b><span>Охват, конверсия, место, повод, доверие — и сколько рублей даёт каждый рычаг.</span><span class="f">drivers.html</span></a>
+ </div>
+</div>
+
+<div class="grp">
+ <h2>Числа под этим</h2>
+ <p class="sub">Откуда берётся каждая сумма и как её пересчитать на своих данных.</p>
+ <div class="items">
+  <a class="item num" href="core.html"><b>Ядро: модель личных баллов</b><span>Двадцать четыре параметра, из которых складывается личная выплата, и кто каждый задаёт.</span><span class="f">core.html</span></a>
+  <a class="item num" href="four.html"><b>Четыре модели</b><span>Из чего вообще складывается выплата: свои баллы, команда, бонусы, прочее.</span><span class="f">four.html</span></a>
+  <a class="item num" href="calc2.html"><b>Модель баллов и денег</b><span>Подставить свои продажи и команду, получить выплату с уровнем банка и ступенью узла.</span><span class="f">calc2.html</span></a>
+  <a class="item num" href="calc.html"><b>Калькулятор дохода партнёра</b><span>Быстро прикинуть, сколько выйдет при таком-то наборе продаж.</span><span class="f">calc.html</span></a>
+  <a class="item num" href="guide.html"><b>Инструкция к модели</b><span>Что означает каждый задаваемый параметр, уровни банка и шесть ошибок при чтении расчёта.</span><span class="f">guide.html</span></a>
+  <a class="item num" href="raschety.xlsx"><b>Расчёты в Excel</b><span>Те же числа таблицей — считать и править у себя.</span><span class="f">raschety.xlsx</span></a>
+ </div>
+</div>
+
+<div class="grp">
+ <h2>Узел и партнёры</h2>
+ <p class="sub">Что происходит, когда продаёт не один человек.</p>
+ <div class="items">
+  <a class="item node" href="strategy.html"><b>Стратегия узла</b><span>Шесть стратегий в цифрах и где наибольший доход на час работы.</span><span class="f">strategy.html</span></a>
+  <a class="item node" href="ladder.html"><b>Лестница к Своим</b><span>Пять ступеней партнёра на её же цифрах, переходы между ними и справедливое распределение.</span><span class="f">ladder.html</span></a>
+  <a class="item node" href="cycle.html"><b>Инструментарий лестницы</b><span>Цикл месяца целиком: план, подбивка, разрыв из четырёх частей, коррекция.</span><span class="f">cycle.html</span></a>
+  <a class="item node" href="model.html"><b>Модель узла: 20 партнёров</b><span>Как сегодняшние двадцать человек раскладываются по ступеням и что дают.</span><span class="f">model.html</span></a>
+  <a class="item node" href="panel.html"><b>Двадцать партнёров в таблице</b><span>Прогон двенадцати месяцев: как сейчас и как с инструментом.</span><span class="f">panel.html</span></a>
+ </div>
+</div>
+
+<div class="grp">
+ <h2>Разговор с человеком</h2>
+ <p class="sub">Что и как говорить тому, кого зовёшь.</p>
+ <div class="items">
+  <a class="item talk" href="partner.html"><b>Предложение партнёру</b><span>Честный доход, когда он увидит первые деньги, что можно гарантировать, а что нет.</span><span class="f">partner.html</span></a>
+  <a class="item talk" href="money.html"><b>Разговор о деньгах</b><span>До входа и после: точность, прозрачность, формулировка возможностей.</span><span class="f">money.html</span></a>
+  <a class="item talk" href="alf.html"><b>Модель помощника «Альф»</b><span>Прототип: как помощник ищет клиентов, размечает их и подсказывает аргументы.</span><span class="f">alf.html</span></a>
+ </div>
+</div>
+
+<div class="grp">
+ <h2>Заказчику и прежние версии</h2>
+ <p class="sub">Ничего не удалялось: каждая версия лежит под своим именем.</p>
+ <div class="items">
+  <a class="item old" href="kp-v2.html"><b>Коммерческое предложение</b><span>Текущая версия: что делаем, в какие сроки и за сколько.</span><span class="f">kp-v2.html</span></a>
+  <a class="item old" href="soderzhanie.html"><b>Стать Своим — состав ТЗ</b><span>Оглавление технического задания без самого текста.</span><span class="f">soderzhanie.html</span></a>
+  <a class="item old" href="sales-v1-text.html"><b>Практики продаж, исходный текст</b><span>То же содержание сплошным текстом, без ссылок и вкладок.</span><span class="f">sales-v1-text.html</span></a>
+  <a class="item old" href="kp.html"><b>Предложение, ранняя версия</b><span>Первый вариант предложения.</span><span class="f">kp.html</span></a>
+  <a class="item old" href="kp-v1.html"><b>Предложение, версия 1</b><span>Второй вариант предложения.</span><span class="f">kp-v1.html</span></a>
+ </div>
+</div>
+
+<p class="foot">Страницы считают по открытым данным программы и по замерам узла. Тарифы и сроки перед разговором берутся из витрины в кабинете: в открытых источниках они противоречат друг другу. Записи и выгрузки с фамилиями клиентов на сайт не выкладываются и хранятся в рабочей папке.</p>
+</div>
+
+<a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
+<style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
+<script>(function(){var M={"alf.html": "Модель Альфа", "calc.html": "Калькулятор дохода", "calc2.html": "Модель баллов и денег", "core.html": "Ядро", "cycle.html": "Цикл месяца", "drivers.html": "Драйверы сделок", "four.html": "Четыре модели", "guide.html": "Инструкция", "kp.html": "Предложение", "kp-v1.html": "Предложение v1", "kp-v2.html": "Предложение v2", "ladder.html": "Лестница", "model.html": "Модель узла", "money.html": "Разговор о деньгах", "panel.html": "Двадцать партнёров", "partner.html": "Предложение партнёру", "partners.html": "Панель партнёров", "sales.html": "Продукты и каналы", "sales-v1.html": "Индекс знаний", "sales-v1-text.html": "Исходный текст", "strategy.html": "Стратегия узла", "work.html": "Рабочий инструмент", "index.html": "Указатель"};
+var b=document.getElementById("bk"); if(!b) return;
+var me=(location.pathname.split("/").pop()||"index.html");
+var r=document.referrer||"", f="";
+try{f=decodeURIComponent(r.split("#")[0].split("?")[0].split("/").pop()||"");}catch(e){f="";}
+var ok = f && f!==me && M[f];
+if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.classList.add("on"); }
+else if(me!=="sales-v1.html"){ b.href="sales-v1.html"; b.textContent="← Индекс знаний"; b.classList.add("on"); }
+b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.length>1){e.preventDefault();history.back();} });
+})();</script>
+</body></html>
