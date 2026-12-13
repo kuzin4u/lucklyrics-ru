@@ -111,9 +111,11 @@ input[type=number].w{max-width:66px}
 .del{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;padding:2px 6px;cursor:pointer}
 .del:hover{color:var(--accent);background:transparent}
 .lead a,.hint a{color:var(--accent)}
-</style></head><body><div class="wrap">
+a.vhod{display:inline-block;margin:12px 0 2px;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid currentColor;color:#d4253c}</style></head><body><div class="wrap">
 <h1>Панель партнёров: план, факт, разрыв, задача</h1>
 <p class="lead">План месяца ставится партнёру в клиентах — он их контролирует. Факт берётся из выгрузки кабинета — это баллы, и это единственное, что можно проверить. Разница раскладывается на четыре части, и каждая часть превращается в одну задачу на неделю.</p>
+<a class="vhod" href="#vhod">↓ Откуда эти числа: таблица партнёров</a>
+
 
 <div class="bn"><b>Кабинет показывает баллы, но не показывает, из каких клиентов они сложились.</b> Поэтому в панели две колонки факта: зелёная — из выгрузки, её можно предъявить; жёлтая — со слов партнёра, она нужна только чтобы понять, <em>где</em> потерялось. Если жёлтая обещает больше, чем даёт зелёная, панель это покажет сама.</div>
 
@@ -137,7 +139,7 @@ input[type=number].w{max-width:66px}
 <p class="hint">Совпадение ищется по фамилии, регистр и лишние пробелы не мешают. Ничего не затирается молча: сколько строк легло и сколько не нашлось — написано рядом с кнопкой.</p>
 </div>
 
-<h2>Партнёры</h2>
+<h2 id="vhod">Партнёры</h2>
 <div class="row">
  <button id="bAdd">Добавить партнёра</button>
  <button id="b20">Поставить двадцать строк</button>
