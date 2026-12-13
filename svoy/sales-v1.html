@@ -120,8 +120,12 @@ h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 0 2px;line-height:1
 
 /* --- добавлено для индекса --- */
 a{color:inherit}
-.hero{grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){.o1{right:-50px;top:-70px}.o2{right:-20px;bottom:-30px}.o3{left:auto;right:84px;bottom:-18px}.hero{min-height:0}}
+.askbox{position:fixed;right:14px;bottom:14px;width:min(360px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:16px 18px;display:none;z-index:30}
+.askbox.on{display:block}
+.askbox b{display:block;font-size:16px;margin-bottom:4px}
+.askbox p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.askbox .x{position:absolute;top:10px;right:12px;background:#eceef1;color:#121418;min-height:30px;width:30px;padding:0;font-size:17px;border-radius:50%}
 a.k,a.place{text-decoration:none;color:inherit}
 a.k:hover,a.place:hover{transform:translateY(-2px)}
 a.k,a.place{transition:transform .12s}
@@ -165,7 +169,52 @@ h2 a,h3 a{text-decoration:none}
  <div class="brand"><span class="tag v" style="font-size:12.5px;padding:6px 14px">Индекс знаний</span><span class="tag" style="font-size:12.5px;padding:6px 14px">Четыре класса · 19 практик</span></div>
  <h1>Всё, что нужно знать для личных продаж — и что с этим делать прямо сейчас</h1>
  <div class="s">От каждого тезиса — ссылка на продукт, инструмент, канал и на расчёт, из которого взято число · <a class="ln" href="sales-v1-text.html">исходный текст без ссылок</a></div>
-</div></header>
+</div><div class="av"><button class="avbtn" id="avbtn" aria-label="Спросить Альфа"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Альф — аватар помощника, v1.1">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab8"/><stop offset=".45" stop-color="#8b6cff"/><stop offset="1" stop-color="#5fe3f0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4fa0" stop-opacity=".85"/><stop offset=".55" stop-color="#7b5cff" stop-opacity=".35"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="podium" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6aa8"/><stop offset=".5" stop-color="#ff3b52"/><stop offset="1" stop-color="#9a6bff"/></linearGradient>
+    <linearGradient id="body" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ff6a52"/><stop offset=".55" stop-color="#ef3124"/><stop offset="1" stop-color="#b3120a"/></linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d36"/><stop offset=".6" stop-color="#0b0c10"/><stop offset="1" stop-color="#1b2a3a"/></linearGradient>
+    <radialGradient id="eye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bdf7ff"/><stop offset="1" stop-color="#3fd0e6"/></radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c0cc"/><stop offset="1" stop-color="#6b7380"/></linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#7fe6f2" stop-opacity=".8"/><stop offset="1" stop-color="#5a6cff" stop-opacity=".7"/></radialGradient>
+    <clipPath id="clip"><rect x="4" y="4" width="232" height="232" rx="54"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="54" fill="url(#tile)"/>
+  <g clip-path="url(#clip)">
+    <ellipse cx="120" cy="214" rx="120" ry="44" fill="url(#glow)"/>
+    <path d="M44 204 L196 204 L184 240 L56 240 Z" fill="url(#podium)" opacity=".95"/>
+    <ellipse cx="120" cy="204" rx="76" ry="12" fill="#ffd0e4" opacity=".9"/>
+    <ellipse cx="120" cy="204" rx="62" ry="8" fill="#ff7ab8" opacity=".6"/>
+  </g>
+  <rect x="4" y="4" width="232" height="232" rx="54" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  <!-- антенна -->
+  <rect x="117" y="32" width="6" height="24" rx="3" fill="#c9ced6"/>
+  <circle cx="120" cy="30" r="10" fill="url(#chrome)"/><circle cx="117" cy="27" r="3.5" fill="#fff"/>
+  <!-- тень корпуса -->
+  <ellipse cx="120" cy="200" rx="50" ry="7" fill="#000" opacity=".35"/>
+  <!-- корпус -->
+  <rect x="50" y="52" width="140" height="146" rx="62" fill="url(#body)"/>
+  <path d="M70 80 Q90 58 128 58" stroke="#ffffff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="164" cy="168" rx="18" ry="10" fill="#7a0904" opacity=".35"/>
+  <!-- визор -->
+  <rect x="64" y="94" width="112" height="50" rx="25" fill="url(#visor)"/>
+  <rect x="64" y="94" width="112" height="50" rx="25" fill="none" stroke="#5fe3f0" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M78 104 Q100 98 124 102" stroke="#ffffff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="98" cy="120" rx="10" ry="11" fill="url(#eye)"/><ellipse cx="142" cy="120" rx="10" ry="11" fill="url(#eye)"/>
+  <circle cx="101" cy="116" r="3" fill="#fff"/><circle cx="145" cy="116" r="3" fill="#fff"/>
+  <!-- улыбка -->
+  <path d="M104 162 Q120 174 136 162" stroke="#5c0602" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- лупа -->
+  <line x1="186" y1="184" x2="206" y2="206" stroke="#b9c0cc" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="172" cy="168" r="25" fill="url(#lens)"/>
+  <circle cx="172" cy="168" r="25" fill="none" stroke="url(#chrome)" stroke-width="7"/>
+  <path d="M159 158 Q165 150 174 150" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+  <!-- искра -->
+  <path d="M52 52 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffffff" opacity=".9"/>
+</svg><span class="avhint">Нажми и спроси Альфа</span></button></div></header>
 
 <div class="kpi">
  <a class="k k1" href="#cls-a"><b>13</b><span>баллов класс A · 1,0 ч · 4 контакта</span></a>
@@ -417,6 +466,7 @@ h2 a,h3 a{text-decoration:none}
  <a class="place" href="cycle.html"><div><b>Инструментарий лестницы</b><span class="mut">Цикл из шести шагов: от видео до подбивки месяца и коррекции плана.</span></div><span class="c">6</span></a>
  <a class="place" href="partner.html"><div><b>Предложение партнёру</b><span class="mut">Честный доход, когда он увидит первые деньги, что можно гарантировать.</span></div><span class="c">!</span></a>
  <a class="place" href="calc.html"><div><b>Калькулятор баллов и денег</b><span class="mut">Первая интерактивная модель: быстро прикинуть выплату по своим продажам.</span></div><span class="c">∑</span></a>
+ <a class="place" href="partners.html"><div><b>Панель партнёров</b><span class="mut">План месяца в клиентах, факт из выгрузки кабинета, разрыв из четырёх частей и задача на неделю.</span></div><span class="c">20</span></a>
  <a class="place" href="panel.html"><div><b>Панель узла</b><span class="mut">Сводка по узлу целиком: партнёры, баллы, ступени.</span></div><span class="c">▦</span></a>
  <a class="place" href="model.html"><div><b>Модель узла на 20 партнёрах</b><span class="mut">Как сегодняшние двадцать человек раскладываются по ступеням и что дают.</span></div><span class="c">20</span></a>
  <a class="place" href="raschety.xlsx"><div><b>Расчёты в Excel</b><span class="mut">Те же числа таблицей — считать и править у себя.</span></div><span class="c">XLS</span></a>
@@ -476,8 +526,13 @@ h2 a,h3 a{text-decoration:none}
 
 <footer class="foot">Индексная страница собрана из текста «Практики продаж и свойства продуктов» — он сохранён целиком и без изменений: <a class="ln" href="sales-v1-text.html" style="color:#c2c6cd">sales-v1-text.html</a>. Рубли посчитаны моделью драйверов на исходных значениях и меняются вместе с ней. Тарифы и сроки перед разговором берутся из витрины в кабинете.</footer>
 </div>
+<div class="askbox" id="askbox" role="dialog" aria-label="Спросить Альфа"><button class="x" id="askx" aria-label="Закрыть">×</button><b>Здесь будет чат</b><p>Пока Альф не отвечает словами. Что он умеет делать уже сейчас — в его модели; вопросы по клиенту и продукту — на соседних страницах.</p><div class="chips"><a class="chip go" href="alf.html">Модель Альфа</a><a class="chip" href="sales.html">Каналы и продукты</a><a class="chip" href="partners.html">Панель партнёров</a></div></div>
 <script>
 (function(){
+ var ab=document.getElementById("avbtn"), bx=document.getElementById("askbox");
+ if(ab&&bx){ab.onclick=function(){bx.classList.add("on")};
+  document.getElementById("askx").onclick=function(){bx.classList.remove("on")};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")bx.classList.remove("on")});}
  var tabs=[].slice.call(document.querySelectorAll('.tab'));
  var panes=[].slice.call(document.querySelectorAll('.pane'));
  function show(p){
