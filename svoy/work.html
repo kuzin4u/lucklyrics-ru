@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рабочий инструмент: личный план продаж</title>
+<meta name="description" content="Инструмент для личной работы по программе «Свой в Альфе»: девятнадцать практик как переключатели, которые двигают параметры модели, недельный план действий и замер факта с поправкой модели.">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--ok:#0f6e56;--ok-soft:#e1f5ee;--warn:#8a5a00;--warn-soft:#fdf3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:940px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:27px;line-height:1.25;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:32px 0 10px;font-weight:600}
+h3{font-size:16px;margin:18px 0 6px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 18px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.big{font-size:32px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.med{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.k{font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--accent-soft);color:var(--accent)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+input[type=number]{width:100%;max-width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+button{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+button:hover{background:#f3f4f6}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sw button{border:0;border-radius:0;padding:5px 10px;font-size:12.5px;background:#fff;color:var(--mute);border-right:1px solid var(--line)}
+.sw button:last-child{border-right:0}
+.sw button.on{background:var(--ink);color:#fff}
+.sw button.on.half{background:var(--warn);color:#fff}
+.fld{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fld:last-child{border-bottom:0}
+.fld label{font-size:13.5px;line-height:1.45}
+.fld .u{color:var(--mute);font-size:12px;display:block}
+.pk{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;background:#fff}
+.pk .ph{padding:11px 15px;background:#f6f7f9;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pk .ph b{font-size:15.5px}
+.pk .ph .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:14px}
+.pr{padding:12px 15px;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr.on{background:#fcfdfc}
+.pr .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pr .t{font-weight:600;font-size:14.5px;flex:1;min-width:200px}
+.pr .act{font-size:13.5px;margin:5px 0 0;line-height:1.55}
+.pr .s{font-size:13px;color:#3f444d;margin:6px 0 0;padding:7px 11px;background:#f8f9fb;border-left:2px solid var(--line);border-radius:0 6px 6px 0}
+.pr .mt{font-size:12.5px;color:var(--mute);margin:6px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+.pr .mt b{color:var(--ink)}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:4px;width:16px;height:16px;flex:0 0 auto}
+.chk .n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.chk.done span{color:var(--mute);text-decoration:line-through}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:640px){#tm{min-width:560px}}
+.bn{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;line-height:1.6}
+.bn b{color:var(--accent)}
+.okb{border-left:3px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;line-height:1.6}
+a{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0;margin:12px 0;background:#fff}
+summary{padding:11px 15px;cursor:pointer;font-weight:600;font-size:15px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .in{padding:12px 15px}
+</style></head><body><div class="wrap">
+
+<h1>Рабочий инструмент: личный план продаж</h1>
+<p class="lead">Практики из <a href="sales.html">описательной модели</a> здесь стали переключателями. Включаете практику — модель двигает тот параметр, на который она действует, и сразу показывает, во что это обойдётся и что даст. Ниже — недельный план из включённого и замер факта, который поправляет модель по вашим настоящим числам.</p>
+
+<div class="hero">
+<div class="g3">
+<div><div class="note">Сейчас в месяц</div><div class="med" id="mNow">0 ₽</div></div>
+<div><div class="note">С включёнными практиками</div><div class="big" id="mNew">0 ₽</div></div>
+<div><div class="note">Разница</div><div class="med" id="mDiff" style="color:var(--ok)">0 ₽</div></div>
+</div>
+<div class="g4" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+<div><div class="note">Сделок в месяц</div><div class="med" id="mD">0</div></div>
+<div><div class="note">Контактов</div><div class="med" id="mC">0</div></div>
+<div><div class="note">Часов всего</div><div class="med" id="mH">0</div></div>
+<div><div class="note">Из них сверх нынешних</div><div class="med" id="mE">0</div></div>
+</div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+<span class="tag" id="mBot"></span> <span class="note" id="mBotD"></span>
+</div>
+</div>
+
+<div class="bn" id="warnH" style="display:none"></div>
+
+<h2>Шаг 1. Мои числа</h2>
+<details id="dNum">
+<summary>Откуда модель берёт исходное состояние — развернуть и поправить под себя</summary>
+<div class="in">
+<p class="note" style="margin-top:0">Это ваше нынешнее положение, до всяких практик. Если не знаете точно — оставьте как есть, а потом поправьте замером внизу страницы: он считает настоящие числа из того, что вы за неделю сделали.</p>
+<div class="g2"><div id="n1"></div><div id="n2"></div></div>
+<div class="scroll" style="margin-top:12px">
+<table id="tc"><thead><tr><th>Класс</th><th class="n">Баллов</th><th class="n">Часов на клиента</th><th class="n">Доля внимания, %</th><th class="n">Повод, %</th><th class="n">Б на контакт</th><th class="n">Сделок</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="hint">Доля внимания у класса A считается сама: сто процентов минус доли B, C и D. <b>«Б на контакт»</b> — главная колонка: это конверсия класса, умноженная на его баллы, то есть сколько даёт один контакт, отданный этому классу. Пока у класса значение ниже, чем у A, отдавать ему холодные контакты — убыток, сколько бы баллов ни стоила сама сделка. Зелёным помечены классы, которые догнали или обогнали A.</p>
+</div>
+</details>
+
+<h2>Шаг 2. Практики</h2>
+<p class="note" style="margin-top:0">Три состояния: <b>нет</b> — не делаю; <b>начал</b> — делаю через раз, засчитывается половина эффекта; <b>делаю</b> — вошло в привычку. «Даёт» у каждой строки считается поверх того, что уже включено, поэтому цифры меняются по мере включения: вторая практика в том же пакете всегда даёт меньше первой.</p>
+<div class="row">
+<button id="bAll">Включить всё</button>
+<button id="bNone">Выключить всё</button>
+<button id="bReset">Сбросить всё к началу</button>
+</div>
+<div id="packs"></div>
+
+<h2>Шаг 3. Что включить следующим</h2>
+<div class="card" id="next"></div>
+
+<h2>Шаг 4. План на неделю</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Собран из включённых практик и пересчитан в недельные числа. Галочки сбрасываются кнопкой в конце недели.</p>
+<div id="plan"></div>
+<div class="row"><button id="bWeek">Новая неделя — снять галочки</button></div>
+</div>
+
+<h2>Шаг 5. Замер недели</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Самое важное в инструменте. Вписываете, что было на самом деле за неделю, — и модель сравнивает это со своим предположением. Расхождение показывает не то, что вы плохо работали, а то, что параметр стоял неверно.</p>
+<div class="g2"><div id="f1"></div><div id="f2"></div></div>
+<div class="scroll" style="margin-top:14px">
+<table id="tm"><thead><tr><th>Что сравниваем</th><th class="n">Модель ждёт</th><th class="n">Было на деле</th><th class="n">Расхождение</th><th>Что это значит</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="row"><button id="bApply">Подставить замеренное в модель</button></div>
+<div class="okb" id="applyMsg" style="display:none"></div>
+<p class="hint">Кнопка переносит в «мои числа» темп контактов, конверсии по классам и активацию, посчитанные из факта. Доли внимания и повод она не трогает: их из одной недели не вывести.</p>
+</div>
+
+<h2>Как этим пользоваться</h2>
+<div class="card">
+<h3>Почему практики включаются пакетами, а не по одной</h3>
+<p>Число сделок — произведение, а не сумма: контакты умножаются на долю внимания и на цепочку конверсии. В произведении улучшения не складываются, а перемножаются, поэтому две практики из одного пакета вместе дают больше, чем по отдельности. Обратная сторона: одна практика из пакета, где остальные не включены, почти всегда упирается в соседний параметр и даёт гроши. Инструмент это показывает честно — включите только «часы обхода», и прирост окажется смешным.</p>
+<h3>Что такое узкое место и почему оно важнее всего</h3>
+<p>Контактов за месяц не может быть больше двух вещей сразу: сколько успеваете по времени и сколько людей вообще доступно. Меньшее из двух и есть потолок. Пока не сдвинуто оно, половина практик работает вхолостую. В шапке всегда написано, что упирается сейчас, — начинать надо с этого.</p>
+<h3>Порядок, в котором разумно брать</h3>
+<p>Не по размеру денег, а по тому, что можно начать завтра без чужого участия. Сначала то, что делается с уже имеющимися клиентами и контактами: активация, чек-лист условий, второй продукт. Потом то, где вы просто делаете то же самое лучше: вопрос вместо презентации, разбор отказов, оформление на месте. Потом договорённости с людьми — точки присутствия, поставщики поводов: они требуют времени на созревание. И только в конце наращивание охвата, потому что оно стоит десятков часов в месяц и упирается в то, что человек один.</p>
+<h3>Зачем замер, если есть кабинет</h3>
+<p>В кабинете видно результат, но не видно, где он потерялся. Замер недели разбирает путь на части: сколько людей тронули, сколько согласились, сколько оформили, сколько активировались. Расхождение с моделью показывает конкретный параметр, который стоит неверно, — и через месяц таких замеров модель начинает считать именно вашу работу, а не наши предположения.</p>
+<h3>Что инструмент не умеет</h3>
+<p>Он считает установившийся месяц, а не разгон: в нём нет того, что новая практика начинает работать не сразу, а через несколько недель. Он не учитывает отток клиентов и выгорание базы внутри месяца. И он ничего не знает про партнёров: это модель личной работы. Выплата узла с поколениями — <a href="four.html">в развёрнутой модели</a>.</p>
+</div>
+
+<p class="note" style="margin-top:26px">Рядом: <a href="sales.html">практики и свойства продуктов</a> · <a href="drivers.html">драйверы числа сделок</a> · <a href="core.html">параметры ядра</a> · <a href="four.html">выплата узла</a>. Всё считается в браузере и сохраняется только в нём.</p>
+
+<script>
+var CLN=['A · карта, Госуслуги','B · кредитка, РКО','C · КАСКО, эквайринг','D · HR-кандидат'];
+var DEF={
+ pts:[13,15,25,90], hrs:[1.0,1.6,2.4,6.0], shareB:30, shareC:4, shareD:1,
+ povod:[55,35,10,5], refuseB:25,
+ base:450, reach:35, refill:25, pace:4, hours:44,
+ place:1.00, trust:80, offer:85, talk:62, form:90,
+ act:70, speed:10, speedB:24, rate:120,
+ cross:[0,0,0,0], crossM:2.2
+};
+/* практика: что двигает (поле, насколько при полном включении) */
+var PACKS=[
+ {n:'После сделки',d:'С теми, кто уже сказал «да». Ничего наращивать не надо.',
+  p:[
+  {t:'Звонок на третий день: «потратьте пятьсот рублей»',eff:4,
+   a:'Через два-три дня после оформления напомнить про трату от 500 ₽ одной операцией. Клиент без активации стоит ровно ноль баллов, и он об этом не знает.',
+   s:'«Карту получили? Оплатите ей что-нибудь от пятисот рублей — иначе она считается неактивированной. Хоть продукты.»',
+   m:'доля клиентов с баллами от числа оформленных', dl:[['act',15]]},
+  {t:'Чек-лист условий сразу при оформлении',eff:3,
+   a:'Отдать клиенту список из четырёх строк в день оформления: пополнить от 10 000, потом от 30 000, оплатить ЖКУ, оплатить штрафы. Балл даётся за каждое условие отдельно.',
+   s:'«Вот четыре вещи. Сделаете — мне засчитают, вам ничего не стоит. Первое — пополнить тысяч на десять в этом месяце.»',
+   m:'среднее число баллов на одного личного клиента', dl:[['pts0',4],['pts1',1]]}
+ ]},
+ {n:'Второе предложение и выбор класса',d:'Второй продукт тому же клиенту не отнимает контакт и всегда в плюс. А вот отдать холодный контакт классу B или D вместо A — это размен, и он окупается только после того, как поднят повод: смотрите колонку «баллов на контакт» в таблице классов.',
+  p:[
+  {t:'Квота на класс B',eff:1,
+   a:'Задавать вопрос про бизнес или кредитный лимит каждому четвёртому, а не только тем, кто сам заговорил. Класс B даёт 15 баллов против 13.',
+   s:'«У вас ИП или самозанятость? Просто спрашиваю — по счёту бывает выгоднее.»',
+   m:'число открытых счетов и кредиток за месяц', dl:[['shareB',10]]},
+  {t:'Второй продукт тому же клиенту',eff:3,
+   a:'После оформления спросить про машину и про точку. Эквайринг и КАСКО не продаются вхолодную, зато легко всплывают у того, кто уже доверился.',
+   s:'«Карту сделали. Машина есть? Когда полис заканчивается — запишу, напомню.»',
+   m:'доля сделок не-A в общем числе', dl:[['cross1',20],['cross2',20],['cross3',8]]},
+  {t:'Один HR-разговор в неделю',eff:3,
+   a:'Раз в неделю один разговор о работе с тем, кто в поиске. Девяносто баллов за человека — это семь клиентов с картой.',
+   s:'«Ты говорил, надоело. У нас набирают, я могу свести. Посмотришь?»',
+   m:'список кандидатов с датами, а не «кому-то говорил»', dl:[['shareD',5]]}
+ ]},
+ {n:'Воронка разговора',d:'Делать то же самое лучше. Лучшая цена часа.',
+  p:[
+  {t:'Один вопрос вместо презентации',eff:5,
+   a:'Начинать не с продукта, а с вопроса про его положение. Презентация заставляет обороняться, вопрос — искать повод.',
+   s:'Вместо «у нас бесплатная карта с кешбэком» — «а вы за свою карту платите что-нибудь?»',
+   m:'доля разговоров, дошедших до согласия', dl:[['talk',10]]},
+  {t:'Разбор каждого отказа в тот же день',eff:3,
+   a:'Одна строка в тетради: кто, на каком месте остановился, какими словами. Через месяц видны три-четыре повторяющиеся причины — на каждую готовится ответ заранее.',
+   m:'список причин отказа существует и сокращается', dl:[['talk',6],['refuseB',-5]]},
+  {t:'Оформление здесь и сейчас',eff:2,
+   a:'Ссылка в руках, заявка заполняется при человеке. Между «да» и оформлением теряется каждый десятый, и почти всегда по механической причине.',
+   m:'доля согласившихся, кто оформил в тот же день', dl:[['form',6]]},
+  {t:'Рекомендация вместо холодного захода',eff:6,
+   a:'Приходить через того, кто уже клиент. Доверие меняет не вежливость разговора, а его конверсию.',
+   s:'«Мне ваш номер дал Сергей, он у меня карту делал.»',
+   m:'доля контактов, пришедших по рекомендации', dl:[['trust',10]]}
+ ]},
+ {n:'Место и повод',d:'Оказаться там, где нужда уже есть, и выбирать, кому предлагать.',
+  p:[
+  {t:'Продавать там, где решается смежная задача',eff:8,
+   a:'Автосалон для КАСКО, бухгалтерия и коворкинг для счёта, пункт выдачи и кофейня для эквайринга. Самый весомый отдельный рычаг во всей модели.',
+   m:'доля сделок, пришедших не из личного круга', dl:[['place',0.30]]},
+  {t:'Три постоянные точки присутствия',eff:6,
+   a:'Не вылазка, а договорённость: вы бываете там регулярно и вас там знают. Работает сразу на место и на пополнение базы.',
+   m:'точки названы поимённо, есть расписание', dl:[['place',0.15],['refill',20]]},
+  {t:'Сегментация базы по маркерам повода',eff:4,
+   a:'Разметить базу: платит за карту · есть ИП · меняет работу · покупает машину · торгует. Делается за вечер, дальше только дополняется.',
+   m:'перед обходом известно, кому что предлагать', dl:[['povod0',10],['povod1',10]]},
+  {t:'Календарь поводов',eff:4,
+   a:'У повода почти всегда есть дата: заканчивается полис, сдаётся отчётность, выходит из декрета. Записанная дата превращает холодный контакт в своевременный.',
+   m:'в календаре есть записи на месяцы вперёд', dl:[['povod2',7],['povod3',10]]},
+  {t:'Поставщики поводов вместо обзвона',eff:8,
+   a:'Автосалон, автоподбор, бухгалтер с десятком ИП. У них поводы возникают ежедневно. Один такой человек заменяет сотню звонков.',
+   m:'есть хотя бы один источник, который приводит людей сам', dl:[['povod2',8]]}
+ ]},
+ {n:'Охват целиком',d:'Берётся только целиком: поодиночке эти практики упираются друг в друга.',
+  p:[
+  {t:'Список базы на бумаге',eff:20,
+   a:'Выписать всех: телефонная книга, переписки, бывшие коллеги, соседи, мастера, врачи, родители одноклассников. База в голове всегда втрое меньше настоящей.',
+   m:'список в одном файле, у каждого проставлена отметка', dl:[['base',450],['reach',15]]},
+  {t:'Правило одной рекомендации с каждой сделки',eff:12,
+   a:'Без пополнения база выгорает за несколько месяцев. Одна рекомендация с каждой сделки — это удвоение нынешнего притока.',
+   s:'«Кому из ваших знакомых это было бы так же полезно? Не обязательно сейчас — просто назовите, я напишу.»',
+   m:'число новых людей за месяц, а не ощущение', dl:[['refill',15]]},
+  {t:'Блоки обхода по два часа',eff:2,
+   a:'Контакты в разбивку по десять минут стоят вдвое дороже: каждый раз заново входишь в разговор. Два часа подряд поднимают темп почти даром.',
+   m:'в календаре есть блоки, и они не переносятся', dl:[['pace',1.2]]},
+  {t:'Короткое первое касание',eff:2,
+   a:'В первом контакте не продавать, а выяснять повод. Втрое сокращает время на тех, у кого повода нет.',
+   m:'средняя длина первого разговора', dl:[['pace',0.8]]},
+  {t:'Часы обхода отдельной строкой в календаре',eff:16,
+   a:'Главная ловушка: оформление и сопровождение съедают время обхода, и число новых сделок тихо падает. Обход планируется первым, а не остатком.',
+   m:'обход стоит в календаре раньше всего остального', dl:[['hours',16]]}
+ ]}
+];
+var PR=[]; PACKS.forEach(function(p,pi){ p.p.forEach(function(x){ x.pk=pi; PR.push(x); }); });
+
+var S=null, A=[], FACT={weeks:1,hours:10,contacts:41,dA:5.4,dB:1.2,dC:0,dD:0,issued:6,activated:4}, DONE={};
+
+function num(x){return isFinite(x)?x:0;}
+function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';}
+function bal(v){return (Math.round(v*10)/10).toLocaleString('ru-RU').replace(/ /g,' ');}
+function whole(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');}
+function sgn(v){return (v>=0?'+':'−')+money(Math.abs(v));}
+function el(id){return document.getElementById(id);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+
+function apply(X,f,v){
+  if(f.indexOf('cross')===0){ X.cross[+f.slice(5)]+=v; return; }
+  if(f==='pts0') X.pts[0]+=v;
+  else if(f==='pts1') X.pts[1]+=v;
+  else if(f.indexOf('povod')===0) X.povod[+f.slice(5)]+=v;
+  else X[f]+=v;
+}
+function eff(adopt){
+  var X=clone(S);
+  PR.forEach(function(p,i){
+    var a=adopt[i]||0; if(!a) return;
+    p.dl.forEach(function(d){ apply(X,d[0],d[1]*a); });
+  });
+  X.act=Math.min(X.act,100); X.reach=Math.min(X.reach,100);
+  X.trust=Math.min(X.trust,100); X.talk=Math.min(X.talk,100); X.form=Math.min(X.form,100);
+  X.refuseB=Math.max(X.refuseB,0);
+  for(var i=0;i<4;i++){ X.povod[i]=Math.min(X.povod[i],100); X.cross[i]=Math.min(X.cross[i],100); }
+  return X;
+}
+function compute(X){
+  var avail=num(X.base)*num(X.reach)/100+num(X.refill);
+  var flow=num(X.hours)*num(X.pace);
+  var contacts=Math.min(flow,avail);
+  var sh=[Math.max(0,100-num(X.shareB)-num(X.shareC)-num(X.shareD)),num(X.shareB),num(X.shareC),num(X.shareD)];
+  var chain=num(X.place)*num(X.trust)/100*num(X.offer)/100*num(X.talk)/100*num(X.form)/100;
+  var ref=[2,num(X.refuseB),10,35];
+  var deals=[],conv=[],cross=[0,0,0,0],B=0,Hc=0,D=0,i;
+  for(i=0;i<4;i++){
+    var c=num(X.povod[i])/100*chain*(1-ref[i]/100);
+    conv.push(c); deals.push(contacts*sh[i]/100*c);
+  }
+  var dA=deals[0];
+  for(i=1;i<4;i++){
+    var cm=Math.min(1,conv[i]*num(X.crossM));
+    cross[i]=dA*num(X.cross[i])/100*cm;
+    deals[i]+=cross[i];
+  }
+  for(i=0;i<4;i++){
+    D+=deals[i];
+    B+=deals[i]*(num(X.pts[i])+num(X.speed)/100*num(X.speedB));
+    Hc+=deals[i]*num(X.hrs[i]);
+  }
+  B=B*num(X.act)/100;
+  var H=num(X.hours)+Hc;
+  return {avail:avail,flow:flow,contacts:contacts,share:sh,conv:conv,deals:deals,cross:cross,
+    perC:conv.map(function(c,k){return c*num(X.pts[k]);}),
+    B:B,M:B*num(X.rate),H:H,D:D,bind:flow<=avail?'time':'base',slack:Math.abs(flow-avail)};
+}
+function gain(i){
+  var a=A.slice(); var was=compute(eff(a)).M;
+  a[i]=1; return compute(eff(a)).M - was;
+}
+function effortOf(adopt){ var e=0; PR.forEach(function(p,i){ e+=num(p.eff)*(adopt[i]||0); }); return e; }
+
+/* ---------- отрисовка ---------- */
+function fld(lab,unit,key,val,step,max){
+  return '<div class="fld"><label><b>'+lab+'</b><span class="u">'+unit+'</span></label>'+
+   '<input type="number" data-s="'+key+'" value="'+val+'" step="'+(step||1)+'" min="0"'+(max?' max="'+max+'"':'')+'></div>';
+}
+function drawNums(){
+  el('n1').innerHTML=
+    fld('Размер доступной базы','Сколько человек в принципе досягаемы.','base',S.base)+
+    fld('Доля базы за месяц, %','Какую часть базы уместно тронуть в этом месяце.','reach',S.reach,1,100)+
+    fld('Пополнение базы, чел./мес','Новые люди за месяц.','refill',S.refill)+
+    fld('Темп контактов, в час','Сколько человек успеваете тронуть за час.','pace',S.pace,0.1)+
+    fld('Часов обхода в месяц','Только контакты, без оформления.','hours',S.hours);
+  el('n2').innerHTML=
+    fld('Место предложения, ×','1,00 — разговор ни о чём; выше — там, где решается смежная задача.','place',S.place,0.05)+
+    fld('Доверие, %','Готовность взять продукт по вашему слову.','trust',S.trust,1,100)+
+    fld('Конверсия разговора, %','Доля заинтересованных, доведённых до согласия.','talk',S.talk,1,100)+
+    fld('Простота оформления, %','Доля согласившихся, кто оформил.','form',S.form,1,100)+
+    fld('Активация, %','Доля клиентов, потративших 500 ₽ за 45 дней.','act',S.act,1,100)+
+    fld('Ставка балла, ₽','А6 — 120 ₽, А7 — 125 ₽.','rate',S.rate);
+}
+function drawCls(R){
+  var tb=el('tc').querySelector('tbody'); tb.innerHTML='';
+  for(var i=0;i<4;i++){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+CLN[i]+'</td>'+
+      '<td class="n"><input type="number" data-c="p'+i+'" value="'+S.pts[i]+'" min="0"></td>'+
+      '<td class="n"><input type="number" data-c="h'+i+'" value="'+S.hrs[i]+'" step="0.1" min="0"></td>'+
+      '<td class="n">'+(i===0?'<span class="k" style="color:var(--mute)">'+bal(R.share[0])+'</span>'
+        :'<input type="number" data-c="s'+i+'" value="'+(i===1?S.shareB:i===2?S.shareC:S.shareD)+'" min="0">')+'</td>'+
+      '<td class="n"><input type="number" data-c="v'+i+'" value="'+S.povod[i]+'" min="0" max="100"></td>'+
+      '<td class="n k" style="color:'+(R.perC[i]>=R.perC[0]?'var(--ok)':'var(--mute)')+'"><b>'+bal(R.perC[i])+'</b></td>'+
+      '<td class="n k"><b>'+bal(R.deals[i])+'</b>'+(R.cross[i]>0?'<br><span style="font-size:11.5px;color:var(--mute)">из них '+bal(R.cross[i])+' вторым предложением</span>':'')+'</td>';
+    tb.appendChild(tr);
+  }
+}
+function drawPacks(){
+  var h='';
+  PACKS.forEach(function(pk,pi){
+    var idx=[]; PR.forEach(function(p,i){ if(p.pk===pi) idx.push(i); });
+    var a=A.slice(); idx.forEach(function(i){a[i]=0;});
+    var base=compute(eff(a)).M;
+    var b=A.slice(); idx.forEach(function(i){b[i]=1;});
+    var full=compute(eff(b)).M-base;
+    var e=0; idx.forEach(function(i){ e+=PR[i].eff; });
+    var on=idx.filter(function(i){return (A[i]||0)>0;}).length;
+    h+='<div class="pk"><div class="ph"><b>'+pk.n+'</b>'+
+      '<span class="v">пакет целиком '+sgn(full)+' <span style="color:var(--mute);font-weight:400;font-size:12.5px">за '+whole(e)+' ч · включено '+on+' из '+idx.length+'</span></span></div>'+
+      '<div style="padding:9px 15px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)">'+pk.d+'</div>';
+    idx.forEach(function(i){
+      var p=PR[i], g=gain(i), lvl=A[i]||0;
+      h+='<div class="pr'+(lvl>0?' on':'')+'">'+
+        '<div class="hd"><div class="t">'+p.t+'</div>'+
+        '<div class="sw">'+
+         '<button data-a="'+i+'" data-v="0" class="'+(lvl===0?'on':'')+'">нет</button>'+
+         '<button data-a="'+i+'" data-v="0.5" class="'+(lvl===0.5?'on half':'')+'">начал</button>'+
+         '<button data-a="'+i+'" data-v="1" class="'+(lvl===1?'on':'')+'">делаю</button>'+
+        '</div></div>'+
+        '<p class="act">'+p.a+'</p>'+
+        (p.s?'<div class="s">'+p.s+'</div>':'')+
+        '<div class="mt"><span>Даёт сверх включённого: <b'+(g<0?' style="color:var(--accent)"':'')+'>'+(Math.abs(g)<1?'\u2014':sgn(g))+'</b></span>'+
+        '<span>Усилие: <b>'+p.eff+' ч/мес</b></span>'+
+        '<span>Признак: '+p.m+'</span></div></div>';
+    });
+    h+='</div>';
+  });
+  el('packs').innerHTML=h;
+}
+function drawNext(){
+  var cand=[];
+  PR.forEach(function(p,i){ if((A[i]||0)<1){ var g=gain(i)*(1-(A[i]||0)); cand.push({i:i,p:p,g:g,pr:p.eff>0?g/p.eff:0}); } });
+  if(!cand.length){ el('next').innerHTML='<p>Включено всё. Дальше не добавлять практики, а мерить: шаг пятый покажет, какие предположения модели разошлись с жизнью.</p>'; return; }
+  cand.sort(function(a,b){return b.pr-a.pr;});
+  var best=cand[0], big=cand.slice().sort(function(a,b){return b.g-a.g;})[0];
+  var R=compute(eff(A));
+  var h='<p><b>Дешевле всего сейчас:</b> «'+best.p.t+'» — '+(best.g>0?'+'+money(best.g):'ничего')+
+    ' за '+best.p.eff+' ч в месяц'+(best.pr>0?', то есть '+money(best.pr)+' за час усилия':'')+'.</p>';
+  if(big.i!==best.i) h+='<p><b>Больше всего денег даст:</b> «'+big.p.t+'» — +'+money(big.g)+', но за '+big.p.eff+' ч.</p>';
+  h+='<p>Узкое место сейчас — <b>'+(R.bind==='time'?'время обхода':'размер базы')+'</b>. '+
+    (R.bind==='time'
+      ? 'Успеваете тронуть '+whole(R.flow)+' человек при доступных '+whole(R.avail)+'. Практики, наращивающие базу, пока дадут мало — сначала время и темп.'
+      : 'Доступно '+whole(R.avail)+' человек, а успели бы '+whole(R.flow)+'. Добавлять часы пока бесполезно — сначала база и пополнение.')+'</p>';
+  el('next').innerHTML=h;
+}
+function drawPlan(){
+  var X=eff(A), R=compute(X), W=4.33, h='';
+  function line(id,n,t){ h+='<div class="chk'+(DONE[id]?' done':'')+'"><input type="checkbox" data-d="'+id+'"'+(DONE[id]?' checked':'')+'>'+
+    '<span><span class="n">'+n+'</span> — '+t+'</span></div>'; }
+  line('hours',bal(num(X.hours)/W)+' ч','часы обхода: поставить в календарь блоками, раньше всего остального');
+  if((A[PR.length-3]||0)>0) line('blocks',whole(Math.ceil(num(X.hours)/W/2))+' блока','обход по два часа подряд, без переключений');
+  line('contacts',whole(R.contacts/W),'контактов за неделю — столько человек надо тронуть');
+  line('deals',bal(R.D/W),'сделок ожидается при нынешней конверсии');
+  var iAct=0, iChk=1;
+  if((A[iAct]||0)>0) line('act',bal(R.D/W),'звонков на третий день: напомнить про трату от 500 ₽');
+  if((A[iChk]||0)>0) line('chk',bal(R.D/W),'чек-листов условий выдать в день оформления');
+  PR.forEach(function(p,i){
+    if((A[i]||0)<=0) return;
+    if(p.t.indexOf('HR-разговор')>=0) line('hr','1','разговор о работе с тем, кто в поиске');
+    if(p.t.indexOf('рекомендации с каждой')>=0) line('rec',bal(R.D/W),'просьб о рекомендации — по одной с каждой сделки');
+    if(p.t.indexOf('Разбор каждого отказа')>=0) line('ref','каждый день','записать отказы дня: кто, на чём остановился, какими словами');
+    if(p.t.indexOf('Квота на класс B')>=0) line('qb',whole(R.contacts/W*num(X.shareB)/100),'вопросов про бизнес или кредитный лимит');
+    if(p.t.indexOf('Календарь поводов')>=0) line('cal','по ходу','записывать даты: когда заканчивается полис, когда отчётность');
+    if(p.t.indexOf('точки присутствия')>=0) line('pts','1–2','выхода в свои точки по расписанию');
+    if(p.t.indexOf('Поставщики поводов')>=0) line('sup','1','разговор с тем, у кого поводы возникают сами');
+    if(p.t.indexOf('Сегментация базы')>=0) line('seg','по ходу','дополнять разметку базы маркерами повода');
+  });
+  var e=effortOf(A);
+  h+='<p class="hint">Всего часов в неделю по модели: <b>'+bal(R.H/W)+'</b>, из них сверх нынешнего уклада — <b>'+bal(e/W)+'</b> на включённые практики.</p>';
+  el('plan').innerHTML=h;
+}
+function drawFact(){
+  el('f1').innerHTML=
+    fld('Недель в замере','За сколько недель данные.','weeks',FACT.weeks)+
+    fld('Часов обхода','Сколько времени ушло на контакты.','hoursF',FACT.hours,0.5)+
+    fld('Контактов','Скольких людей тронули.','contacts',FACT.contacts)+
+    fld('Оформлено продуктов','Сколько сделок всего дошло до оформления.','issued',FACT.issued);
+  el('f2').innerHTML=
+    fld('Сделок класса A','Карта, Госуслуги, траты.','dA',FACT.dA,0.5)+
+    fld('Сделок класса B','Кредитка, РКО, регистрация.','dB',FACT.dB,0.5)+
+    fld('Сделок класса C','КАСКО, эквайринг.','dC',FACT.dC,0.5)+
+    fld('Активировалось клиентов','Из оформленных — сколько потратили 500 ₽.','activated',FACT.activated,0.5);
+}
+function factCalc(){
+  var w=Math.max(num(FACT.weeks),0.1), X=eff(A), R=compute(X), W=4.33;
+  var pace=num(FACT.hours)>0? num(FACT.contacts)/num(FACT.hours) : 0;
+  var dF=[num(FACT.dA),num(FACT.dB),num(FACT.dC),num(FACT.dD)];
+  var sh=R.share;
+  var convF=dF.map(function(d,i){ var c=num(FACT.contacts)*sh[i]/100; return c>0? d/c : 0; });
+  var actF=num(FACT.issued)>0? num(FACT.activated)/num(FACT.issued)*100 : 0;
+  return {pace:pace, conv:convF, act:actF, w:w,
+    expContacts:R.contacts/W*w, expDeals:R.D/W*w, expPace:num(X.pace),
+    expConv:R.conv, expAct:num(X.act), gotDeals:dF[0]+dF[1]+dF[2]+dF[3]};
+}
+function drawMeasure(){
+  var F=factCalc(), tb=el('tm').querySelector('tbody'); tb.innerHTML='';
+  function row(name,exp,got,fmt,why){
+    var d=exp>0? (got-exp)/exp*100 : 0;
+    var cls=Math.abs(d)<12?'ok':Math.abs(d)<30?'warn':'bad';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+name+'</td><td class="n k" style="color:var(--mute)">'+fmt(exp)+'</td><td class="n k"><b>'+fmt(got)+'</b></td>'+
+      '<td class="n"><span class="tag '+cls+'">'+(d>0?'+':'')+bal(d)+' %</span></td><td style="font-size:12.5px;color:var(--mute)">'+why+'</td>';
+    tb.appendChild(tr);
+  }
+  row('Контактов за период',F.expContacts,num(FACT.contacts),whole,'Меньше — значит часы или темп стоят выше, чем есть.');
+  row('Темп контактов, в час',F.expPace,F.pace,function(v){return bal(v);},'Прямо переносится в модель: контакты, делённые на часы.');
+  row('Сделок всего',F.expDeals,F.gotDeals,bal,'Расхождение при верном числе контактов — вопрос к конверсии, а не к охвату.');
+  row('Конверсия класса A, %',F.expConv[0]*100,F.conv[0]*100,bal,'Сделки A, делённые на контакты, которым предлагали A.');
+  row('Конверсия класса B, %',F.expConv[1]*100,F.conv[1]*100,bal,'То же по классу B. Сюда входят и отказы банка.');
+  row('Активация, %',F.expAct,F.act,bal,'Активировалось, делённое на оформлено. Самый дорогой параметр ядра.');
+}
+function applyFact(){
+  var F=factCalc(), X=eff(A), R=compute(X);
+  if(F.pace>0) S.pace=Math.round(F.pace*10)/10;
+  if(num(FACT.issued)>0) S.act=Math.round(F.act);
+  /* конверсию переносим через разговор: двигаем talk так, чтобы модельная конверсия A совпала с замеренной */
+  if(F.conv[0]>0 && R.conv[0]>0){
+    var k=F.conv[0]/R.conv[0];
+    S.talk=Math.max(1,Math.min(100,Math.round(num(S.talk)*k)));
+  }
+  render();
+  var m=el('applyMsg');
+  m.style.display='';
+  m.innerHTML='<b>Перенесено в «мои числа».</b> Темп контактов — '+bal(S.pace)+' в час, активация — '+whole(S.act)+
+    ' %, конверсия разговора — '+whole(S.talk)+' %. Доли внимания и повод модель не трогает: из одной недели их не вывести. '+
+    'Если замер делался по неделе, в которой что-то пошло не так, нажмите «сбросить всё к началу» — перенос необратим.';
+}
+
+function render(){
+  var X=eff(A), R=compute(X), R0=compute(S);
+  el('mNow').textContent=money(R0.M);
+  el('mNew').textContent=money(R.M);
+  var d=R.M-R0.M;
+  el('mDiff').textContent=(d>=0?'+':'')+money(d);
+  el('mDiff').style.color=d>0?'var(--ok)':d<0?'var(--accent)':'var(--mute)';
+  el('mD').textContent=bal(R.D); el('mC').textContent=whole(R.contacts);
+  el('mH').textContent=bal(R.H);
+  var e=effortOf(A);
+  el('mE').textContent=bal(e)+' ч';
+  var b=el('mBot');
+  b.className='tag '+(R.bind==='time'?'warn':'bad');
+  b.textContent='упирается: '+(R.bind==='time'?'время обхода':'размер базы');
+  el('mBotD').textContent=R.bind==='time'
+    ? 'успеваете '+whole(R.flow)+' при доступных '+whole(R.avail)+', запас базы '+whole(R.slack)
+    : 'доступно '+whole(R.avail)+', успели бы '+whole(R.flow)+', лишних часов на '+whole(R.slack)+' контактов';
+  var w=el('warnH');
+  if(R.H>170){ w.style.display=''; w.innerHTML='<b>Часов больше, чем в месяце у одного человека.</b> По модели выходит '+bal(R.H)+' ч при разумном потолке около ста семидесяти. Либо часть практик выключить, либо это уже разговор о втором человеке, а не о самодисциплине.'; }
+  else w.style.display='none';
+  drawCls(R); drawPacks(); drawNext(); drawPlan(); drawMeasure();
+  save();
+}
+
+function save(){ try{localStorage.setItem('svoy-work-v1',JSON.stringify({S:S,A:A,F:FACT,D:DONE}));}catch(e){} }
+function load(){ try{var x=JSON.parse(localStorage.getItem('svoy-work-v1'));
+  if(x&&x.S&&x.S.pts){S=x.S;if(!S.cross)S.cross=[0,0,0,0];if(!S.crossM)S.crossM=2.2;A=x.A||[];FACT=x.F||FACT;DONE=x.D||{};return true;} }catch(e){} return false; }
+
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.getAttribute&&t.getAttribute('data-a')!==null){ A[+t.getAttribute('data-a')]=parseFloat(t.getAttribute('data-v')); render(); return; }
+  if(t.getAttribute&&t.getAttribute('data-d')!==null){ var k=t.getAttribute('data-d'); DONE[k]=t.checked; drawPlan(); save(); return; }
+});
+document.addEventListener('input',function(e){
+  var t=e.target, v=num(parseFloat(t.value));
+  if(t.getAttribute&&t.getAttribute('data-s')!==null){
+    var k=t.getAttribute('data-s');
+    if(k==='hoursF') FACT.hours=v;
+    else if(FACT.hasOwnProperty(k)&&['weeks','contacts','issued','dA','dB','dC','dD','activated'].indexOf(k)>=0) FACT[k]=v;
+    else S[k]=v;
+    render(); return; }
+  if(t.getAttribute&&t.getAttribute('data-c')!==null){
+    var a=t.getAttribute('data-c'), i=+a.slice(1);
+    if(a[0]==='p') S.pts[i]=v;
+    else if(a[0]==='h') S.hrs[i]=v;
+    else if(a[0]==='v') S.povod[i]=v;
+    else { if(i===1)S.shareB=v; else if(i===2)S.shareC=v; else S.shareD=v; }
+    render(); return; }
+});
+el('bAll').onclick=function(){ PR.forEach(function(p,i){A[i]=1;}); render(); };
+el('bNone').onclick=function(){ A=[]; render(); };
+el('bReset').onclick=function(){ localStorage.removeItem('svoy-work-v1'); location.reload(); };
+el('bWeek').onclick=function(){ DONE={}; drawPlan(); save(); };
+el('bApply').onclick=applyFact;
+
+if(!load()) S=clone(DEF);
+drawNums(); drawFact(); render();
+</script>
+</div></body></html>
