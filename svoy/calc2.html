@@ -66,10 +66,12 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 .fld .u{font-size:12.5px;color:var(--mute)}
 .ok-b{color:var(--ok);font-weight:600}
 .bad-b{color:var(--accent);font-weight:600}
-</style></head><body><div class="wrap">
+a.vhod{display:inline-block;margin:12px 0 2px;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid currentColor;color:#d4253c}</style></head><body><div class="wrap">
 
 <h1>Модель баллов и денег</h1>
 <p class="lead">Свои продажи и узел в одном расчёте. Все параметры задаются: начисления, уровни, квалификация, ступени. Сверена с настоящей выплатой узла А9 и с кабинетом уровня А6.</p>
+<a class="vhod" href="#vhod">↓ Откуда эти числа: продажи, команда, бонусы</a>
+
 
 <p class="lead" style="margin-top:-12px">Подробное объяснение каждого параметра, кто его задаёт и что он меняет — <a href="guide.html" style="color:var(--accent)">в инструкции к модели</a>. Как устроено каждое из четырёх слагаемых выплаты — <a href="four.html" style="color:var(--accent)">в развёрнутой модели</a>.</p>
 <h2>Кто что задаёт</h2>
@@ -82,7 +84,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <p class="note" style="margin-top:12px"><b>Как получается уровень.</b> В конце месяца банк складывает баллы трёх поколений — это «фактические баллы». По ним находит уровень в таблице и применяет его ставки <b>ко всему объёму за месяц</b>, а не к превышению. Отдельно проверяет личные баллы: если их меньше порога квалификации, выплата за месяц равна нулю, сколько бы ни принесла команда.</p>
 </div>
 
-<h2>Что продано за месяц</h2>
+<h2 id="vhod">Что продано за месяц</h2>
 <div class="card">
 <table id="tacc"><thead><tr><th>Начисление</th><th class="n" style="width:92px">Баллов</th><th class="n" style="width:92px">Штук</th><th class="n" style="width:92px">Итого Б</th><th style="width:30px"></th></tr></thead><tbody></tbody></table>
 <div class="row"><button class="sm" id="addacc">Добавить строку</button></div>
