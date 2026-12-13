@@ -17,6 +17,7 @@ h3{font-size:16px;margin:20px 0 8px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.card{overflow-x:auto}#tacc,#tbon,#tst,#tlv{min-width:540px}.fld{flex-wrap:wrap}.fld input{max-width:120px}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-weight:600;color:var(--mute);font-size:12.5px;text-transform:none}
@@ -57,6 +58,12 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 .right{text-align:right}
 .hl{background:var(--warn-soft);border-radius:4px;padding:0 4px}
 .src{font-size:12px;color:var(--mute)}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
+.hint b{color:var(--ink);font-weight:600}
+.hint i{font-style:normal;color:var(--ink);font-weight:600}
+.fld{display:flex;gap:10px;align-items:center;margin:10px 0}
+.fld label{font-size:14px;flex:1}
+.fld .u{font-size:12.5px;color:var(--mute)}
 .ok-b{color:var(--ok);font-weight:600}
 .bad-b{color:var(--accent);font-weight:600}
 </style></head><body><div class="wrap">
@@ -77,9 +84,13 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <h2>Что продано за месяц</h2>
 <div class="card">
 <table id="tacc"><thead><tr><th>Начисление</th><th class="n" style="width:92px">Баллов</th><th class="n" style="width:92px">Штук</th><th class="n" style="width:92px">Итого Б</th><th style="width:30px"></th></tr></thead><tbody></tbody></table>
-<div class="row"><button class="sm" id="addacc">Добавить строку</button><span class="note">Баллы за строку и количество меняются прямо в таблице.</span></div>
+<div class="row"><button class="sm" id="addacc">Добавить строку</button></div>
+<p class="hint"><i>Начисление</i> — то, за что банк даёт балл. Это не продукт и не клиент, а выполненное условие: «пополнение счёта от 30 000 ₽ в первом месяце» — отдельное начисление, «оплата ЖКУ» — другое. Один клиент может закрыть сразу несколько.<br>
+<i>Баллов</i> — сколько баллов даёт одно такое выполненное условие. Задаёт банк. Первые пять строк взяты с экрана детализации и подтверждены, остальные — из разбора условий и требуют сверки с витриной.<br>
+<i>Штук</i> — сколько раз условие выполнено за месяц. Это единственное, чем управляет продавец.<br>
+<i>Итого Б</i> — баллы за строку, то есть баллы умножить на штуки.</p>
 <div class="line" style="border-top:1px solid var(--line);margin-top:8px"><span class="l"><b>Личных баллов за месяц</b></span><span class="v k" id="ownB">0</span></div>
-<div class="row"><span class="note">Времени на всё это, часов в месяц</span><input type="number" class="w90" id="hours" value="40" min="0" step="1"></div>
+<div class="fld"><label><b>Времени на всё это, часов в месяц</b><br><span class="u">Нужно только для одного — показать, сколько выходит рублей за час своей работы. На выплату не влияет. Замер по нашим классам: карта и Госуслуги — около часа на клиента, кредитка и РКО — полтора, КАСКО и эквайринг — два с половиной, HR-кандидат до трудового договора — шесть.</span></label><input type="number" class="w90" id="hours" value="40" min="0" step="1"></div>
 </div>
 
 <h2>Команда</h2>
@@ -91,6 +102,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <tr><td>Из них выдают баллы</td><td class="n"><input type="number" class="w90" id="p1a" value="12" min="0"></td></tr>
 <tr><td>Баллов на активного</td><td class="n"><input type="number" class="w90" id="p1b" value="27" min="0" step="0.1"></td></tr>
 <tr><td><b>Баллов поколения</b></td><td class="n k" id="g1B"><b>0</b></td></tr></table>
+<p class="hint">Люди, которых вы подписали лично.</p>
 </div>
 <div>
 <h3>Второе поколение</h3>
@@ -98,12 +110,32 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <tr><td>Из них выдают баллы</td><td class="n"><input type="number" class="w90" id="p2a" value="10" min="0"></td></tr>
 <tr><td>Баллов на активного</td><td class="n"><input type="number" class="w90" id="p2b" value="28" min="0" step="0.1"></td></tr>
 <tr><td><b>Баллов поколения</b></td><td class="n k" id="g2B"><b>0</b></td></tr></table>
+<p class="hint">Те, кого подписали ваши партнёры. Глубже программа не платит.</p>
 </div>
 </div>
-<div class="chk"><input type="checkbox" id="qualteam"><label for="qualteam">Считать, что за партнёров ниже порога квалификации узлу <b>не платят</b> (нерешённый вопрос — проверяется сверкой одной выплаты)</label></div>
-<div class="row"><span class="note">Разовые бонусы за месяц, ₽</span><input type="number" class="w90" id="bonus" value="0" min="0" step="100">
-<span class="note">За предыдущие периоды, ₽</span><input type="number" class="w90" id="prev" value="0" step="100"></div>
-<div class="row"><span class="note">Прочие баллы: идут в зачёт уровня, но в раскладку выплаты не попадают</span><input type="number" class="w90" id="extra" value="0" min="0" step="1"></div>
+<p class="hint"><i>Партнёров</i> — сколько всего числится в поколении, включая тех, кто ничего не делает. На деньги это число не влияет, оно нужно, чтобы видеть долю работающих.<br>
+<i>Из них выдают баллы</i> — сколько человек за месяц реально выдали хоть что-то. В смоделированной структуре из двадцати это двенадцать.<br>
+<i>Баллов на активного</i> — средние баллы одного работающего партнёра за месяц. Значение по умолчанию 27 — это средний работающий партнёр из нашей модели, он ниже порога квалификации в 40 баллов.</p>
+<div class="chk"><input type="checkbox" id="qualteam"><label for="qualteam">Считать, что за партнёров ниже порога квалификации узлу <b>не платят</b></label></div>
+<p class="hint">Нерешённый вопрос. Партнёр, не добравший 40 личных баллов, сам не получает ничего — это в условиях есть. Оплачиваются ли его баллы вышестоящему узлу, из условий не следует. Галочка включает строгий вариант: баллы таких партнёров не считаются вовсе. Проверяется сверкой одной выплаты с баллами.</p>
+</div>
+
+<h2>Бонусы</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Бонусы живут по своим правилам: они не зависят от ставки уровня, не умножаются на баллы и не повторяются сами собой. В выплате они стоят отдельной строкой. У узла А9 это 212 500 ₽ из 537 090 ₽ — почти сорок процентов месяца.</p>
+<table id="tbon"><thead><tr><th>Бонус</th><th class="n" style="width:110px">₽ за штуку</th><th class="n" style="width:92px">Штук</th><th class="n" style="width:110px">Итого</th><th style="width:30px"></th></tr></thead><tbody></tbody></table>
+<div class="row"><button class="sm" id="addbon">Добавить бонус</button></div>
+<p class="hint"><i>Бонус</i> — название акции. Условия акций живут в кабинете и меняются банком; здесь нужна только сумма.<br>
+<i>₽ за штуку</i> — сколько платят за одно выполнение. Первые две строки видны на главном экране кабинета, вилка 2 000–4 000 ₽ за партнёра. Остальные взяты из материалов заказчика и требуют сверки.<br>
+<i>Штук</i> — сколько раз условие выполнено за месяц.</p>
+<div class="line" style="border-top:1px solid var(--line)"><span class="l"><b>Бонусов за месяц</b></span><span class="v k" id="bonB">0 ₽</span></div>
+<p class="hint">Бонусы, как и всё остальное, обнуляются при отсутствии квалификации.</p>
+</div>
+
+<h2>Прочие строки выплаты</h2>
+<div class="card">
+<div class="fld"><label><b>За предыдущие периоды, ₽</b><br><span class="u">Доначисления за прошлые месяцы: то, что банк досчитал задним числом. В уровень текущего месяца не входит, в сумму выплаты входит. У узла А9 это 1 845 ₽.</span></label><input type="number" class="w90" id="prev" value="0" step="100"></div>
+<div class="fld"><label><b>Прочие баллы</b><br><span class="u">Баллы, которые идут в зачёт уровня, но в раскладку выплаты не попадают и не оплачиваются. На экране узла А9 их 29: три строки раскладки дают 4 992, а вверху стоит 5 021. Порог А9 — ровно 5 000, поэтому именно эти 29 неоплаченных баллов принесли ему 35 000 ₽ разницы между А8 и А9.</span></label><input type="number" class="w90" id="extra" value="0" min="0" step="1"></div>
 </div>
 
 <h2>Выплата</h2>
@@ -138,6 +170,10 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <p class="note" style="margin-top:0">Это не уровни банка. Уровни банка считаются по всей структуре и ставятся автоматически. Ступени задаёт узел сам: по ним он понимает, где стоит партнёр, что ему обещать и за какой переход доплатить из своих.</p>
 <table id="tst"><thead><tr><th>Ступень</th><th class="n" style="width:100px">Личных Б</th><th class="n" style="width:110px">Бонус за переход, ₽</th><th class="n" style="width:120px">Доход партнёра</th><th style="width:30px"></th></tr></thead><tbody></tbody></table>
 <div class="row"><button class="sm" id="addst">Добавить ступень</button></div>
+<p class="hint"><i>Ступень</i> — название, которым узел называет состояние партнёра. Пять по умолчанию взяты из сценариев в материалах заказчика.<br>
+<i>Личных Б</i> — сколько личных баллов за месяц нужно, чтобы считаться стоящим на этой ступени. Личных, а не всей структуры: ступень описывает собственную работу человека.<br>
+<i>Бонус за переход</i> — сколько узел доплачивает из своих денег за подъём на эту ступень. Это не деньги банка. Ориентир: бонус окупается за месяц, если он равен приросту дохода узла от этого подъёма.<br>
+<i>Доход партнёра</i> — считается: личные баллы ступени умножить на ставку того уровня, который этим баллам соответствует.</p>
 <div class="line" style="border-top:1px solid var(--line)"><span class="l">Продавец с этими продажами стоит на ступени</span><span class="v" id="stNow">—</span></div>
 <div class="line"><span class="l">До следующей ступени</span><span class="v" id="stNext">—</span></div>
 </div>
@@ -146,7 +182,11 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 <div class="card">
 <p class="note" style="margin-top:0">Ставки применяются ко всему объёму месяца задним числом. Порог — по сумме баллов трёх поколений.</p>
 <table id="tlv"><thead><tr><th style="width:70px">Уровень</th><th class="n">Порог Б</th><th class="n">Свой балл</th><th class="n">1-е пок.</th><th class="n">2-е пок.</th></tr></thead><tbody></tbody></table>
-<div class="row"><span class="note">Порог квалификации, личных баллов</span><input type="number" class="w90" id="qual" value="40" min="0"></div>
+<p class="hint"><i>Порог Б</i> — сумма баллов трёх поколений, с которой начинается этот уровень. Сумма нужна только для выбора строки и ни на что не умножается.<br>
+<i>Свой балл</i> — ставка за личные баллы. От А1 до А10 растёт со 100 до 140 ₽, то есть на сорок процентов при росте порога в двести пятьдесят раз.<br>
+<i>1-е поколение</i> и <i>2-е поколение</i> — ставки за баллы партнёров. Растут с нуля до 60 и 30 ₽. Именно ради них и имеет смысл подниматься.<br>
+Третье поколение в зачёт уровня идёт, а оплаты за него нет — колонки для него не существует.</p>
+<div class="fld"><label><b>Порог квалификации, личных баллов</b><br><span class="u">Это не уровень, а вентиль. Меньше порога личных баллов — выплата за месяц ноль, какой бы объём ни дала команда. На главном экране кабинета это вторая шкала, у Жанны «315 Б из 40 Б».</span></label><input type="number" class="w90" id="qual" value="40" min="0"></div>
 </div>
 
 <h2>Сверка с настоящими данными</h2>
@@ -189,7 +229,14 @@ var DEF_ACC=[
  ["HR: кандидат прошёл службу безопасности",30,0],
  ["HR: вышел по трудовому договору",60,0]];
 var DEF_ST=[["С1 Старт",80,2000],["С2 Продавец",155,8000],["С3 Наставник",555,6000],["С4 Структура",2430,10000],["С5 Сети",3000,6500]];
-var LV=[],ACC=[],ST=[];
+var DEF_BON=[
+ ["Старт-Бонус «Наставник», за партнёра",2000,0],
+ ["Старт-Бонус «Наставник», повышенный",4000,0],
+ ["Стартовый бонус новичка",5000,0],
+ ["Бонус за достижение уровня",9000,0],
+ ["Бонус за команду из 5 партнёров",20000,0],
+ ["Прочие акции банка",0,0]];
+var LV=[],ACC=[],ST=[],BON=[];
 function num(x){return isFinite(x)?x:0;}
 function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₽';}
 function bal(v){return (Math.round(v*10)/10).toLocaleString('ru-RU').replace(/\u00a0/g,' ');}
@@ -210,6 +257,21 @@ function drawAcc(){
     tr.querySelector('[data-f="0"]').value=r[0];
     tr.querySelector('[data-f="1"]').value=r[1];
     tr.querySelector('[data-f="2"]').value=r[2];
+  });
+}
+function drawBon(){
+  var tb=el('tbon').querySelector('tbody');tb.innerHTML='';
+  BON.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><input type="text" data-bi="'+i+'" data-bf="0"></td>'+
+      '<td class="n"><input type="number" class="w90" data-bi="'+i+'" data-bf="1" min="0" step="100"></td>'+
+      '<td class="n"><input type="number" class="w70" data-bi="'+i+'" data-bf="2" min="0" step="1"></td>'+
+      '<td class="n k" data-bsum="'+i+'">0 ₽</td>'+
+      '<td><button class="sm" data-delb="'+i+'">×</button></td>';
+    tb.appendChild(tr);
+    tr.querySelector('[data-bf="0"]').value=r[0];
+    tr.querySelector('[data-bf="1"]').value=r[1];
+    tr.querySelector('[data-bf="2"]').value=r[2];
   });
 }
 function drawSt(){
@@ -275,7 +337,13 @@ function calc(){
   var mOwn = qualified? own*ro : 0;
   var m1 = qualified? g1*r1 : 0;
   var m2 = qualified? g2*r2 : 0;
-  var bon = qualified? val('bonus') : 0;
+  var bonRaw=0;
+  BON.forEach(function(r,i){
+    var v=num(r[1])*num(r[2]); bonRaw+=v;
+    var c=document.querySelector('[data-bsum="'+i+'"]'); if(c)c.textContent=money(v);
+  });
+  el('bonB').textContent=money(qualified?bonRaw:0);
+  var bon = qualified? bonRaw : 0;
   var prev= val('prev');
   var sum = mOwn+m1+m2+bon+prev;
 
@@ -318,13 +386,13 @@ function calc(){
   save();
 }
 function save(){
-  try{localStorage.setItem('svoy-model-v1',JSON.stringify({LV:LV,ACC:ACC,ST:ST,
-    f:['p1n','p1a','p1b','p2n','p2a','p2b','bonus','prev','qual','hours','extra'].reduce(function(o,k){o[k]=el(k).value;return o;},{}),
+  try{localStorage.setItem('svoy-model-v2',JSON.stringify({LV:LV,ACC:ACC,ST:ST,BON:BON,
+    f:['p1n','p1a','p1b','p2n','p2a','p2b','prev','qual','hours','extra'].reduce(function(o,k){o[k]=el(k).value;return o;},{}),
     q:el('qualteam').checked}));}catch(e){}
 }
 function load(){
-  try{var s=JSON.parse(localStorage.getItem('svoy-model-v1'));
-    if(s&&s.LV&&s.ACC&&s.ST){LV=s.LV;ACC=s.ACC;ST=s.ST;
+  try{var s=JSON.parse(localStorage.getItem('svoy-model-v2'));
+    if(s&&s.LV&&s.ACC&&s.ST&&s.BON){LV=s.LV;ACC=s.ACC;ST=s.ST;BON=s.BON;
       Object.keys(s.f||{}).forEach(function(k){if(el(k))el(k).value=s.f[k];});
       el('qualteam').checked=!!s.q; return true;}
   }catch(e){}
@@ -334,13 +402,16 @@ function defaults(){
   LV=DEF_LV.map(function(r){return r.slice();});
   ACC=DEF_ACC.map(function(r){return r.slice();});
   ST=DEF_ST.map(function(r){return r.slice();});
+  BON=DEF_BON.map(function(r){return r.slice();});
 }
-function redraw(){drawAcc();drawSt();drawLv();calc();}
+function redraw(){drawAcc();drawBon();drawSt();drawLv();calc();}
 
 document.addEventListener('input',function(e){
   var t=e.target;
   if(t.dataset.i!==undefined){var i=+t.dataset.i,f=+t.dataset.f;ACC[i][f]= f===0? t.value : num(parseFloat(t.value));
     if(f!==0)calc(); else save(); return;}
+  if(t.dataset.bi!==undefined){var ib=+t.dataset.bi,fb=+t.dataset.bf;BON[ib][fb]= fb===0? t.value : num(parseFloat(t.value));
+    if(fb!==0)calc(); else save(); return;}
   if(t.dataset.si!==undefined){var i2=+t.dataset.si,f2=+t.dataset.sf;ST[i2][f2]= f2===0? t.value : num(parseFloat(t.value));calc();return;}
   if(t.dataset.li!==undefined){var i3=+t.dataset.li,f3=+t.dataset.lf;LV[i3][f3]=num(parseFloat(t.value));calc();return;}
   calc();
@@ -350,20 +421,23 @@ document.addEventListener('click',function(e){
   var t=e.target;
   if(t.dataset.del!==undefined){ACC.splice(+t.dataset.del,1);redraw();}
   if(t.dataset.dels!==undefined){ST.splice(+t.dataset.dels,1);redraw();}
+  if(t.dataset.delb!==undefined){BON.splice(+t.dataset.delb,1);redraw();}
 });
 el('addacc').onclick=function(){ACC.push(['Новое начисление',1,0]);redraw();};
 el('addst').onclick=function(){ST.push(['Новая ступень',0,0]);redraw();};
+el('addbon').onclick=function(){BON.push(['Новый бонус',0,0]);redraw();};
 el('reset').onclick=function(){defaults();
   el('p1n').value=20;el('p1a').value=12;el('p1b').value=27;
   el('p2n').value=18;el('p2a').value=10;el('p2b').value=28;
-  el('bonus').value=0;el('prev').value=0;el('qual').value=40;el('hours').value=40;el('extra').value=0;
+  el('prev').value=0;el('qual').value=40;el('hours').value=40;el('extra').value=0;
   el('qualteam').checked=false;el('payhdr').textContent='Текущий месяц';redraw();};
 
 function setScenario(ownB,g1B,g2B,bonus,prev,extra,hdr){
   ACC=[['Баллы за месяц, одной строкой',1,ownB]];
   el('p1n').value=1;el('p1a').value=1;el('p1b').value=g1B;
   el('p2n').value=1;el('p2a').value=1;el('p2b').value=g2B;
-  el('bonus').value=bonus;el('prev').value=prev;el('extra').value=extra;el('qualteam').checked=false;
+  BON=[['Бонусы за месяц, одной строкой',bonus,bonus>0?1:0]];
+  el('prev').value=prev;el('extra').value=extra;el('qualteam').checked=false;
   el('payhdr').textContent=hdr;redraw();
 }
 function shown(){return parseInt(el('payTotal').textContent.replace(/[^0-9]/g,''),10);}
@@ -392,6 +466,7 @@ el('copy').onclick=function(){
     '1-е поколение: '+el('vG1').textContent+' ('+el('dG1').textContent+')',
     '2-е поколение: '+el('vG2').textContent+' ('+el('dG2').textContent+')',
     'Бонусы: '+el('vBon').textContent,
+    'За предыдущие периоды: '+el('vPrev').textContent,
     'ИТОГО: '+el('payTotal').textContent,
     'Ступень: '+el('stNow').textContent,
     el('stNext').textContent].join('\n');
