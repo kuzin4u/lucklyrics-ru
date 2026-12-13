@@ -16,6 +16,14 @@ h3{font-size:16px;margin:20px 0 6px;font-weight:600}
 p{margin:8px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chip{display:inline-block;font-size:12px;line-height:1.3;padding:5px 9px;border:1px solid var(--line);border-radius:7px;margin:0 5px 5px 0;text-decoration:none;color:var(--a);background:#fff;white-space:nowrap}
+.chip:hover{border-color:#b9c7d8}
+.chip.go{background:var(--a-soft);border-color:#cfdceb;font-weight:600}
+.chip.me{background:var(--ok-soft);border-color:#bfe3d6;color:var(--ok);font-weight:600}
+.lk2{display:inline-block;font-size:11.5px;color:var(--a);text-decoration:none;border-bottom:1px solid #cfd8e3;margin-right:9px}
+#tp td .chip{margin-top:2px}
+.acts{margin:7px 0 2px}
+.acts .chip{margin-bottom:4px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
 th:last-child,td:last-child{border-right:0}
@@ -56,6 +64,7 @@ a{color:var(--accent)}
 .src a{color:var(--mute)}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:760px){.g3{grid-template-columns:1fr}
+.chip{padding:8px 11px;font-size:12.5px}
 #tp th:first-child,#tp td:first-child{position:sticky;left:0;z-index:2;width:116px;box-shadow:1px 0 0 var(--line);font-size:12px;padding:9px 8px}
 #tp{min-width:880px}}
 .st{font-variant-numeric:tabular-nums;font-weight:600;font-size:19px}
@@ -169,19 +178,22 @@ a{color:var(--accent)}
 <td><span class="tag warn">сверить</span> Тарифы эквайринга и условия КАСКО: в открытых источниках их почти нет.</td>
 <td><span class="tag bad">проверить первым</span> Момент начисления, сумму, требования к кандидату.</td>
 </tr>
+<tr><th>Действие сейчас</th><td><a class="chip go" target="_blank" rel="noopener" href="https://alfabank.ru/everyday/debit-cards/alfacard/">Альфа-Карта — условия</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/everyday/debit-cards/">Все дебетовые карты</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/help/t/?query=Госуслуги">Госуслуги — справка</a><a class="chip me" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/ref/96406">Моя ссылка — отправить</a><a class="chip" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/">Кабинет «Свой в Альфе»</a></td><td><a class="chip go" target="_blank" rel="noopener" href="https://alfabank.ru/sme/tariffs/calculator/">Подобрать тариф РКО</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/tariffs/compare/">Сравнить тарифы</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/tariffs/nullforservice/">Тариф без абонплаты</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/get-money/credit-cards/100-days/">Кредитка — условия</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/start-ip/">Регистрация ИП</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/start-ooo/">Регистрация ООО</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/selfemployed/">Самозанятость</a><a class="chip me" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/ref/96406">Моя ссылка — отправить</a><a class="chip" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/">Кабинет «Свой в Альфе»</a></td><td><a class="chip go" target="_blank" rel="noopener" href="https://alfabank.ru/sme/payservice/acquiring/">Эквайринг — условия</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/payservice/acquiring/terminals-comparison/">Сравнить терминалы</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/payservice/internet-acquiring/">Интернет-эквайринг</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/sme/payservice/alfa-kassa/">Альфа-Касса</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/retail/insurance-digital/">Страхование</a><a class="chip me" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/ref/96406">Моя ссылка — отправить</a><a class="chip" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/">Кабинет «Свой в Альфе»</a></td><td><a class="chip go" target="_blank" rel="noopener" href="https://alfabank.ru/job/vacancies/">Вакансии Альфа-Банка</a><a class="chip" target="_blank" rel="noopener" href="https://alfabank.ru/alfafuture/ichoosealfa/vacancies/">Альфа-Будущее — студентам</a><a class="chip me" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/ref/96406">Моя ссылка — отправить</a><a class="chip" target="_blank" rel="noopener" href="https://svoy.alfabank.ru/">Кабинет «Свой в Альфе»</a></td>
 
 </tbody></table>
 </div>
 <p class="hint">«Б на контакт» — конверсия класса, умноженная на его баллы: сколько приносит один контакт, отданный этому классу. Класс A остаётся основным, несмотря на самые низкие баллы за сделку, потому что его конверсия вдвое выше. Классы C и D догоняют и обгоняют его только после работы с поводом — то есть после того, как появились каналы из второй части.</p>
+<div class="acts"><a class="chip go" href="drivers.html" target="_blank" rel="noopener">Откуда эти числа</a><a class="chip" href="#tch">↓ К каналам класса C и D</a></div>
 </div>
 
 <h2>Часть вторая. Каналы: у кого поводы возникают каждый день</h2>
 <p class="note" style="margin-top:0">Канал — это не клиент, а человек или организация, через которых к вам приходят клиенты с уже готовым поводом. Поток поводов — грубая оценка для среднего города; у конкретного канала он может отличаться в разы, поэтому первое, что спрашивают при встрече, — «сколько у вас таких в месяц».</p>
+<div class="acts"><a class="chip go" href="#tl">↓ Готовый список каналов с телефонами</a></div>
 
 <div class="card">
 <div class="scroll">
 <table id="tch">
-<thead><tr><th style="width:152px">Канал</th><th style="width:58px">Класс</th><th class="n" style="width:88px">Поводов<br>в месяц</th><th style="width:235px">Что предложить каналу взамен</th><th style="width:250px">Первый разговор</th><th>На что договариваться</th></tr></thead>
+<thead><tr><th style="width:152px">Канал</th><th style="width:58px">Класс</th><th class="n" style="width:88px">Поводов<br>в месяц</th><th style="width:235px">Что предложить каналу взамен</th><th style="width:250px">Первый разговор</th><th>На что договариваться</th><th style="width:124px">Найти сейчас</th></tr></thead>
 <tbody></tbody></table>
 </div>
 <p class="hint">Ценность канала считается просто: поводов в месяц × ваша конверсия по классу × баллы класса × ставка балла. Канал с тридцатью поводами по КАСКО при конверсии в четверть даёт около 7,5 сделок, то есть под двадцать тысяч рублей в месяц, — сопоставимо со всей нынешней выплатой.</p>
@@ -223,24 +235,33 @@ a{color:var(--accent)}
 <div class="card">
 <h3>1. Найти и отсеять</h3>
 <p>Из поиска выписывать не всех подряд, а тех, у кого видно поток: отзывов много, часы работы полные, сотрудников несколько. Пять-семь организаций одного типа — достаточно, чтобы понять, работает ли канал вообще.</p>
+<div class="acts"><a class="chip go" href="#tch">↓ Таблица каналов — ссылки на поиск</a><a class="chip" href="#tl">↓ Список: 56 организаций уже отобраны</a></div>
 <h3>2. Позвонить и попросить нужного человека</h3>
 <p>Разговор с администратором бесполезен: решает владелец, директор или руководитель отдела. Задача звонка — не продать, а узнать имя и получить короткую встречу.</p>
+<div class="acts"><a class="chip go" href="#tl">↓ Звонить по списку — телефоны кликабельны</a><a class="chip" href="#tch">↑ Готовая фраза первого звонка</a></div>
 <div class="s">«Добрый день. Я по партнёрской программе Альфа-Банка, работаю со страхованием. С кем можно переговорить про оформление полисов вашим покупателям прямо у вас? Не отниму больше десяти минут.»</div>
 <h3>3. На встрече спрашивать, а не рассказывать</h3>
 <p>Три вопроса решают всё: сколько у вас таких клиентов в месяц, где они сейчас оформляют и что вас в этом не устраивает. Дальше вы не предлагаете сотрудничество, а закрываете названную ими проблему.</p>
+<div class="acts"><a class="chip go" href="https://alfabank.ru/sme/tariffs/calculator/" target="_blank" rel="noopener">Посчитать тариф при нём</a><a class="chip" href="https://alfabank.ru/sme/payservice/acquiring/terminals-comparison/" target="_blank" rel="noopener">Сравнить терминалы</a><a class="chip" href="https://alfabank.ru/sme/tariffs/compare/" target="_blank" rel="noopener">Сравнить тарифы РКО</a></div>
 <h3>4. Договариваться о механике, а не о намерении</h3>
 <p>«Будем сотрудничать» — не договорённость. Договорённость звучит так: по вторникам и четвергам с двух до шести вы в зале; у менеджеров на столах лежит QR; при продаже машины в кредит менеджер говорит клиенту одну фразу и зовёт вас. Чем конкретнее механика, тем выше шанс, что она переживёт первую неделю.</p>
+<div class="acts"><a class="chip me" href="https://svoy.alfabank.ru/ref/96406" target="_blank" rel="noopener">Отправить свою ссылку каналу</a><a class="chip" href="https://svoy.alfabank.ru/" target="_blank" rel="noopener">Кабинет: сверить начисления</a><a class="chip" href="#tl">↓ Записать договорённость в строку</a></div>
 <h3>5. Сразу назначить следующий шаг</h3>
 <p>Встреча без назначенной даты следующего контакта считается несостоявшейся. В таблице выше для этого отдельная колонка — она и есть главная.</p>
+<div class="acts"><a class="chip go" href="#tl">↓ Поставить дату в «Следующий шаг»</a></div>
 <h3>6. Через месяц посчитать</h3>
 <p>Канал оценивается не впечатлением, а числом: сколько поводов он дал и сколько из них стало сделками. Канал, давший за месяц ноль, закрывается без сожаления — его место занимает следующий из списка.</p>
+<div class="acts"><a class="chip go" href="work.html" target="_blank" rel="noopener">Замер недели — рабочий инструмент</a><a class="chip" href="drivers.html" target="_blank" rel="noopener">Сколько даёт канал — драйверы</a></div>
 </div>
 
 <h2>Что факт, что оценка</h2>
 <div class="card">
 <p><b>Факт.</b> Балл начисляется за выполненное условие, а не за клиента. Ставка своего балла на А6 — 120 ₽. Без активации клиент не даёт баллов вовсе.</p>
+<div class="acts"><a class="chip go" href="https://svoy.alfabank.ru/" target="_blank" rel="noopener">Кабинет: сверить ставку и активацию</a><a class="chip" href="core.html" target="_blank" rel="noopener">Как считаются личные баллы</a></div>
 <p><b>Из модели.</b> Баллы на контакт, конверсии и число контактов на сделку посчитаны <a href="drivers.html">моделью драйверов</a>; включить практики и увидеть, что они дают лично вам, можно в <a href="work.html">рабочем инструменте</a>.</p>
+<div class="acts"><a class="chip go" href="drivers.html" target="_blank" rel="noopener">Открыть модель драйверов</a><a class="chip" href="work.html" target="_blank" rel="noopener">Включить практики и увидеть число</a></div>
 <p><b>Оценка.</b> Поток поводов по каналам — наша прикидка для среднего города, её надо заменить на то, что канал назовёт сам. Свойства продуктов собраны из открытых источников, которые расходятся по тарифам и срокам: всё помеченное «сверить» берётся перед разговором из витрины в кабинете. Условия по HR-классу не проверены вовсе.</p>
+<div class="acts"><a class="chip go" href="#tch">↑ Спросить у канала и заменить число</a></div>
 <p class="src">Источники по свойствам продуктов: <a href="https://alfabank.ru/everyday/debit-cards/alfacard/">Альфа-Банк — дебетовая Альфа-Карта</a>, <a href="https://alfabank.ru/sme/tariffs/">Альфа-Банк — тарифы РКО</a>, <a href="https://alfabank.ru/get-money/credit-cards/60-days-grace/">Альфа-Банк — кредитная карта</a>, <a href="https://brobank.ru/banki/alfabank/debit-cards/alfacard/obzor/">Brobank — обзор Альфа-Карты</a>, <a href="https://www.sravni.ru/text/obzor-na-kreditnuyu-kartu-alfa-banka/">Сравни — обзор кредитной карты</a>, <a href="https://www.vbr.ru/novosti/kreditnye-karty/2026/03/16/100-dnei-bez-procentov-alfabank/">Выберу.ru — о сроке беспроцентного периода</a>. Прошлая версия страницы, с пакетами практик, сохранена: <a href="sales-v1.html">sales-v1.html</a>.</p>
 </div>
 
@@ -397,6 +418,12 @@ function slug(c){
    'курск':'kursk','тверь':'tver','магнитогорск':'magnitogorsk','брянск':'bryansk','иваново':'ivanovo'};
   return m[String(c).trim().toLowerCase()]||null;
 }
+function findLinks(x){
+  var sl=slug(CITY), c=encodeURIComponent(CITY), q=encodeURIComponent(x.q), h='';
+  if(sl) h+='<a class="chip go" target="_blank" rel="noopener" href="https://2gis.ru/'+sl+'/search/'+q+'">2ГИС</a>';
+  h+='<a class="chip" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text='+c+'%20'+q+'">Яндекс</a>';
+  return h;
+}
 function drawCh(){
   var tb=document.querySelector('#tch tbody'); tb.innerHTML='';
   CH.forEach(function(x){
@@ -404,7 +431,8 @@ function drawCh(){
     tr.innerHTML='<td><b>'+x.n+'</b></td>'+
       '<td><span class="tag '+(x.c==='A'?'ok':x.c==='D'?'bad':'a')+'">'+x.c+'</span></td>'+
       '<td class="n">'+x.f+'</td><td>'+x.g+'</td>'+
-      '<td><div class="s" style="margin:0">'+x.s+'</div></td><td>'+x.d+'</td>';
+      '<td><div class="s" style="margin:0">'+x.s+'</div></td><td>'+x.d+'</td>'+
+      '<td>'+findLinks(x)+'</td>';
     tb.appendChild(tr);
   });
 }
@@ -424,6 +452,17 @@ function drawLinks(){
   if(!sl) h+='<p class="hint">Для города «'+esc(CITY)+'» латинское имя в 2ГИС нам неизвестно, поэтому оставлены только Яндекс Карты. В 2ГИС можно открыть <a href="https://2gis.ru/search/'+encodeURIComponent(CH[0].q)+'" target="_blank" rel="noopener">поиск</a> и переключить город вручную — дальше он запомнится.</p>';
   el('links').innerHTML=h;
 }
+function telLink(t){
+  var d=String(t||'').replace(/\D/g,'');
+  if(d.length===11) d='+'+(d[0]==='8'?'7':d[0])+d.slice(1); else if(d.length===10) d='+7'+d; else return '';
+  return '<div style="margin-top:4px"><a class="lk2" href="tel:'+d+'">позвонить</a></div>';
+}
+function mapLink(r){
+  if(!r.name) return '';
+  var q=encodeURIComponent(CITY+' '+r.name+(r.addr?' '+r.addr:''));
+  return '<div style="margin-top:4px"><a class="lk2" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text='+q+'">на карте</a>'+
+    '<a class="lk2" target="_blank" rel="noopener" href="https://yandex.ru/search/?text='+q+'">сайт</a></div>';
+}
 function drawRows(){
   var tb=document.querySelector('#tl tbody'); tb.innerHTML='';
   ROWS.forEach(function(r,i){
@@ -432,8 +471,9 @@ function drawRows(){
     var st=STAT.map(function(s){return '<option'+(s===r.st?' selected':'')+'>'+s+'</option>';}).join('');
     tr.innerHTML='<td><select data-r="'+i+'" data-f="ch">'+opts+'</select></td>'+
       '<td><input data-r="'+i+'" data-f="name" value="'+esc(r.name||'')+'" placeholder="название">'+
-        (r.addr?'<div style="font-size:11.5px;color:var(--mute);margin-top:3px">'+esc(r.addr)+'</div>':'')+'</td>'+
-      '<td><input data-r="'+i+'" data-f="tel" value="'+esc(r.tel||'')+'" placeholder="телефон"></td>'+
+        (r.addr?'<div style="font-size:11.5px;color:var(--mute);margin-top:3px">'+esc(r.addr)+'</div>':'')+
+        mapLink(r)+'</td>'+
+      '<td><input data-r="'+i+'" data-f="tel" value="'+esc(r.tel||'')+'" placeholder="телефон">'+telLink(r.tel)+'</td>'+
       '<td><input data-r="'+i+'" data-f="who" value="'+esc(r.who||'')+'" placeholder="имя, должность"></td>'+
       '<td><select data-r="'+i+'" data-f="st">'+st+'</select></td>'+
       '<td><input data-r="'+i+'" data-f="next" type="date" value="'+esc(r.next||'')+'"></td>'+
@@ -488,7 +528,7 @@ el('seedBtn').onclick=function(){
 };
 el('addRow').onclick=function(){ ROWS.push({ch:CH[0].n,name:'',tel:'',who:'',st:STAT[0],next:''}); drawRows(); };
 el('clearRows').onclick=function(){ if(ROWS.length&&confirm('Очистить весь список контактов?')){ ROWS=[]; drawRows(); } };
-el('mkList').onclick=function(){ CITY=el('city').value||'Москва'; drawLinks(); save(); };
+el('mkList').onclick=function(){ CITY=el('city').value||'Москва'; drawLinks(); drawCh(); save(); };
 
 load();
 drawCh(); drawLinks(); drawRows();
