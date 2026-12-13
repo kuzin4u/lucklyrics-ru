@@ -55,18 +55,20 @@ button:hover{border-color:var(--accent);color:var(--accent)}
 button.done{background:var(--good-soft);border-color:#c7e8d8;color:var(--good)}
 select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);
  background:var(--card);color:var(--ink);font:15px/1.2 inherit;cursor:pointer}
-</style>
+a.vhod{display:inline-block;margin:12px 0 2px;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid currentColor;color:#d4253c}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Сколько я заработаю</h1>
   <p class="sub">Программа «Свой в Альфе». Подвигайте ползунки под свои обстоятельства — расчёт по действующим условиям программы, включая пороги, ниже которых не платят, и реальные сроки выплат.</p>
+<a class="vhod" href="#vhod">↓ Откуда эти числа: мои обстоятельства</a>
+
 </header>
 
 <div class="grid">
   <div class="card">
-    <h2>Мои обстоятельства</h2>
+    <h2 id="vhod">Мои обстоятельства</h2>
 
     <div class="f">
       <label for="cl">Клиентов в месяц <span class="val" id="cl-v">3</span></label>
