@@ -160,6 +160,39 @@ a{color:var(--accent)}
 <p class="hint">Размах считается в рублях месячной выплаты. Доля — какую часть самого большого размаха составляет этот.</p>
 </div>
 
+<h2>Цена часа: куда девать следующий</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Все четыре слагаемых растут от одного и того же — от потраченного времени. Вопрос только в том, какой час во что превращается. Ниже — предельная отдача: сколько даёт один дополнительный час, вложенный в каждое из занятий, при нынешних ставках и нынешней структуре.</p>
+<div class="grid3">
+<div class="fld"><label><b>Часов на привлечение партнёра</b><br><span class="u">Разовые, от первого разговора до подписания.</span></label><input type="number" class="w70" id="hRecr" value="22" min="0" step="1"></div>
+<div class="fld"><label><b>Часов на обучение</b><br><span class="u">Разовые, до первой самостоятельной сделки.</span></label><input type="number" class="w70" id="hTrain" value="7" min="0" step="1"></div>
+<div class="fld"><label><b>Часов поддержки в месяц</b><br><span class="u">На одного партнёра, пока он жив.</span></label><input type="number" class="w70" id="hSup" value="1" min="0" step="0.5"></div>
+</div>
+<div class="grid3">
+<div class="fld"><label><b>Срок жизни партнёра, мес.</b><br><span class="u">Сколько месяцев он выдаёт баллы. Главное неизвестное во всей экономике привлечения.</span></label><input type="number" class="w70" id="life" value="12" min="1" step="1"></div>
+<div class="fld"><label><b>Часов на одно доп. условие</b><br><span class="u">Довести уже приведённого клиента до ещё одного выполненного условия.</span></label><input type="number" class="w70" id="hCond" value="0.3" min="0.05" step="0.05"></div>
+<div class="fld"><label><b>Часов на доведение до активации</b><br><span class="u">Довести клиента, который завёл продукт, но не потратил 500 ₽.</span></label><input type="number" class="w70" id="hAct" value="0.5" min="0.05" step="0.05"></div>
+</div>
+<div class="grid3">
+<div class="fld"><label><b>Часов на подъём партнёра</b><br><span class="u">Перевести на ступень выше.</span></label><input type="number" class="w70" id="hLift" value="8" min="0.5" step="0.5"></div>
+<div class="fld"><label><b>Прирост масштаба при подъёме</b><br><span class="u">На сколько долей эталона вырастает партнёр. 0,38 — переход из «начинающего» в «ниже порога».</span></label><input type="number" class="w70" id="dm" value="0.38" min="0" step="0.01"></div>
+<div class="fld"><label><b>Остаток срока жизни, мес.</b><br><span class="u">Сколько месяцев поднятый партнёр ещё проработает.</span></label><input type="number" class="w70" id="lrest" value="6" min="0" step="1"></div>
+</div>
+<table id="thour"><thead><tr><th>Куда вложить час</th><th class="n">Что даёт за час</th><th class="n">₽ за час</th><th class="n">Когда придут деньги</th></tr></thead><tbody></tbody></table>
+<p class="hint">Строки отсортированы по отдаче. Своя продажа и работа с клиентом приносят деньги в том же месяце. Привлечение и подъём партнёра растянуты во времени: там указан весь срок, за который час окупается, и отдача посчитана с учётом часов поддержки за все эти месяцы.</p>
+<div class="out" style="margin-top:12px"><span><b>Разрыв между лучшим и худшим занятием</b><br><span class="d" id="hGap"></span></span><span class="v k" id="hGapV">—</span></div>
+</div>
+
+<h2>Обратная задача: на какую сумму и чем</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Прямой ход модели отвечает «сколько выйдет, если делать вот это». Обратный отвечает на вопрос, который реально задают: «мне нужна вот такая сумма — что для этого сделать». Каждый вариант тянет ровно за один рычаг, остальные держатся на месте.</p>
+<div class="fld"><label><b>Целевая выплата, ₽ в месяц</b><br><span class="u">Сколько должно получиться. Решение ищется численно, вместе с переходом через пороги уровней.</span></label><input type="number" class="w90" id="goal" value="100000" min="0" step="5000"></div>
+<table id="tgoal"><thead><tr><th>Вариант</th><th class="n">Нужно</th><th class="n">Сейчас</th><th class="n">Часов узла</th><th>Реалистичность</th></tr></thead><tbody></tbody></table>
+<p class="hint">«Часов узла» — собственные продажи, доведение клиентов до активации, доращивание условий у них, поддержка всей команды и привлечение новых по текущему притоку. Подъём партнёров на ступень сюда не входит: его часы зависят от того, скольких и как часто поднимают. Время и есть настоящее ограничение: рычаг может быть сколь угодно хорош, но в месяце всё равно не больше двухсот рабочих часов.</p>
+<div class="out" style="margin-top:12px"><span><b>Сейчас выходит</b></span><span class="v k" id="gNow">—</span></div>
+<div class="out"><span><b>Часов на это уходит сейчас</b><br><span class="d" id="gHoursD"></span></span><span class="v k" id="gHours">—</span></div>
+</div>
+
 <h2>Что факт, что оценка</h2>
 <div class="card">
 <p><b>Факт.</b> Структура выплаты из четырёх слагаемых и три разные ставки в одной строке уровня подтверждены экраном выплаты узла А9: 170 775 ₽ за 1 265 личных баллов, 100 400 ₽ за 2 008 баллов первого поколения, 51 570 ₽ за 1 719 второго и 212 500 ₽ бонусами. Деление даёт ровно 135, 50 и 30 ₽ за балл.</p>
@@ -181,7 +214,8 @@ var DEF={
  act:70, spd:10, spdB:24, m0:4.7,
  g1:[["молчит",8,0],["начинающий",5,0.19],["ниже порога",5,0.57],["у порога",1,1.13],["С1 Старт",1,1.51]],
  g2:[["молчит",0.40,0],["начинающий",0.30,0.19],["ниже порога",0.22,0.57],["у порога",0.08,1.13]],
- branch:1.5, np:3, bp:2000, bl:0, bo:0, tr:1, trb:8000};
+ branch:1.5, np:3, bp:2000, bl:0, bo:0, tr:1, trb:8000,
+ hRecr:22, hTrain:7, hSup:1, life:12, hCond:0.3, hAct:0.5, hLift:8, dm:0.38, lrest:6, goal:100000};
 var S=null;
 function num(x){return isFinite(x)?x:0;}
 function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';}
@@ -225,9 +259,30 @@ function compute(S){
     mOwn:mOwn,m1:m1,m2:m2,mB:mB,pay:pay,exp:exp,net:pay-exp};
 }
 
+function hoursOf(S){
+  var R=compute(S), h=R.coreH*num(S.m0), n=0, hc=0, ac=Math.min(num(S.act),100)/100;
+  S.cls.forEach(function(c){ hc+=num(c[1])*num(c[4])*num(S.hCond) + num(c[1])*ac*num(S.hAct); });
+  S.g1.forEach(function(g){ n+=num(g[1]); });
+  return h + hc*num(S.m0) + n*num(S.hSup) + num(S.np)*(num(S.hRecr)+num(S.hTrain));
+}
+function avgScale(S){
+  var w=0,n=0;
+  S.g1.forEach(function(g){ if(num(g[2])>0){ w+=num(g[1])*num(g[2]); n+=num(g[1]); } });
+  return n>0? w/n : 0;
+}
+function solve(setter, target){
+  var lo=0, hi=1, i;
+  for(i=0;i<40 && compute(setter(clone(S),hi)).pay<target;i++) hi*=2;
+  if(compute(setter(clone(S),hi)).pay<target) return null;
+  for(i=0;i<70;i++){
+    var mid=(lo+hi)/2;
+    if(compute(setter(clone(S),mid)).pay<target) lo=mid; else hi=mid;
+  }
+  return hi;
+}
 function readState(){
-  ['act','spd','spdB','m0','branch','np','bp','bl','bo','tr','trb'].forEach(function(k){
-    S[k]=num(parseFloat(el(k).value));
+  ['act','spd','spdB','m0','branch','np','bp','bl','bo','tr','trb','hRecr','hTrain','hSup','life','hCond','hAct','hLift','dm','lrest','goal'].forEach(function(k){
+    var e=el(k); if(e) S[k]=num(parseFloat(e.value));
   });
   return S;
 }
@@ -349,6 +404,9 @@ function render(){
       '</b> в месяц на том же объёме — это '+(need>0?money(gain/need):'—')+' за каждый недостающий балл.';
   } else el('lvlHint').textContent='Выше верхнего уровня.';
 
+  renderHour(R);
+  renderGoal(R);
+
   var tb=el('tsens').querySelector('tbody'); tb.innerHTML='';
   var rows=SENS.map(function(s){
     var a=clone(S); s[1](a,0.8); var lo=compute(a).pay;
@@ -364,6 +422,79 @@ function render(){
     tb.appendChild(tr);
   });
   save();
+}
+
+function renderHour(R){
+  var ac=Math.min(num(S.act),100)/100, sp=Math.min(num(S.spd),100)/100, sB=num(S.spdB);
+  var rows=[];
+  S.cls.forEach(function(c){
+    var h=num(c[5]); if(h<=0) return;
+    var b=ac*(num(c[3])+num(c[4])+sp*sB)/h;
+    rows.push(['Своя продажа · '+c[0], bal(b)+' Б', b*R.ro, 'в этом месяце']);
+  });
+  var bAct=(num(S.cls[0][3])+num(S.cls[0][4])+sp*sB)/num(S.hAct);
+  rows.push(['Довести клиента до активации', bal(bAct)+' Б', bAct*R.ro, 'в этом месяце']);
+  var bCond=1/num(S.hCond);
+  rows.push(['Доростить условие у своего клиента', bal(bCond)+' Б', bCond*R.ro, 'в этом месяце']);
+  var sc=avgScale(S), bp=R.coreB*sc, L=num(S.life);
+  var hp=num(S.hRecr)+num(S.hTrain)+L*num(S.hSup);
+  var mp=L*bp*R.r1;
+  rows.push(['Привлечь и вести партнёра', bal(bp)+' Б в месяц', hp>0?mp/hp:0, 'за '+bal(L)+' мес., '+bal(hp)+' ч']);
+  var lift=num(S.lrest)*num(S.dm)*R.coreB*R.r1;
+  rows.push(['Поднять партнёра на ступень', bal(num(S.dm)*R.coreB)+' Б в месяц', num(S.hLift)>0?lift/num(S.hLift):0, 'за '+bal(num(S.lrest))+' мес.']);
+  rows.sort(function(a,b){return b[2]-a[2];});
+  var tb=el('thour').querySelector('tbody'); tb.innerHTML='';
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r[0]+'</td><td class="n k">'+r[1]+'</td><td class="n k"><b>'+money(r[2])+'</b></td><td class="n" style="color:var(--mute);font-size:12.5px">'+r[3]+'</td>';
+    tb.appendChild(tr);
+  });
+  if(rows.length>1){
+    var hi=rows[0], lo=rows[rows.length-1];
+    el('hGapV').textContent=(lo[2]>0? (Math.round(hi[2]/lo[2]*10)/10).toLocaleString('ru-RU')+' ×' : '—');
+    el('hGap').textContent=hi[0].toLowerCase()+' против «'+lo[0].toLowerCase()+'»';
+  }
+}
+
+function renderGoal(R){
+  var goal=num(S.goal), now=R.pay;
+  el('gNow').textContent=money(now);
+  var H0=hoursOf(S);
+  el('gHours').textContent=bal(H0)+' ч';
+  el('gHoursD').textContent= H0>160? 'больше, чем один человек успевает за месяц' : 'умещается в месяц одного человека';
+  var VAR=[
+   ['Нарастить свои продажи', function(X,k){ X.m0=num(S.m0)*k*4; return X; },
+      function(x){ return 'масштаб '+(Math.round(num(S.m0)*x*4*100)/100); }, 'масштаб '+(Math.round(num(S.m0)*100)/100)],
+   ['Поднять активацию клиентов', function(X,k){ X.act=Math.min(num(S.act)*k*4,100); return X; },
+      function(x){ var v=Math.min(num(S.act)*x*4,100); return Math.round(v)+' %'; }, Math.round(num(S.act))+' %'],
+   ['Доростить условия у клиентов', function(X,k){ X.cls=X.cls.map(function(c){var d=c.slice(); d[4]=num(c[4])+ (num(c[1])>0? k*4*10 : 0); return d;}); return X; },
+      function(x){ return '+'+(Math.round(x*4*10*10)/10)+' условий на клиента'; }, 'как сейчас'],
+   ['Больше людей в первом поколении', function(X,k){ X.g1=X.g1.map(function(g){var d=g.slice(); d[1]=num(g[1])*k*4; return d;}); return X; },
+      function(x){ var n=0; S.g1.forEach(function(g){n+=num(g[1]);}); return Math.round(n*x*4)+' человек'; },
+      (function(){var n=0;S.g1.forEach(function(g){n+=num(g[1]);});return n+' человек';})()],
+   ['Поднять интенсивность команды', function(X,k){ X.g1=X.g1.map(function(g){var d=g.slice(); d[2]=num(g[2])*k*4; return d;}); return X; },
+      function(x){ return 'масштаб ×'+(Math.round(x*4*100)/100); }, 'как сейчас']
+  ];
+  var tb=el('tgoal').querySelector('tbody'); tb.innerHTML='';
+  VAR.forEach(function(v){
+    var tr=document.createElement('tr'), need, hours, mark, cls='';
+    if(now>=goal){ need='уже достигнуто'; hours='—'; mark='цель взята'; }
+    else {
+      var x=solve(v[1], goal);
+      if(x===null){ need='недостижимо'; hours='—'; mark='этим рычагом цель не берётся'; cls='color:var(--accent)'; }
+      else {
+        need=v[2](x);
+        var H=hoursOf(v[1](clone(S),x));
+        hours=bal(H)+' ч';
+        if(H<=160) mark='укладывается в месяц';
+        else if(H<=300) mark='больше одного человека';
+        else { mark='нереально в одиночку'; cls='color:var(--accent)'; }
+      }
+    }
+    tr.innerHTML='<td>'+v[0]+'</td><td class="n k"><b>'+need+'</b></td><td class="n k" style="color:var(--mute)">'+v[3]+
+      '</td><td class="n k">'+hours+'</td><td style="font-size:13px;'+cls+'">'+mark+'</td>';
+    tb.appendChild(tr);
+  });
 }
 function save(){ try{localStorage.setItem('svoy-four-v1',JSON.stringify(S));}catch(e){} }
 function load(){ try{var x=JSON.parse(localStorage.getItem('svoy-four-v1')); if(x&&x.cls&&x.g1&&x.g2){S=x;return true;} }catch(e){} return false; }
@@ -387,7 +518,7 @@ el('addg1').onclick=function(){S.g1.push(['Новая группа',0,0.5]);redr
 el('addg2').onclick=function(){S.g2.push(['Новая группа',0.1,0.5]);redraw();};
 
 if(!load()) S=clone(DEF);
-['act','spd','spdB','m0','branch','np','bp','bl','bo','tr','trb'].forEach(function(k){ if(S[k]!==undefined) el(k).value=S[k]; });
+['act','spd','spdB','m0','branch','np','bp','bl','bo','tr','trb','hRecr','hTrain','hSup','life','hCond','hAct','hLift','dm','lrest','goal'].forEach(function(k){ if(S[k]!==undefined && el(k)) el(k).value=S[k]; });
 redraw();
 </script>
 </div></body></html>
