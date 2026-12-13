@@ -101,7 +101,7 @@ a{color:var(--accent)}
 <div class="card">
 <p class="note" style="margin-top:0">Баллы и часы на клиента — из таблицы классов. Часы здесь означают доведение уже согласившегося клиента: поиск и разговоры учтены отдельно, в охвате.</p>
 <div class="scroll">
-<table id="tc"><thead><tr><th style="width:30%">Класс</th><th class="n">Баллов</th><th class="n">Часов на клиента</th><th class="n">Доля внимания, %</th><th class="n">Сделок</th><th class="n">Баллов всего</th></tr></thead><tbody></tbody></table>
+<table id="tc"><thead><tr><th style="width:30%">Класс</th><th class="n">Баллов</th><th class="n">Часов на клиента</th><th class="n">Доля внимания, %</th><th class="n">Б на контакт</th><th class="n">Сделок</th><th class="n">Баллов всего</th></tr></thead><tbody></tbody></table>
 </div>
 <p class="hint" id="cnote"></p>
 </div>
@@ -164,6 +164,7 @@ var DEF={
   pts:[13,15,25,90], hrs:[1.0,1.6,2.4,6.0], share:[65,30,4,1],
   povod:[55,35,10,5], refuse:[2,25,10,35],
   base:450, reach:35, refill:25, pace:4, hours:44,
+  cross:[0,0,0,0], crossM:2.2,
   place:1.00, trust:80, offer:85, talk:62, form:90,
   act:70, speed:10, speedB:24, rate:120
 };
@@ -174,6 +175,7 @@ function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' '
 function bal(v){return (Math.round(v*10)/10).toLocaleString('ru-RU').replace(/ /g,' ');}
 function whole(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');}
 function pc(v){return (Math.round(v*10)/10).toLocaleString('ru-RU')+' %';}
+function sgn(v){return (v>=0?'+':'−')+money(Math.abs(v));}
 function el(id){return document.getElementById(id);}
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function lc(t){return t.charAt(0).toLowerCase()+t.slice(1);}
@@ -183,25 +185,36 @@ function compute(S){
   var flow=num(S.hours)*num(S.pace);
   var contacts=Math.min(flow,avail);
   var chain=num(S.place)*num(S.trust)/100*num(S.offer)/100*num(S.talk)/100*num(S.form)/100;
-  var deals=[],pts=[],hrs=[],conv=[],B=0,Hc=0,D=0;
-  for(var i=0;i<4;i++){
+  var deals=[],pts=[],hrs=[],conv=[],cross=[0,0,0,0],B=0,Hc=0,D=0,i;
+  var sh=[Math.max(0,100-num(S.share[1])-num(S.share[2])-num(S.share[3])),
+          num(S.share[1]),num(S.share[2]),num(S.share[3])];
+  for(i=0;i<4;i++){
     var c=num(S.povod[i])/100*chain*(1-num(S.refuse[i])/100);
-    var d=contacts*num(S.share[i])/100*c;
-    var p=d*(num(S.pts[i])+num(S.speed)/100*num(S.speedB));
-    conv.push(c); deals.push(d); pts.push(p);
-    hrs.push(d*num(S.hrs[i])); B+=p; Hc+=d*num(S.hrs[i]); D+=d;
+    conv.push(c); deals.push(contacts*sh[i]/100*c);
+  }
+  var dA=deals[0], CR=S.cross||[0,0,0,0], CM=num(S.crossM)||2.2;
+  for(i=1;i<4;i++){
+    var cm=Math.min(1,conv[i]*CM);
+    cross[i]=dA*num(CR[i])/100*cm;
+    deals[i]+=cross[i];
+  }
+  for(i=0;i<4;i++){
+    var p=deals[i]*(num(S.pts[i])+num(S.speed)/100*num(S.speedB));
+    pts.push(p); hrs.push(deals[i]*num(S.hrs[i]));
+    B+=p; Hc+=deals[i]*num(S.hrs[i]); D+=deals[i];
   }
   B=B*num(S.act)/100;
   var M=B*num(S.rate), H=num(S.hours)+Hc;
   return {avail:avail,flow:flow,contacts:contacts,bind:flow<=avail?'time':'base',
-    chain:chain,conv:conv,deals:deals,pts:pts,hrs:hrs,B:B,M:M,H:H,D:D,
+    chain:chain,conv:conv,deals:deals,pts:pts,hrs:hrs,B:B,M:M,H:H,D:D,cross:cross,sh:sh,
+    perC:conv.map(function(c,k){return c*num(S.pts[k]);}),
     PH:H>0?M/H:0, slack:Math.abs(flow-avail)};
 }
 
 /* ---- драйверы: что двигаем, куда, какой ценой ---- */
 var GR=[
  ['Охват','Сколько людей вообще увидели предложение. Потолок всего остального: чего не предложили, то не купят.'],
- ['Куда направлено внимание','Как распределены контакты между классами. Самый дешёвый в исполнении рычаг — ничего не надо наращивать, только перенаправить.'],
+ ['Куда направлено внимание','Холодный контакт достаётся какому-то одному классу, поэтому доли — это размен, а не бесплатный выигрыш: что добавили классу B, то отняли у A. Второе предложение своему клиенту контакта не стоит и потому стоит особняком.'],
  ['Повод и место','Есть ли у человека нужда именно сейчас и в каком контексте вы его застали.'],
  ['Рынок и доверие','Насколько предложение выигрывает у чужих и насколько вам верят. Меняется медленно и не целиком вами.'],
  ['Разговор и оформление','Что происходит между «интересно» и «оформлено».']
@@ -223,6 +236,9 @@ var DR=[
   get:function(S){return S.hours;},set:function(S,v){S.hours=v;},
   d:'Время именно на контакты и предложения, без оформления уже согласившихся.'},
 
+ {g:1,n:'Второе предложение своему клиенту',who:'you',goal:20,eff:3,unit:'%',
+  get:function(S){return S.cross[1];},set:function(S,v){S.cross[1]=v;S.cross[2]=v;S.cross[3]=Math.round(v*0.4);},
+  d:'Доля уже состоявшихся сделок класса A, которым следом предлагается второй продукт. Контакта не стоит: человек уже ваш и уже сказал «да».'},
  {g:1,n:'Доля внимания на класс B',who:'you',goal:40,eff:1,unit:'%',
   get:function(S){return S.share[1];},set:function(S,v){S.share[1]=v;},
   d:'Какой части контактов предлагается кредитка, РКО или регистрация бизнеса.'},
@@ -321,14 +337,15 @@ function drawCls(R){
     tr.innerHTML='<td>'+CLS[i]+'</td>'+
       '<td class="n"><input type="number" data-c="p'+i+'" value="'+S.pts[i]+'" min="0"></td>'+
       '<td class="n"><input type="number" data-c="h'+i+'" value="'+S.hrs[i]+'" step="0.1" min="0"></td>'+
-      '<td class="n"><input type="number" data-c="s'+i+'" value="'+S.share[i]+'" min="0"></td>'+
+      '<td class="n">'+(i===0?'<span class="k" style="color:var(--mute)">'+bal(R.sh[0])+'</span>'
+        :'<input type="number" data-c="s'+i+'" value="'+S.share[i]+'" min="0">')+'</td>'+
+      '<td class="n k" style="color:'+(R.perC[i]>=R.perC[0]?'var(--ok)':'var(--mute)')+'"><b>'+bal(R.perC[i])+'</b></td>'+
       '<td class="n k"><b>'+bal(R.deals[i])+'</b></td>'+
       '<td class="n k">'+bal(R.pts[i])+'</td>';
     tb.appendChild(tr);
   }
-  var sh=S.share[0]+S.share[1]+S.share[2]+S.share[3];
-  el('cnote').innerHTML='Доли внимания в сумме дают <b>'+whole(sh)+' %</b>'+
-    (Math.abs(sh-100)>0.5? ' — это не ошибка, если одному человеку предлагается больше одного продукта, но держать сумму около ста проще для понимания.' : '.')+
+  el('cnote').innerHTML='Доля класса A считается сама: сто процентов минус доли остальных, потому что холодный контакт достаётся кому-то одному. '+
+    '<b>«Б на контакт»</b> — конверсия класса, умноженная на его баллы: сколько даёт один контакт, отданный этому классу. Пока значение ниже, чем у A, отдавать классу холодные контакты — убыток, сколько бы ни стоила сама сделка. '+
     ' Конверсия по классам: A '+pc(R.conv[0]*100)+', B '+pc(R.conv[1]*100)+', C '+pc(R.conv[2]*100)+', D '+pc(R.conv[3]*100)+
     '. Отсюда и контактов на сделку: A '+bal(R.conv[0]>0?1/R.conv[0]:0)+', B '+bal(R.conv[1]>0?1/R.conv[1]:0)+
     ', C '+bal(R.conv[2]>0?1/R.conv[2]:0)+', D '+bal(R.conv[3]>0?1/R.conv[3]:0)+'.';
@@ -360,7 +377,7 @@ function drawDrivers(){
   gs.forEach(function(g){
     var tr=document.createElement('tr'); tr.className='g';
     tr.innerHTML='<td colspan="4"><span class="gn">'+GR[g.i][0]+'</span><br><span class="gd">'+GR[g.i][1]+'</span></td>'+
-      '<td class="n k"><b>'+money(g.tot)+'</b></td><td colspan="3" class="n" style="color:var(--mute);font-size:12px">вся группа</td>';
+      '<td class="n k"><b>'+sgn(g.tot)+'</b></td><td colspan="3" class="n" style="color:var(--mute);font-size:12px">вся группа</td>';
     tb.appendChild(tr);
     g.rows.forEach(function(d){
       var id=DR.indexOf(d), w=WHO[d.who];
@@ -369,7 +386,7 @@ function drawDrivers(){
         '<td><span class="tag '+w[1]+'">'+w[0]+'</span></td>'+
         '<td class="n k" style="color:var(--mute)">'+bal(d.get(S))+' '+d.unit+'</td>'+
         '<td class="n"><input type="number" data-goal="'+id+'" value="'+d.goal+'" step="'+(d.unit==='×'?0.05:1)+'" min="0"></td>'+
-        '<td class="n k'+(d.gain<=0?' zero':'')+'"><b>'+(d.gain>0?'+'+money(d.gain):'—')+'</b></td>'+
+        '<td class="n k'+(d.gain<=0?' zero':'')+'"'+(d.gain<-1?' style="color:var(--accent)"':'')+'><b>'+(Math.abs(d.gain)<1?'\u2014':sgn(d.gain))+'</b></td>'+
         '<td class="n"><input type="number" data-eff="'+id+'" value="'+d.eff+'" min="0"></td>'+
         '<td class="n k'+(d.price===null||d.price<=0?' zero':'')+'">'+(d.price===null?'не ваше':d.price>0?money(d.price):'—')+'</td>'+
         '<td><div class="sp"><i style="width:'+(mx>0?Math.max(0,d.gain)/mx*100:0)+'%"></i></div></td>';
@@ -387,12 +404,12 @@ function drawDrivers(){
 var PACK=[
  {n:'Охват целиком',i:[0,1,2,3,4],
   d:'База, доля обхода, пополнение, темп и часы — все пять сразу. Поодиночке почти ничего не дают, потому что упираются друг в друга.'},
- {n:'Воронка разговора',i:[15,16,13],
+ {n:'Воронка разговора',i:[16,17,14],
   d:'Конверсия разговора, простота оформления и доверие. Ничего не надо наращивать — только делать то же самое лучше.'},
- {n:'Место и повод',i:[12,8,9,10,11],
+ {n:'Место и повод',i:[13,9,10,11,12],
   d:'Оказаться там, где у человека уже есть нужда, и выбирать, кому предлагать.'},
- {n:'Перераспределение внимания',i:[5,6,7],
-  d:'Те же контакты, разложенные по классам иначе. Самый дешёвый пакет: наращивать нечего.'}
+ {n:'Второе предложение и выбор класса',i:[5,6,7,8],
+  d:'Второй продукт своему клиенту контакта не стоит и всегда в плюс. Отдать же холодный контакт классу B или D вместо A — размен, который окупается только после работы с поводом.'}
 ];
 function packGain(pk){
   var X=clone(S); pk.i.forEach(function(j){ DR[j].set(X,num(DR[j].goal)); });
@@ -411,11 +428,11 @@ function drawPacks(){
     var tr=document.createElement('tr');
     var lift=r.sum>0? r.gain/r.sum : 0;
     tr.innerHTML='<td><b style="font-weight:500">'+r.pk.n+'</b><br><span style="color:var(--mute);font-size:12px">'+r.pk.d+'</span></td>'+
-      '<td class="n k"><b>+'+money(r.gain)+'</b></td>'+
+      '<td class="n k"><b>'+sgn(r.gain)+'</b></td>'+
       '<td class="n k" style="color:var(--mute)">'+money(r.sum)+'</td>'+
       '<td class="n k">'+(lift>0?(Math.round(lift*10)/10).toLocaleString('ru-RU')+' \u00d7':'\u2014')+'</td>'+
       '<td class="n k">'+whole(r.eff)+' ч</td>'+
-      '<td class="n k"><b>'+(r.eff>0?money(r.gain/r.eff):'\u2014')+'</b></td>';
+      '<td class="n k"'+(r.gain<0?' style="color:var(--accent)"':'')+'><b>'+(r.eff>0?sgn(r.gain/r.eff):'\u2014')+'</b></td>';
     tb.appendChild(tr);
   });
   var best=rows[0];
@@ -448,10 +465,10 @@ function render(){
 function concl(R){
   var sorted=DR.slice().sort(function(a,b){return b.gain-a.gain;});
   var byPrice=DR.filter(function(d){return d.price!==null&&d.price>0;}).sort(function(a,b){return b.price-a.price;});
-  var h='<p><b>Самое весомое по деньгам:</b> '+sorted.slice(0,3).map(function(d){return lc(d.n)+' (+'+money(d.gain)+')';}).join(', ')+'.</p>';
+  var h='<p><b>Самое весомое по деньгам:</b> '+sorted.slice(0,3).map(function(d){return lc(d.n)+' ('+sgn(d.gain)+')';}).join(', ')+'.</p>';
   if(byPrice.length) h+='<p><b>Самое дешёвое по усилию:</b> '+byPrice.slice(0,3).map(function(d){return lc(d.n)+' ('+money(d.price)+' за час)';}).join(', ')+'.</p>';
   var pk=PACK.map(function(p){var e=0;p.i.forEach(function(j){e+=num(DR[j].eff);});return {p:p,g:packGain(p),e:e};}).sort(function(a,b){return b.g-a.g;});
-  h+='<p><b>Главное, что показывает счёт:</b> по одному драйверы почти бессильны, а пакетами работают. «'+pk[0].p.n+'» даёт <b>+'+money(pk[0].g)+
+  h+='<p><b>Главное, что показывает счёт:</b> по одному драйверы почти бессильны, а пакетами работают. «'+pk[0].p.n+'» даёт <b>'+sgn(pk[0].g)+
      '</b> за '+whole(pk[0].e)+' ч в месяц, тогда как те же параметры поодиночке дают жалкие крохи. Причина простая: охват зажат между временем и базой, и сдвинуть надо обе стенки сразу, иначе упираешься в другую через шаг.</p>';
   h+='<p>Узкое место сейчас — '+(R.bind==='time'?'<b>время обхода</b>: людей в базе больше, чем вы успеваете тронуть':'<b>размер базы</b>: времени хватило бы на больше контактов, чем есть доступных людей')+
      '. Это важнее любого отдельного драйвера: пока узкое место не сдвинуто, половина рычагов работает вхолостую.</p>';
