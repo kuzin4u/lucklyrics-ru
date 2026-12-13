@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание на фото каталога</title>
+<style>
+:root{--ink:#17222E;--soft:#56646F;--rule:#D6DDE2;--rule2:#EBEEF1;--paper:#FCFCFA;--band:#F2F5F7;--blue:#114C79;--green:#0B6B57;--gb:#0B6B57;--mr:#8C1C1C;--catbg:#FBF4E3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--ink);padding:24px 0 16px}
+h1{font-size:26px;margin:6px 0 8px}.lede{color:var(--soft);max-width:90ch;margin:0}
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .stat{margin-right:auto;font-size:13px;color:var(--soft)}.bar b{font-family:ui-monospace,Menlo,monospace;color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:12.5px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:4px 11px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2{font-size:20px;margin:26px 0 4px}.folder{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--soft);font-weight:400}
+.cnt{color:var(--soft);font-size:12.5px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;margin-bottom:10px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft);text-align:left;padding:8px 9px;border-bottom:2px solid var(--rule);position:sticky;top:52px;background:var(--paper);z-index:10}
+td{padding:7px 9px;border-bottom:1px solid var(--rule2);vertical-align:middle}
+tr:hover td{background:var(--band)}
+.catrow td{background:var(--catbg)}.catrow:hover td{background:#f6ecd0}
+.c-thumb{width:52px}.thumb{width:44px;height:44px;object-fit:cover;border-radius:6px;background:var(--band);display:block}
+.thumb.ph{display:flex;align-items:center;justify-content:center;color:#c3ccd2;font-size:16px}
+.c-type{width:52px;font-size:12px;color:var(--soft)}.c-cat{width:110px;font-size:12.5px}
+.c-prod{font-size:13.5px}.c-file code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--soft);background:var(--band);padding:2px 6px;border-radius:4px;white-space:nowrap}
+.c-link{width:110px}
+.lnk{font-size:13px;color:var(--blue);text-decoration:none;font-weight:600;white-space:nowrap}
+.lnk:hover{text-decoration:underline}.lnk.exact{color:var(--green)}.lnk.none{color:#c3ccd2;font-weight:400}
+.hint{font-size:12.5px;color:#6b520c;background:#FBF4E3;border-left:3px solid #8A6810;padding:11px 14px;border-radius:0 6px 6px 0;margin:16px 0;max-width:100ch}
+.hint b{color:var(--ink)}
+footer{padding:22px 0 50px;color:var(--soft);font-size:12px;border-top:1px solid var(--rule);margin-top:16px}
+@media(max-width:760px){th{position:static}.c-file code{white-space:normal}}
+</style></head><body>
+<header><div class="wrap"><h1>Задание на фото для демо-агентов</h1>
+<p class="lede">Кликните ссылку в строке — откроется карточка или раздел товара на сайте магазина. Сохраните фото товара и назовите файл ТОЧНО как в колонке «Имя файла» (с папкой). Стиль: аппетитный food, квадрат 1:1, от 600×600.</p></div></header>
+<div class="bar"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;padding:0">
+<span class="stat"><b>93</b> строк · <b>17</b> категорий + <b>76</b> товаров · фото готово: <b>2</b></span>
+<div class="filters" id="filters">
+<button data-f="all" aria-pressed="true">Все</button>
+<button data-f="ГЛОБУС" aria-pressed="false">ГЛОБУС</button>
+<button data-f="Мясницкий ряд" aria-pressed="false">Мясницкий</button>
+<button data-f="категория" aria-pressed="false">Только категории</button>
+<button data-f="товар" aria-pressed="false">Только товары</button>
+</div></div></div>
+<main class="wrap">
+<div class="hint"><b>Как быстро скачать фото.</b> Клик по «🔗 карточка» (зелёная) открывает страницу товара — там фото в наилучшем качестве, сохраните правой кнопкой. «🔗 раздел» (синяя) открывает категорию, где товар виден среди похожих. Ссылки открываются в новой вкладке. Где фото уже есть — оно показано слева (буженина, докторская) как образец.</div>
+<h2 style="color:var(--gb)">🟢 ГЛОБУС <span class="folder">globus/</span></h2>
+    <p class="cnt">6 категорий + 40 товаров</p>
+    <table><thead><tr><th>Фото</th><th>Тип</th><th>Категория</th><th>Продукт</th><th>Имя файла</th><th>Ссылка</th></tr></thead>
+    <tbody><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-meat.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/myaso-pticza-kolbasy-10121355" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-vegetables.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="фрукты">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">фрукты</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-fruit.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-dairy.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-grocery.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="ГЛОБУС" data-type="категория" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>globus/cat-bread.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/xleb-vypechka-10112701" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Гречневая крупа, 900 г</td>
+      <td class="c-file"><code>globus/buckwheat.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Кофе молотый, 250 г</td>
+      <td class="c-file"><code>globus/coffee.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Макароны Спагетти, 450 г</td>
+      <td class="c-file"><code>globus/pasta.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Масло оливковое, 500 мл</td>
+      <td class="c-file"><code>globus/oliveoil.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Масло подсолнечное, 1 л</td>
+      <td class="c-file"><code>globus/oil.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Овсяные хлопья, 500 г</td>
+      <td class="c-file"><code>globus/oats.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Рис круглозёрный, 900 г</td>
+      <td class="c-file"><code>globus/rice.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Сахар-песок, 900 г</td>
+      <td class="c-file"><code>globus/sugar.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Соль поваренная, 1 кг</td>
+      <td class="c-file"><code>globus/salt.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Томатная паста, 380 г</td>
+      <td class="c-file"><code>globus/tomato_paste.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="бакалея">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">бакалея</td>
+      <td class="c-prod">Чай чёрный, 25 пак</td>
+      <td class="c-file"><code>globus/tea.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/bakaleya-10112696" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Йогурт натуральный, 290 г</td>
+      <td class="c-file"><code>globus/yogurt.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Масло сливочное 82,5%, 180 г</td>
+      <td class="c-file"><code>globus/butter.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Молоко питьевое 3,2%, 900 мл</td>
+      <td class="c-file"><code>globus/milk.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Сметана 20%, 300 г</td>
+      <td class="c-file"><code>globus/sourcream.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Сыр Пармезан, 200 г</td>
+      <td class="c-file"><code>globus/parmesan.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Сыр Российский 45%, 200 г</td>
+      <td class="c-file"><code>globus/cheese.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Творог 5%, 200 г</td>
+      <td class="c-file"><code>globus/cottage.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Яйца куриные С1, 10 шт</td>
+      <td class="c-file"><code>globus/eggs.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/molochnye-produkty-syr-yajcza-10118965" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Бедро цыплёнка-бройлера охлаждённое</td>
+      <td class="c-file"><code>globus/chicken_thigh.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/bedro-cyplyat-brojlerov-oxlazhdennoe-petelinka-up-08-12kg-848520_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Бекон для жарки, 260 г</td>
+      <td class="c-file"><code>globus/bacon.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/myaso-pticza-kolbasy-10121355" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Говяжья лопатка без кости</td>
+      <td class="c-file"><code>globus/beef_stew.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/myaso-pticza-kolbasy-10121355" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Колбаски для жарки свиные Глобус</td>
+      <td class="c-file"><code>globus/sausages.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/kolbaski-svinye-dlya-zharki-globus-44317_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Фарш из постной говядины</td>
+      <td class="c-file"><code>globus/beef_ground.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/farsh-iz-postnoj-govyadiny-na-podlozhke-up-600-800g-44673_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Фарш котлетный свиной</td>
+      <td class="c-file"><code>globus/pork_ground.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/farsh-lyubimyj-globus-up-600-800g-596156_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="мясо">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">мясо</td>
+      <td class="c-prod">Филе куриной грудки</td>
+      <td class="c-file"><code>globus/chicken_fillet.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/file-grudki-cyplyat-brojlerov-oxlazhdyonnoe-petelinka-bez-kozhi-up-07-11kg-261565_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Капуста белокочанная</td>
+      <td class="c-file"><code>globus/cabbage.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Картофель, вес</td>
+      <td class="c-file"><code>globus/potato.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/kartofel-ves-26826_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Лук репчатый, вес</td>
+      <td class="c-file"><code>globus/onion.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/luk-repchatyj-ves-2550_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Морковь, вес</td>
+      <td class="c-file"><code>globus/carrot.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/morkov-ves-100383_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Огурцы Луховицкие, вес</td>
+      <td class="c-file"><code>globus/cucumber.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/ogurcy-luxoviczkie-ves-369525_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Помидоры красные Южные, вес</td>
+      <td class="c-file"><code>globus/tomato.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/pomidory-krasnye-yuzhnye-ves-368771_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Свёкла, вес</td>
+      <td class="c-file"><code>globus/beet.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/svyokla-ves-55712_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Укроп свежий Глобус, 50 г</td>
+      <td class="c-file"><code>globus/dill.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Чеснок отборный, вес</td>
+      <td class="c-file"><code>globus/garlic.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://www.globus.ru/products/chesnok-otbornyj-ves-369527_KG" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="фрукты">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">фрукты</td>
+      <td class="c-prod">Банан</td>
+      <td class="c-file"><code>globus/banana.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="фрукты">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">фрукты</td>
+      <td class="c-prod">Яблоки</td>
+      <td class="c-file"><code>globus/apple.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/ovoshhi-frukty-zelen-10121489" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Батон нарезной, 400 г</td>
+      <td class="c-file"><code>globus/baton.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/xleb-vypechka-10112701" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Хлеб пшеничный Глобус, 400 г</td>
+      <td class="c-file"><code>globus/bread.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/xleb-vypechka-10112701" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="ГЛОБУС" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Хлеб ржаной, 350 г</td>
+      <td class="c-file"><code>globus/bread_dark.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://www.globus.ru/catalog/xleb-vypechka-10112701" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr></tbody></table>
+<h2 style="color:var(--mr)">🔴 Мясницкий ряд <span class="folder">kolbasa/</span></h2>
+    <p class="cnt">11 категорий + 36 товаров</p>
+    <table><thead><tr><th>Фото</th><th>Тип</th><th>Категория</th><th>Продукт</th><th>Имя файла</th><th>Ссылка</th></tr></thead>
+    <tbody><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-deli.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-sausage.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/kolbasy/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="сосиски">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">сосиски</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-hotdog.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/sosiski_i_sardelki/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="гриль">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">гриль</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-grill.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/shashlyki_i_kolbaski_dlya_grilya/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="шашлык">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">шашлык</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-bbq.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/shashlyki_i_kolbaski_dlya_grilya/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="сыры">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">сыры</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-cheese.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/syry/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-bread.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/khleb_i_vypechka/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="соусы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">соусы</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-sauce.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/masla_sousy_spetsii_sakhar_i_sol/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-vegetables.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/frukty_i_ovoshchi/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="напитки">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">напитки</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-drinks.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/napitki/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="catrow" data-shop="Мясницкий ряд" data-type="категория" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">КАТ.</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">— вся категория</td>
+      <td class="c-file"><code>kolbasa/cat-dairy.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/molochnye_produkty_yaytso/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="гриль">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">гриль</td>
+      <td class="c-prod">Колбаски для гриля «Куриные с соусом Баффало»</td>
+      <td class="c-file"><code>kolbasa/kolbaski_baffalo.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/shashlyki_i_kolbaski_dlya_grilya/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Балык сырокопчёный «Свиной»</td>
+      <td class="c-file"><code>kolbasa/balyk.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Бастурма говяжья, 150 г</td>
+      <td class="c-file"><code>kolbasa/basturma.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><img class="thumb" src="https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/iblock/fbe/9olgf5an5pgrkmxvuewzqwnrm8snb2kc/46dd95c2-f0e4-40ce-90e0-aa72d1d9dfe8_bb704d9c-97f2-11f1-b334-005056bc3f87.webp" loading="lazy" alt=""></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Буженина запечённая</td>
+      <td class="c-file"><code>kolbasa/buzhenina.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/buzhenina_zapechennaya/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Индейка Гриль копчёно-варёная</td>
+      <td class="c-file"><code>kolbasa/indeika_grill.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Карбонад копчёно-варёный «Российский»</td>
+      <td class="c-file"><code>kolbasa/karbonad.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/karbonad_kopcheno_varenyy_rossiyskiy/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Прошутто сыровяленое, 100 г</td>
+      <td class="c-file"><code>kolbasa/prosciutto.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Рулет «Куриный» копчёно-варёный</td>
+      <td class="c-file"><code>kolbasa/rulet_kur.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="деликатесы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">деликатесы</td>
+      <td class="c-prod">Шейка копчёно-варёная «Московская»</td>
+      <td class="c-file"><code>kolbasa/sheika.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/delikatesy_i_kopchenosti/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Ветчина «Мясницкая» с карбонадом, 350 г</td>
+      <td class="c-file"><code>kolbasa/vetchina.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/vetchina_myasnitskaya_s_karbonadom_350g/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса варёная «Докторская» ГОСТ, 400 г</td>
+      <td class="c-file"><code>kolbasa/doktorskaya.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/kolbasa_varenaya_doktorskaya_gost_400g/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><img class="thumb" src="https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/iblock/3bb/prp5qo72lzgpnddi2bq8fjdpfl4fecx8/2e1feb3725741a51dc12335d4033f9aa.webp" loading="lazy" alt=""></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса варёная «Докторская» в натуральной оболочке</td>
+      <td class="c-file"><code>kolbasa/doktorskaya_nat.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/kolbasa_varenaya_doktorskaya_gost_v_naturalnoy_obolochke/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса варёно-копчёная «Московская» ГОСТ</td>
+      <td class="c-file"><code>kolbasa/moskovskaya.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/kolbasy/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса сырокопчёная «Пепперони», 200 г</td>
+      <td class="c-file"><code>kolbasa/pepperoni.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/kolbasy/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса сырокопчёная «Салями Бурбонская»</td>
+      <td class="c-file"><code>kolbasa/salyami.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/kolbasy/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Колбаса сырокопчёная «Старорусская трапеза»</td>
+      <td class="c-file"><code>kolbasa/starorus.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/kolbasy/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="колбасы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">колбасы</td>
+      <td class="c-prod">Сервелат «Московский» варёно-копчёный</td>
+      <td class="c-file"><code>kolbasa/servelat.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/kolbasa_vareno_kopchenaya_servelat_moskovskiy/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Масло сливочное 82,5%, 180 г</td>
+      <td class="c-file"><code>kolbasa/maslo.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/molochnye_produkty_yaytso/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="молочка">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">молочка</td>
+      <td class="c-prod">Яйца куриные С1, 10 шт</td>
+      <td class="c-file"><code>kolbasa/yaica.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/molochnye_produkty_yaytso/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="напитки">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">напитки</td>
+      <td class="c-prod">Квас живой «Муромский», 2 л</td>
+      <td class="c-file"><code>kolbasa/kvas.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/napitki/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Лук маринованный, 300 г</td>
+      <td class="c-file"><code>kolbasa/luk_marinad.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/frukty_i_ovoshchi/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="овощи">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">овощи</td>
+      <td class="c-prod">Овощи для гриля (набор)</td>
+      <td class="c-file"><code>kolbasa/ovoshi_gril.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/frukty_i_ovoshchi/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="сосиски">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">сосиски</td>
+      <td class="c-prod">Сардельки «Телячьи»</td>
+      <td class="c-file"><code>kolbasa/sardelki.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/kolbasa_varenaya_telyachya_gost_v_naturalnoy_obolochke/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="сосиски">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">сосиски</td>
+      <td class="c-prod">Сосиски «Молочные» ГОСТ</td>
+      <td class="c-file"><code>kolbasa/sosiski_mol.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/sosiski_molochnye_gost/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="сосиски">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">сосиски</td>
+      <td class="c-prod">Сосиски «Мясницкие», 420 г</td>
+      <td class="c-file"><code>kolbasa/sosiski_myas.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/sosiski_myasnitskie_420g/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="соусы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">соусы</td>
+      <td class="c-prod">Горчица русская, 170 г</td>
+      <td class="c-file"><code>kolbasa/gorchica.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/masla_sousy_spetsii_sakhar_i_sol/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="соусы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">соусы</td>
+      <td class="c-prod">Соус «Медово-горчичный», 330 г</td>
+      <td class="c-file"><code>kolbasa/sous_med.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/masla_sousy_spetsii_sakhar_i_sol/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="соусы">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">соусы</td>
+      <td class="c-prod">Соус для шашлыка, 350 г</td>
+      <td class="c-file"><code>kolbasa/sous_bbq.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/masla_sousy_spetsii_sakhar_i_sol/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="сыры">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">сыры</td>
+      <td class="c-prod">Сыр Маасдам, 200 г</td>
+      <td class="c-file"><code>kolbasa/syr_maasdam.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/syry/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="сыры">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">сыры</td>
+      <td class="c-prod">Сыр Российский 45%, 200 г</td>
+      <td class="c-file"><code>kolbasa/syr_ross.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/syry/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Батон нарезной, 400 г</td>
+      <td class="c-file"><code>kolbasa/baton.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/khleb_i_vypechka/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Лаваш тонкий, 2 шт</td>
+      <td class="c-file"><code>kolbasa/lavash.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/khleb_i_vypechka/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="хлеб">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">хлеб</td>
+      <td class="c-prod">Хлеб бородинский, 400 г</td>
+      <td class="c-file"><code>kolbasa/hleb.jpg</code></td>
+      <td class="c-link"><a class="lnk" href="https://shop.kolbasa.ru/catalog/khleb_i_vypechka/" target="_blank" rel="noopener">🔗 раздел</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="шашлык">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">шашлык</td>
+      <td class="c-prod">Окорок свиной без кости</td>
+      <td class="c-file"><code>kolbasa/okorok_bezkosti.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/okorok_svinoy_bez_kosti/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="шашлык">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">шашлык</td>
+      <td class="c-prod">Шашлык из свиного окорока</td>
+      <td class="c-file"><code>kolbasa/shashlyk_okorok.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/shashlyk_iz_svinoy_shei/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr><tr class="" data-shop="Мясницкий ряд" data-type="товар" data-cat="шашлык">
+      <td class="c-thumb"><span class="thumb ph">—</span></td>
+      <td class="c-type">товар</td>
+      <td class="c-cat">шашлык</td>
+      <td class="c-prod">Шея свиная</td>
+      <td class="c-file"><code>kolbasa/sheya_svin.jpg</code></td>
+      <td class="c-link"><a class="lnk exact" href="https://shop.kolbasa.ru/catalog/product/sheya_svinaya/" target="_blank" rel="noopener">🔗 карточка</a></td>
+    </tr></tbody></table>
+</main>
+<footer><div class="wrap">Ссылки ведут на сайты globus.ru и shop.kolbasa.ru. Фото товаров — собственность магазинов; используйте как референс. Открывайте в браузере на компьютере.</div></footer>
+<script>
+const filters=document.getElementById('filters');
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const f=b.dataset.f;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+document.querySelectorAll('tbody tr').forEach(tr=>{
+ let show=true;
+ if(f==='ГЛОБУС'||f==='Мясницкий ряд')show=tr.dataset.shop===f;
+ else if(f==='категория'||f==='товар')show=tr.dataset.type===f;
+ tr.style.display=show?'':'none';
+});
+document.querySelectorAll('h2,.cnt,table').forEach(el=>{});
+});
+</script>
+</body></html>

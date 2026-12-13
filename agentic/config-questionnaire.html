@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросник конфигурирования — открытые вопросы · У Нас Вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#7b2ff7; --brand-d:#5f1fd6; --brand-l:#f0e9fe; --pink:#ff5fa2;
+  --ink:#241a33; --soft:#6b5f7a; --rule:#e6def2; --paper:#f8f6fc; --card:#fff;
+  --ok:#0B6B57; --ok-l:#e6f5f0; --warn:#8a6810; --warn-l:#fbf4e3; --bad:#a4243b; --bad-l:#fbeaed;
+  --sidebar:#1e1430;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+@media(max-width:940px){.shell{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;inset:0 auto 0 0;width:252px;z-index:70;overflow-y:auto}}
+.side{background:var(--sidebar);color:#e9e3f5;padding:16px 0 40px;overflow-y:auto}
+.side .brand{padding:0 18px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.side .brand b{display:block;font-size:15px}
+.side .brand small{font-size:10.5px;opacity:.6}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 18px;color:#d8cfe9;text-decoration:none;font-size:13px;border:none;background:none;width:100%;text-align:left;cursor:pointer}
+.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side a.on{background:rgba(123,47,247,.3);color:#fff;box-shadow:inset 3px 0 0 var(--pink)}
+.side a .num{font-family:var(--mono);font-size:11px;opacity:.55;min-width:16px}
+.side a .st{margin-left:auto;font-size:10.5px;border-radius:9px;padding:1px 7px;background:rgba(255,255,255,.14)}
+.side a .st.full{background:#1d6b56;color:#d8f5ec}
+.side a .st.part{background:#6b5a1d;color:#f7ecc9}
+.side .link{opacity:.75;font-size:12.5px}
+
+.topbar{background:#fff;border-bottom:1px solid var(--rule);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40}
+.topbar h1{font-size:16.5px;margin:0;font-weight:800}
+.topbar .sub{font-size:12.5px;color:var(--soft)}
+.burger{display:none;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer}
+@media(max-width:940px){.burger{display:block}}
+.topbar .right{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ghost{border:1px solid var(--rule);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--brand);color:var(--brand-d)}
+.solid{border:none;background:var(--brand);color:#fff;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.solid:hover{background:var(--brand-d)}
+
+.progress{background:#fff;border-bottom:1px solid var(--rule);padding:10px 24px;display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--soft);position:sticky;top:53px;z-index:35;flex-wrap:wrap}
+.bar{flex:1;min-width:150px;max-width:380px;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--pink));width:0;transition:width .25s}
+.progress b{color:var(--ink)}
+.blockers{color:var(--bad);font-weight:600}
+
+main{padding:22px 24px 90px;max-width:940px}
+@media(max-width:600px){main{padding:16px 14px 90px}}
+.banner{background:var(--brand-l);border:1px solid #ddd0f8;border-radius:14px;padding:13px 17px;font-size:13px;margin-bottom:20px}
+.banner b{display:block;margin-bottom:3px}
+.banner a{color:var(--brand-d);font-weight:600}
+
+.sec-title{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.sec-lead{color:var(--soft);font-size:13.5px;margin:0 0 20px;max-width:72ch}
+.q{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.q.blocker{border-left:4px solid var(--pink)}
+.q.answered{border-color:#d5c9ef}
+.q-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}
+.q-head .qn{font-family:var(--mono);font-size:11.5px;color:var(--soft);padding-top:3px}
+.q-head h3{font-size:15px;font-weight:700;margin:0;flex:1}
+.badge{font-size:10.5px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.b-block{background:var(--bad-l);color:var(--bad)}
+.b-done{background:var(--ok-l);color:var(--ok)}
+.q .hint{font-size:12.5px;color:var(--soft);margin:0 0 12px;max-width:72ch}
+.q .hint b{color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink);text-align:left}
+.opt:hover{border-color:var(--brand)}
+.opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+textarea,input[type=text]{width:100%;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:13.5px;outline:none;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--brand)}
+.navbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:760px){.sum-grid{grid-template-columns:1fr}}
+.sum-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:13px 15px}
+.sum-card .l{font-size:11.5px;color:var(--soft)}
+.sum-card .v{font-size:20px;font-weight:800;margin-top:2px}
+.result{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.result h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.k{color:var(--soft);width:44%}
+.tbl td.v{font-weight:600}
+.tbl td.v.miss{color:var(--bad);font-weight:500}
+.tbl tr.grp td{background:#faf8fe;font-weight:700}
+pre{background:#1e1430;color:#e9e3f5;border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:12px;overflow:auto;max-height:320px}
+.warn-box{background:var(--warn-l);border:1px solid #eddcae;border-radius:12px;padding:13px 16px;font-size:13px;margin-bottom:16px}
+.warn-box b{display:block;margin-bottom:4px}
+.ok-box{background:var(--ok-l);border:1px solid #c6e6db;border-radius:12px;padding:13px 16px;font-size:13px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:22px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .2s;z-index:90}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="brand"><b>Открытые вопросы</b><small>конфигурирование проекта · У Нас Вкус</small></div>
+    <div id="nav"></div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:8px">
+      <a class="link" href="decisions-appendix.html"><span class="num">А</span>Принятые решения</a>
+      <a class="link" href="config-complexity.html"><span class="num">Б</span>Сложность конфигурации</a>
+      <a class="link" href="plan-work-testing.html"><span class="num">В</span>План работ и тестирования</a>
+      <a class="link" href="axes-detail.html"><span class="num">Г</span>Оси подробно</a>
+      <a class="link" href="estimate-calculator.html"><span class="num">Д</span>Минимум и расширения</a>
+      <a class="link" href="index.html"><span class="num">→</span>Витрина</a>
+      <a class="link" href="cabinet-orders.html"><span class="num">→</span>Кабинет</a>
+    </div>
+  </nav>
+
+  <div>
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Разделы">☰</button>
+      <div>
+        <h1 id="topTitle">Конфигурирование</h1>
+        <div class="sub">Только то, что ещё не решено — 28 вопросов</div>
+      </div>
+      <div class="right">
+        <button class="ghost" id="importBtn">Загрузить ответы</button>
+        <button class="ghost" id="jsonBtn">Скачать JSON</button>
+        <button class="solid" id="briefBtn">Скачать бриф</button>
+      </div>
+    </div>
+
+    <div class="progress">
+      <span>Отвечено <b id="pCount">0 / 0</b></span>
+      <div class="bar"><i id="pBar"></i></div>
+      <span class="blockers" id="pBlock"></span>
+    </div>
+
+    <main id="main"></main>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept="application/json" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   РЕШЁННОЕ — 37 позиций, зафиксированы в приложении А.
+   Здесь не спрашиваются, но входят в итоговый конфиг и бриф.
+   ========================================================================= */
+const DECIDED={
+ passport:{brand:'У Нас Вкус', domain:'lucklyrics.ru/vkus', skucount:'30–100'},
+ vitrina:{blocks:['Каталог с фильтрами и поиском','Карточка товара card.html?id=','Наборы (бандлы)','Сценарии использования','Блок «честно про объём»','Отзывы на карточке','Промокод первого заказа'],
+          discount:['Ступенчатая скидка за количество','Промокоды','Наборы по фиксированной цене'], lang:['Русский'], mobile:'Mobile-first'},
+ data:{fields:['Название, цена, остаток','Категория и подкатегория','Фото','Видео текстуры','Состав, БЖУ, срок годности','Вес и объём','Ozon SKU','Ключевые слова и use-кейсы']},
+ cabinet:{modules:['Товары','Склад / FBS','Цены и скидки','Заказы','Отзывы','Аналитика','Панель AI-агентов'],
+          auth:'JWT логин+пароль (модуль написан и проверен)', roles:['Владелец','Оператор заказов'], exports:['CSV заказов','Отчёт по отзывам']},
+ ozon:{scheme:'Оба режима, переключатель в настройках',
+       sync:['Цены','Остатки','Заказы FBS','Отзывы','Ответы на отзывы','Чаты с покупателями'],
+       freq:'Реальное время', excluded:['Нет таких категорий в каталоге'],
+       moderation:['Запрет ссылок','Запрет контактов','Запрет мотивации за отзыв','Запрет увода трафика','Запрет обещаний компенсаций','Вариативность формулировок'],
+       mp2:['Только Ozon в первой волне']},
+ agents:{set:['Агент покупателя на витрине','Агент-ответчик на отзывы Ozon','Агент-аналитик кабинета'],
+         model:'Claude (Anthropic API)',
+         guard:['Не выдумывает товары вне каталога','Не обещает сроки доставки','Передаёт человеку при жалобе','Логирует все диалоги'],
+         registry:'Ведём с первой версии'},
+ channels:{set:['Ozon','Витрина сайта','Telegram-бот','Instagram'], bot:'Клон бота Масса Мадре с новым каталогом'},
+ money:{provider:'ЮKassa', methods:['Банковская карта','СБП'], system:'Заложить адаптер сразу, включить позже', settlement:['Решим при подключении']},
+ content:{fixes:['Объяснение объёма банки','Видео текстуры','Инфографика use-кейсов','Наборы'], seo:['Оптимизация карточек Ozon','Семантика по use-кейсам']},
+ legal:{docs:['Публичная оферта','Политика ПДн (152-ФЗ)','Согласие на cookie','Условия доставки и возврата','Реквизиты продавца']},
+ tech:{host:'Render', env:'Прод + тест',
+       monitor:['Health-check','Алерты о падении интеграции с Ozon','Ежедневный бэкап','Журнал ответов агентов'],
+       wl:'Да, проект = экземпляр платформы'},
+ accept:{tests:['Автотесты логики','Браузерный чек-лист, мобайл','Живой прогон на реальном API','Сквозной прогон оператором'],
+         kpi:['Импорт каталога за 30 минут','Заказ с Ozon в кабинете за 1 минуту','Расхождение остатков = 0']}
+};
+
+/* =========================================================================
+   ОТКРЫТЫЕ ВОПРОСЫ — 28. blocker: без ответа нельзя начинать разработку.
+   ========================================================================= */
+const SPEC=[
+{id:'passport', title:'Паспорт проекта', lead:'Форма продавца, сроки и исполнитель. Решено: бренд, адрес витрины, объём каталога.',
+ qs:[
+ {id:'legal', t:'Форма продавца', type:'single', o:['ООО','ИП','Самозанятый','Уточнить'], blocker:true,
+  hint:'Определяет схему оплаты, фискализацию, договор с Ozon и доступ к ЮKassa. У самозанятого нет доступа к части инструментов площадки.'},
+ {id:'deadline', t:'Целевой срок запуска первой версии', type:'single', o:['3 недели','6 недель','3 месяца','6 месяцев (полный roadmap)'], blocker:true,
+  hint:'При 3 неделях реалистична витрина с каталогом и корзиной без интеграции с Ozon.'},
+ {id:'budget', t:'Бюджет проекта', type:'single', o:['до 150 тыс ₽','150–350 тыс ₽','350–700 тыс ₽','свыше 700 тыс ₽','определяется по ТЗ']},
+ {id:'team', t:'Кто разрабатывает', type:'single', o:['Своими силами (Claude Code)','Подрядчик по ТЗ','Смешанно: ядро своё, интеграции подрядчику'], blocker:true,
+  hint:'От этого зависит уровень детализации ТЗ: подрядчику нужны API-контракты и критерии приёмки, себе — план работ.'}
+ ]},
+
+{id:'vitrina', title:'Витрина', lead:'Решено: состав блоков, скидки, язык, mobile-first. Открыт один вопрос.',
+ qs:[
+ {id:'cartsync', t:'Синхронизация корзины сайт ↔ Telegram-бот', type:'single',
+  o:['Да, по номеру телефона (как в Масса Мадре)','Нет, корзины независимы','Позже, во второй волне'],
+  hint:'В Масса Мадре реализовано через публичный HTTP API бота и хранение черновика заказа. Перенос дешевле, чем разработка с нуля, но требует, чтобы бот и витрина смотрели в один источник заказов.'}
+ ]},
+
+{id:'data', title:'Каталог и источник данных', lead:'Главное архитектурное правило: цена и остаток меняются в одном месте и расходятся по всем каналам. Здесь выбирается это место.',
+ qs:[
+ {id:'source', t:'Источник истины по товарам', type:'single',
+  o:['Google Sheets + Apps Script (как Масса Мадре)','PostgreSQL/Supabase + API платформы','Кабинет Ozon как источник, остальное — зеркало','Сначала Sheets, потом миграция в БД'], blocker:true,
+  hint:'<b>Самый дорогой вопрос списка.</b> Sheets — быстрый старт и понятное редактирование владельцем, но слабая транзакционность: при резерве остатков между каналами возможны гонки. БД — надёжно и сразу под платформу, но нужен интерфейс редактирования.'},
+ {id:'owner', t:'Кто ведёт карточки в рабочем режиме', type:'single', o:['Владелец бизнеса','Контент-менеджер','AI-агент готовит, человек утверждает','Подрядчик'], blocker:true,
+  hint:'Определяет требования к интерфейсу: владелец бизнеса и контент-менеджер — разные уровни допустимой сложности.'},
+ {id:'media', t:'Где хранятся фото и видео', type:'single', o:['В репозитории проекта','Внешнее хранилище (S3/облако)','Ссылки на медиа Ozon','Уточнить'],
+  hint:'Видео текстуры — обязательный элемент по итогам анализа отзывов, а видео в репозитории быстро упирается в лимиты.'}
+ ]},
+
+{id:'ozon', title:'Интеграция с Ozon', lead:'Решено: оба режима, состав синхронизации, частота, шесть правил модерации. Открыты два вопроса, оба блокирующие.',
+ qs:[
+ {id:'reserve', t:'Резерв остатка между каналами', type:'single',
+  o:['Общий пул: продажа в любом канале сразу списывает остаток','Раздельные пулы по каналам','Буфер: на Ozon отдаём остаток минус страховой запас'], blocker:true,
+  hint:'Без решения одна банка продаётся дважды — на витрине и на Ozon. Общий пул честнее, но требует мгновенной синхронизации; буфер проще и надёжнее, но часть товара простаивает.'},
+ {id:'keys', t:'Когда предоставляются Client-Id и Api-Key Ozon', type:'single', o:['До старта разработки','На этапе тестирования','Нужен отдельный тестовый аккаунт'], blocker:true,
+  hint:'Интеграцию нельзя проверить без боевого ключа: песочницы у Ozon Seller API в привычном виде нет. Позднее получение ключа сдвигает приёмку целиком.'}
+ ]},
+
+{id:'agents', title:'AI-агенты', lead:'Решено: состав из трёх агентов, модель, ограничители, реестр. Открыты границы автономии, голос и оплата.',
+ qs:[
+ {id:'autonomy', t:'Автономия агента-ответчика на отзывы', type:'single',
+  o:['Полная: публикует ответ сам','Модерация: человек подтверждает каждый ответ','Смешанная: 4–5★ сам, 1–3★ через человека'], blocker:true,
+  hint:'Смешанный режим обычно оптимален: негатив требует человека, позитив закрывается автоматически. Полная автономия при 2 000+ отзывов экономит время, но повышает риск претензии площадки.'},
+ {id:'tone', t:'Тон голоса агентов', type:'single', o:['Дружелюбный и простой','Нейтрально-деловой','Экспертный, с деталями продукта'], blocker:true,
+  hint:'Это часть промпта и часть бренда. Для ответов на негатив про объём банки тон определяет, воспримут ли объяснение как заботу или как отговорку.'},
+ {id:'tokens', t:'Кто оплачивает работу моделей', type:'single', o:['Продавец','Платформа в рамках подписки','Пополам по каналам'],
+  hint:'Для white-label это будущая статья тарифа: при 2 000 отзывов и активном агенте витрины расход становится заметным.'}
+ ]},
+
+{id:'channels', title:'Каналы продаж', lead:'Решено: состав первой волны и бот. Открыто направление трафика — это развилка экономики.',
+ qs:[
+ {id:'traffic', t:'Куда ведут внешние каналы', type:'single',
+  o:['На Ozon (усиление позиций карточек)','На витрину и бот (продажа без комиссии)','Смешанно: прогрев в соцсетях, продажа на витрине'], blocker:true,
+  hint:'Трафик на Ozon улучшает ранжирование карточек, но платит комиссию площадке. Трафик на витрину сохраняет маржу, но не разгоняет позиции. Решение определяет, что показывать в Reels и куда ведёт taplink.'},
+ {id:'reels', t:'Reels-воронка', type:'single', o:['Да, по отработанной схеме (референс → видео → озвучка → монтаж)','Да, но своими силами без пайплайна','Нет'],
+  hint:'Сублимат визуально выигрышен: хруст, разлом, текстура. ASMR-формат отмечен в анализе как высокий вирусный потенциал.'}
+ ]},
+
+{id:'money', title:'Платежи и расчёты', lead:'Решено: ЮKassa, способы оплаты, адаптер под Систему. Открыты фискализация и возвраты.',
+ qs:[
+ {id:'fiscal', t:'Чеки и фискализация', type:'single', o:['Через ЮKassa (54-ФЗ автоматически)','Своя касса / ОФД','Самозанятый — чек в «Мой налог»','Уточнить'], blocker:true,
+  hint:'Связан с формой продавца. Без ответа нельзя открывать приём платежей на витрине.'},
+ {id:'refund', t:'Возвраты и отмены', type:'single', o:['Автоматический возврат через провайдера','Ручное решение оператора','По правилам Ozon для его заказов, вручную для прямых'], blocker:true,
+  hint:'Возвраты — обязательная часть платёжного адаптера. Если их не спроектировать сразу, абстракция окажется дырявой и присоединение к Системе потребует переделки.'}
+ ]},
+
+{id:'logistics', title:'Склад, логистика, производство', lead:'Раздел целиком открыт. Нужен для режима FBS, резерва остатков и расчёта себестоимости доставки.',
+ qs:[
+ {id:'stock', t:'Где физически лежит товар', type:'multi', o:['Свой склад','Склад Ozon (FBO)','Фулфилмент-оператор','Производство под заказ'], blocker:true,
+  hint:'Прямо влияет на предыдущий вопрос о резерве: у товара на складе Ozon остаток нам не подконтролен.'},
+ {id:'delivery', t:'Доставка прямых заказов', type:'multi', o:['СДЭК','Boxberry','Яндекс Доставка','Почта России','Курьер по городу','Самовывоз'], blocker:true,
+  hint:'Каждый оператор — отдельная интеграция или ручная обработка. На старте достаточно одного плюс самовывоз.'},
+ {id:'zones', t:'География прямых продаж', type:'single', o:['Один город','Регион','Вся Россия','Россия + экспорт'],
+  hint:'Сублимат лёгкий и не портится — география ограничена только стоимостью доставки.'},
+ {id:'shelf', t:'Учёт сроков годности и партий', type:'single', o:['Нужен','Не нужен','Позже'],
+  hint:'Срок хранения 12 месяцев. Партионный учёт влияет на списание остатков и на ответы покупателям о свежести.'}
+ ]},
+
+{id:'content', title:'Контент и отзывы', lead:'Решено: что из анализа зашивается в карточки, и SEO. Открыта программа фото-отзывов.',
+ qs:[
+ {id:'photorev', t:'Программа стимуляции фото-отзывов', type:'single', o:['Вкладыш со скидкой на следующий заказ','Оплата за отзыв через инструменты Ozon','Оба варианта','Не запускаем'],
+  hint:'Сейчас фото только в 4,4% отзывов — это ключевой конверсионный актив на площадке. <b>Важно:</b> мотивация за отзыв запрещена в ответах агента на площадке; вкладыш в упаковке — допустимый канал, формулировку согласовать.'}
+ ]},
+
+{id:'legal', title:'Юридический слой', lead:'Решено: состав документов на витрине. Открыто хранение данных и маркировка.',
+ qs:[
+ {id:'pdn', t:'Где хранятся персональные данные покупателей', type:'single', o:['На серверах в РФ','Уточнить у хостинга','Не собираем ПДн'], blocker:true,
+  hint:'152-ФЗ требует первичной обработки данных россиян на территории РФ. Вопрос напрямую связан с выбором площадки размещения.'},
+ {id:'marking', t:'Маркировка и обязательные сведения о продукции', type:'single', o:['Требуется (пищевая продукция)','Не требуется','Уточнить'],
+  hint:'Состав, БЖУ, срок годности и условия хранения обязательны на карточке пищевой продукции.'}
+ ]},
+
+{id:'tech', title:'Техническая часть', lead:'Решено: Render, окружения, мониторинг, white-label. Открыт вопрос о передаче кода.',
+ qs:[
+ {id:'repo', t:'Репозиторий и передача кода', type:'single', o:['Свой GitHub, полный доступ','Репозиторий подрядчика с передачей при сдаче','Уточнить'],
+  hint:'Для white-label-платформы код — актив продукта, а не результат разовой работы. Права на исходники стоит зафиксировать в договоре.'}
+ ]},
+
+{id:'accept', title:'Приёмка и этапы', lead:'Решено: уровни проверки и метрики приёмки. Открыты этапность и риски.',
+ qs:[
+ {id:'phases', t:'Разбивка на этапы', type:'single',
+  o:['4 фазы по 24 недели (по roadmap)','2 этапа: витрина+кабинет, затем Ozon+агенты','Один этап целиком'], blocker:true,
+  hint:'Определяет график платежей и точки Go/No-Go. Один этап целиком повышает риск для обеих сторон.'},
+ {id:'risk', t:'Главные риски проекта, как вы их видите', type:'long', ph:'Например: блокировка автоответов Ozon, задержка ключей API, срыв поставки сырья…'},
+ {id:'extra', t:'Что ещё должно войти в ТЗ', type:'long', ph:'Свободное поле — всё, что не попало в вопросы выше'}
+ ]}
+];
+
+/* ---------- состояние ---------- */
+const A={};
+let cur=0;
+const $=id=>document.getElementById(id);
+const key=(s,q)=>s.id+'.'+q.id;
+const isAnswered=v=>Array.isArray(v)?v.length>0:(v!==undefined&&String(v).trim()!=='');
+const allQs=()=>SPEC.flatMap(s=>s.qs.map(q=>({s,q})));
+const secStats=s=>({total:s.qs.length, done:s.qs.filter(q=>isAnswered(A[key(s,q)])).length});
+const blockersLeft=()=>allQs().filter(({s,q})=>q.blocker&&!isAnswered(A[key(s,q)]));
+
+function renderNav(){
+  $('nav').innerHTML=SPEC.map((s,i)=>{
+    const st=secStats(s), cls=st.done===st.total?'full':st.done?'part':'';
+    return `<a class="${i===cur?'on':''}" data-sec="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span>${s.title}<span class="st ${cls}">${st.done}/${st.total}</span></a>`;
+  }).join('')+`<a class="${cur===SPEC.length?'on':''}" data-sec="${SPEC.length}"><span class="num">→</span>Итог и выгрузка</a>`;
+}
+function renderProgress(){
+  const qs=allQs(), done=qs.filter(({s,q})=>isAnswered(A[key(s,q)])).length;
+  $('pCount').textContent=done+' / '+qs.length;
+  $('pBar').style.width=Math.round(done/qs.length*100)+'%';
+  const bl=blockersLeft().length;
+  $('pBlock').textContent=bl?('блокирующих без ответа: '+bl):'блокирующие вопросы закрыты';
+}
+function qBody(s,q){
+  const k=key(s,q), v=A[k];
+  if(q.type==='text') return `<input type="text" data-in="${k}" value="${v?String(v).replace(/"/g,'&quot;'):''}" placeholder="${q.ph||''}">`;
+  if(q.type==='long') return `<textarea data-in="${k}" placeholder="${q.ph||''}">${v||''}</textarea>`;
+  return `<div class="opts">`+q.o.map(o=>{
+    const on=q.type==='multi'?(Array.isArray(v)&&v.includes(o)):v===o;
+    return `<button class="opt" data-opt="${k}" data-val="${o.replace(/"/g,'&quot;')}" aria-pressed="${on}">${o}</button>`;
+  }).join('')+`</div>`;
+}
+function renderSection(){
+  if(cur===SPEC.length) return renderResult();
+  const s=SPEC[cur];
+  $('topTitle').textContent=s.title;
+  $('main').innerHTML=`
+    ${cur===0?`<div class="banner"><b>37 вопросов уже закрыты</b>Принятые решения и их обоснование вынесены в <a href="decisions-appendix.html">приложение А к ТЗ</a>. Здесь остались только открытые — их 28, из них ${blockersLeft().length} блокируют старт разработки.</div>`:''}
+    <h2 class="sec-title">${s.title}</h2>
+    <p class="sec-lead">${s.lead}</p>
+    ${s.qs.map((q,i)=>{
+      const k=key(s,q), ans=isAnswered(A[k]);
+      return `<div class="q ${q.blocker?'blocker':''} ${ans?'answered':''}">
+        <div class="q-head">
+          <span class="qn">${String(cur+1).padStart(2,'0')}.${i+1}</span>
+          <h3>${q.t}</h3>
+          ${q.blocker?`<span class="badge ${ans?'b-done':'b-block'}">${ans?'закрыт':'блокирующий'}</span>`:''}
+        </div>
+        ${q.hint?`<p class="hint">${q.hint}</p>`:''}
+        ${qBody(s,q)}
+      </div>`;
+    }).join('')}
+    <div class="navbtns">
+      ${cur>0?`<button class="ghost" data-go="${cur-1}">← ${SPEC[cur-1].title}</button>`:''}
+      <button class="solid" data-go="${cur+1}">${cur+1<SPEC.length?'Далее: '+SPEC[cur+1].title:'К итогу'} →</button>
+    </div>`;
+}
+function renderResult(){
+  $('topTitle').textContent='Итог и выгрузка';
+  const qs=allQs(), done=qs.filter(({s,q})=>isAnswered(A[key(s,q)])).length, bl=blockersLeft();
+  $('main').innerHTML=`
+    <h2 class="sec-title">Конфигурация проекта</h2>
+    <p class="sec-lead">Выгрузка объединяет решённое (приложение А) и ответы из этого вопросника — на выходе полный конфиг проекта, а не только открытая часть.</p>
+    <div class="sum-grid">
+      <div class="sum-card"><div class="l">Отвечено здесь</div><div class="v">${done} / ${qs.length}</div></div>
+      <div class="sum-card"><div class="l">Блокирующих открыто</div><div class="v" style="color:${bl.length?'var(--bad)':'var(--ok)'}">${bl.length}</div></div>
+      <div class="sum-card"><div class="l">Всего в конфиге</div><div class="v">${37+done} / 65</div></div>
+    </div>
+    ${bl.length?`<div class="warn-box"><b>Блокирующие вопросы без ответа (${bl.length})</b>${bl.map(({s,q})=>`${s.title}: ${q.t}`).join('<br>')}</div>`
+      :`<div class="ok-box"><b>Все блокирующие вопросы закрыты.</b> Конфигурации достаточно, чтобы начать разработку и зафиксировать объём работ в договоре.</div>`}
+    <div class="result">
+      <h3>Ответы этого вопросника</h3>
+      <table class="tbl"><tbody>
+      ${SPEC.map(s=>`<tr class="grp"><td colspan="2">${s.title}</td></tr>`+
+        s.qs.map(q=>{ const v=A[key(s,q)];
+          return `<tr><td class="k">${q.t}</td><td class="v ${isAnswered(v)?'':'miss'}">${isAnswered(v)?(Array.isArray(v)?v.join(' · '):v):'не отвечено'}</td></tr>`;
+        }).join('')).join('')}
+      </tbody></table>
+    </div>
+    <div class="result">
+      <h3>Полный конфиг (решённое + ответы)</h3>
+      <pre id="jsonOut">${JSON.stringify(buildConfig(),null,2).replace(/</g,'&lt;')}</pre>
+      <div class="navbtns"><button class="ghost" id="copyJson">Скопировать JSON</button><button class="ghost" id="jsonBtn2">Скачать JSON</button><button class="solid" id="briefBtn2">Скачать бриф</button></div>
+    </div>`;
+}
+
+/* ---------- выгрузки ---------- */
+function buildConfig(){
+  const c={project:'unasvkus', generated:new Date().toISOString().slice(0,10), decided:DECIDED, answers:{}};
+  SPEC.forEach(s=>{ const o={}; s.qs.forEach(q=>{ const v=A[key(s,q)]; if(isAnswered(v)) o[q.id]=v; }); if(Object.keys(o).length) c.answers[s.id]=o; });
+  c.open_blockers=blockersLeft().map(({s,q})=>s.id+'.'+q.id);
+  return c;
+}
+function buildBrief(){
+  const L=[];
+  L.push('# Конфигурация проекта «У Нас Вкус»');
+  L.push('');
+  L.push('Дата: '+new Date().toLocaleDateString('ru-RU')+'. Решено ранее: 37 позиций (приложение А). Отвечено здесь: '+
+    allQs().filter(({s,q})=>isAnswered(A[key(s,q)])).length+' из '+allQs().length+'.');
+  L.push('');
+  L.push('## Часть 1. Принятые решения (приложение А)');
+  L.push('');
+  Object.entries(DECIDED).forEach(([sec,obj])=>{
+    L.push('### '+sec);
+    Object.entries(obj).forEach(([k,v])=>L.push('- **'+k+':** '+(Array.isArray(v)?v.join('; '):v)));
+    L.push('');
+  });
+  L.push('## Часть 2. Ответы на открытые вопросы');
+  L.push('');
+  SPEC.forEach((s,i)=>{
+    L.push('### '+(i+1)+'. '+s.title);
+    s.qs.forEach(q=>{ const v=A[key(s,q)];
+      L.push('- **'+q.t+':** '+(isAnswered(v)?(Array.isArray(v)?v.join('; '):v):'_не отвечено_')); });
+    L.push('');
+  });
+  const bl=blockersLeft();
+  if(bl.length){ L.push('## Блокирующие вопросы без ответа'); L.push(''); bl.forEach(({s,q})=>L.push('- '+s.title+' — '+q.t)); L.push(''); }
+  return L.join('\n');
+}
+function download(name,text,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:type||'text/plain;charset=utf-8'}));
+  a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2000); }
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a[data-sec]'); if(!b) return;
+  if(b.dataset.opt){
+    const k=b.dataset.opt, val=b.dataset.val, [sid,qid]=k.split('.');
+    const q=SPEC.find(s=>s.id===sid).qs.find(x=>x.id===qid);
+    if(q.type==='multi'){
+      const arr=Array.isArray(A[k])?A[k].slice():[];
+      const i=arr.indexOf(val); if(i>=0) arr.splice(i,1); else arr.push(val);
+      A[k]=arr;
+    } else { A[k]=(A[k]===val)?undefined:val; }
+    renderSection(); renderNav(); renderProgress(); return;
+  }
+  if(b.dataset.sec!==undefined){ cur=+b.dataset.sec; renderNav(); renderSection(); $('side').classList.remove('open'); return; }
+  if(b.dataset.go!==undefined){ cur=+b.dataset.go; renderNav(); renderSection(); return; }
+  switch(b.id){
+    case 'burger': $('side').classList.toggle('open'); break;
+    case 'jsonBtn': case 'jsonBtn2': download('unasvkus-config.json',JSON.stringify(buildConfig(),null,2),'application/json'); toast('Конфиг сохранён'); break;
+    case 'briefBtn': case 'briefBtn2': download('unasvkus-config-brief.md',buildBrief()); toast('Бриф сохранён'); break;
+    case 'copyJson': navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(buildConfig(),null,2)).then(()=>toast('Скопировано')); break;
+    case 'importBtn': $('fileIn').click(); break;
+  }
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.in){ A[el.dataset.in]=el.value; renderNav(); renderProgress(); }
+});
+$('fileIn').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    const c=JSON.parse(r.result);
+    Object.keys(A).forEach(k=>delete A[k]);
+    Object.entries(c.answers||{}).forEach(([sid,obj])=>Object.entries(obj).forEach(([qid,v])=>{A[sid+'.'+qid]=v;}));
+    renderNav(); renderSection(); renderProgress(); toast('Ответы загружены');
+  }catch(err){ toast('Не удалось прочитать файл'); } };
+  r.readAsText(f);
+});
+
+renderNav(); renderSection(); renderProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Service — спецификация модуля · ПТК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12171D;
+  --ink-2:#39424E;
+  --ink-3:#6B7480;
+  --paper:#F6F7F4;
+  --paper-2:#FFFFFF;
+  --line:#DFE2DB;
+  --norm:#2A4C8F;        /* нормативный акцент — статьи Правил */
+  --sys:#1F8A5B;         /* 🟢 каталог Системы */
+  --mkt:#8A8F98;         /* ⚪ каталог рынка */
+  --warn:#B4711A;
+  --stop:#A62B2B;
+  --r:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+code,kbd,.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ── шапка ───────────────────────────────────────────── */
+header.top{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.top-in{max-width:1120px;margin:0 auto;padding:28px 24px 22px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+h1{font-family:'IBM Plex Serif',Georgia,serif;font-size:clamp(28px,4.2vw,42px);line-height:1.1;margin:10px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--ink-2);max-width:70ch;margin:0}
+.banner{
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  margin-top:18px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--norm);
+  background:var(--paper);font-size:13.5px;color:var(--ink-2);border-radius:var(--r)
+}
+.banner b{color:var(--norm)}
+.banner a{color:var(--norm)}
+
+/* ── навигация-фильтр ────────────────────────────────── */
+.controls{position:sticky;top:0;z-index:30;background:rgba(246,247,244,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin-bottom:34px}
+.controls-in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls .lbl{font-size:12px;color:var(--ink-3);margin-right:4px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+button.pill{
+  font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--paper-2);
+  color:var(--ink-2);border-radius:99px;cursor:pointer;transition:.14s
+}
+button.pill:hover{border-color:var(--ink-3)}
+button.pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pill:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--norm);outline-offset:2px}
+
+/* ── секции ──────────────────────────────────────────── */
+section{margin:0 0 46px;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:20px}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.06em}
+h2{font-family:'IBM Plex Serif',Georgia,serif;font-size:24px;margin:0;letter-spacing:-.01em;font-weight:700}
+h3{font-size:16px;margin:26px 0 8px;letter-spacing:-.005em}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:78ch}
+li{margin:4px 0}
+.art{display:inline-block;font-size:11.5px;font-weight:600;color:var(--norm);border:1px solid rgba(42,76,143,.32);
+  background:rgba(42,76,143,.06);border-radius:2px;padding:1px 6px;white-space:nowrap}
+.muted{color:var(--ink-3)}
+
+/* ── карточки/сетки ──────────────────────────────────── */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:14.5px}
+.card p{font-size:14px;margin:0 0 6px;color:var(--ink-2)}
+.in-out{border-left:3px solid var(--sys)}
+.out-out{border-left:3px solid var(--stop)}
+
+/* ── таблицы ─────────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  padding:9px 12px;border-bottom:1px solid var(--line);font-weight:600;background:var(--paper)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:'IBM Plex Mono',monospace;font-size:12.6px}
+.tbl-scroll{overflow-x:auto}
+
+/* ── эндпоинты ───────────────────────────────────────── */
+details.ep{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);margin:0 0 8px}
+details.ep[open]{border-color:var(--ink-3)}
+summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+.verb{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 7px;border-radius:2px;color:#fff}
+.v-get{background:#2F6F4F}.v-post{background:#2A4C8F}.v-del{background:#A62B2B}
+.path{font-family:'IBM Plex Mono',monospace;font-size:13px}
+.ep-note{color:var(--ink-3);font-size:12.5px;margin-left:auto}
+.ep-body{padding:0 14px 14px;border-top:1px solid var(--line)}
+pre{margin:10px 0 0;background:#12171D;color:#E8EAE6;padding:12px 14px;border-radius:var(--r);
+  overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:12.4px;line-height:1.55}
+pre .k{color:#8FC8A9}.copy{float:right;font:inherit;font-size:11.5px;padding:3px 9px;border:1px solid var(--line);
+  background:var(--paper);border-radius:99px;cursor:pointer;color:var(--ink-2)}
+
+/* ── схема границ ────────────────────────────────────── */
+.arch{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto}
+.arch svg{display:block;min-width:660px;width:100%;height:auto}
+
+/* ── калькулятор выдачи ──────────────────────────────── */
+.rank{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.sliders{display:grid;grid-template-columns:150px 1fr 54px;gap:9px 14px;align-items:center;font-size:13.5px}
+.sliders label{color:var(--ink-2)}
+input[type=range]{width:100%;accent-color:var(--norm)}
+.val{font-family:'IBM Plex Mono',monospace;font-size:12.6px;text-align:right;color:var(--ink-2)}
+.norm-msg{margin-top:12px;padding:9px 12px;border-radius:var(--r);font-size:13px;border:1px solid transparent}
+.norm-ok{background:rgba(31,138,91,.08);border-color:rgba(31,138,91,.3);color:#175F41}
+.norm-bad{background:rgba(166,43,43,.07);border-color:rgba(166,43,43,.32);color:var(--stop)}
+.results{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:26px 1fr 78px 64px;gap:10px;align-items:center;
+  padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);
+  transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.row .dot{font-size:13px}
+.row .nm{font-size:13.8px}
+.row .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--norm)}
+.row .sc{font-family:'IBM Plex Mono',monospace;font-size:12.4px;text-align:right;color:var(--ink-2)}
+.row.sys{border-left:3px solid var(--sys)}
+.row.mkt{border-left:3px solid var(--mkt)}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--ink-3);margin-top:10px;flex-wrap:wrap}
+
+/* ── прочее ──────────────────────────────────────────── */
+.callout{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--paper-2);
+  padding:12px 15px;border-radius:var(--r);margin:14px 0;font-size:14px}
+.callout b{color:var(--warn)}
+.seq{counter-reset:s;list-style:none;padding:0;max-width:80ch}
+.seq li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+.seq li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-3);font-weight:600;
+  border:1px solid var(--line);border-radius:2px;padding:1px 5px;background:var(--paper-2)}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:13px;color:var(--ink-3)}
+@media (max-width:760px){
+  .g2,.g3{grid-template-columns:1fr}
+  .sliders{grid-template-columns:110px 1fr 46px}
+  .row{grid-template-columns:22px 1fr 58px 54px}
+  .ep-note{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="eyebrow">ПТК · технический слой пула документов Системы</div>
+    <h1>Agent Service — спецификация модуля</h1>
+    <p class="sub">Отдельный сервис агентного слоя: реестр агентов, мандаты, журнал согласий, агентная выдача из двух каталогов, учёт потребления. Решение от 18.08.2026 — Вариант&nbsp;3: агент селлера и Агент Системы работают одновременно и не конкурируют.</p>
+    <div class="banner">
+      <span><b>Синхронизировано с Правилами ред. 3</b> · статьи 14–21</span>
+      <span>Схема БД: <code>05_agent_layer.sql</code></span>
+      <span>Смежные документы: архитектура агентного слоя, Правила ред.&nbsp;3, бриф норм агентного канала</span>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Фильтр разделов">
+  <div class="controls-in">
+    <span class="lbl">Показать для</span>
+    <button class="pill" data-role="all" aria-pressed="true">всего документа</button>
+    <button class="pill" data-role="arch" aria-pressed="false">архитектора</button>
+    <button class="pill" data-role="dev" aria-pressed="false">разработчика</button>
+    <button class="pill" data-role="norm" aria-pressed="false">нормотворца</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════════ 01 ══════════ -->
+<section id="why" data-roles="arch norm">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Зачем отдельный сервис</h2></div>
+  <p>Агентный слой можно было пристроить внутрь Marketplace Service — тот уже умеет каталог, SKU и заказы. Он вынесен отдельно по четырём причинам, и все четыре нормативные, а не технические.</p>
+  <div class="grid g2">
+    <div class="card"><h4>Кто советует ≠ кто продаёт</h4><p>Агент Системы обязан рекомендовать лучшее для покупателя, даже если пекарня вне Системы. Если код выдачи живёт внутри сервиса, который считает GMV Системы, нейтральность становится вопросом доверия к разработчику, а не свойством архитектуры.</p><span class="art">ст. 19</span></div>
+    <div class="card"><h4>Допуск ≠ выдача</h4><p>Правила требуют разделить полномочия: кто пускает агента в реестр, тот не настраивает ранжирование. Разные контуры проще держать раздельными, когда у них разные сервисы, роли БД и ключи.</p><span class="art">ст. 16</span></div>
+    <div class="card"><h4>Разная физика нагрузки</h4><p>Витрина отдаёт кэшируемые страницы за миллисекунды, агент держит диалог с LLM по несколько секунд и стоит денег за токен. Общий процесс означал бы общий таймаут, общий пул соединений и общий фактор отказа.</p><span class="muted">нефункц. требования, §10</span></div>
+    <div class="card"><h4>Отдельный контур секретов</h4><p>Ключ модели, журнал согласий и персональные данные касаний не должны быть доступны процессу, который обслуживает публичную витрину по анонимному ключу.</p><span class="art">ст. 15</span> <span class="art">ст. 18</span></div>
+  </div>
+  <div class="callout"><b>Следствие для команды.</b> Marketplace Service остаётся источником правды о товарах и заказах. Agent Service ничего не хранит про товар — он спрашивает и объясняет. Любая попытка завести в Agent Service «свою» копию цен или остатков — сигнал, что граница поехала.</div>
+</section>
+
+<!-- ══════════ 02 ══════════ -->
+<section id="bounds" data-roles="arch dev">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Границы модуля</h2></div>
+  <div class="grid g2">
+    <div class="card in-out">
+      <h4>Входит в Agent Service</h4>
+      <ul>
+        <li>Реестр агентов и поверхностей, допуск и отзыв <span class="art">ст.16–17</span></li>
+        <li>Выпуск, проверка и отзыв мандатов <span class="art">ст.15</span></li>
+        <li>Журнал согласий и след для споров <span class="art">ст.15, 21</span></li>
+        <li>Диалог с моделью, подбор и объяснение вариантов</li>
+        <li>Ранжирование агентной выдачи по весам версии <span class="art">ст.19</span></li>
+        <li>Фиксация касаний и метрики T2I <span class="art">ст.18</span></li>
+        <li>Счётчики потребления как база взноса <span class="art">ст.20</span></li>
+      </ul>
+    </div>
+    <div class="card out-out">
+      <h4>Не входит — вызывается</h4>
+      <ul>
+        <li>Каталог, цены, остатки, карточка SKU → <b>Marketplace Service</b></li>
+        <li>Создание и статусы заказа → <b>Marketplace Service</b> / <b>Deal Engine</b></li>
+        <li>Эскроу, сплит, клиринг → <b>Escrow + Contract Services</b></li>
+        <li>Идентификация, ЕСИА, КЭП, KYC → <b>Auth Service</b></li>
+        <li>Уведомления покупателю и селлеру → <b>Notification Service</b></li>
+        <li>Разбор спора по существу → <b>Arbitrage Service</b> (Agent Service отдаёт след)</li>
+        <li>Парсинг каталога рынка → отдельный воркер, Спринт 3</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Место в ПТК</h3>
+  <div class="arch">
+    <svg viewBox="0 0 900 420" role="img" aria-label="Схема: Agent Service между поверхностями касания и сервисами ПТК">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#6B7480"/>
+        </marker>
+        <style>
+          .bx{fill:#FFFFFF;stroke:#DFE2DB}
+          .t{font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;fill:#12171D}
+          .ts{font-family:'IBM Plex Mono',monospace;font-size:10.5px;fill:#6B7480}
+          .ln{stroke:#6B7480;stroke-width:1.1;fill:none;marker-end:url(#a)}
+          .grp{fill:none;stroke:#DFE2DB;stroke-dasharray:4 3}
+        </style>
+      </defs>
+
+      <!-- поверхности -->
+      <text class="ts" x="20" y="26">ПОВЕРХНОСТИ КАСАНИЯ · ст.17</text>
+      <rect class="bx" x="20" y="36" width="150" height="40" rx="3"/><text class="t" x="34" y="61">Витрина Системы</text>
+      <rect class="bx" x="20" y="84" width="150" height="40" rx="3"/><text class="t" x="34" y="109">TG-бот селлера</text>
+      <rect class="bx" x="20" y="132" width="150" height="40" rx="3"/><text class="t" x="34" y="157">Внешний оператор</text>
+
+      <!-- agent service -->
+      <rect x="240" y="26" width="270" height="264" rx="4" fill="#F6F7F4" stroke="#2A4C8F" stroke-width="1.6"/>
+      <text class="ts" x="256" y="48" fill="#2A4C8F">AGENT SERVICE</text>
+      <rect class="bx" x="256" y="60" width="238" height="34" rx="3"/><text class="t" x="268" y="82">Диалог и объяснение</text>
+      <rect class="bx" x="256" y="100" width="238" height="34" rx="3"/><text class="t" x="268" y="122">Мандаты и журнал согласий</text>
+      <rect class="bx" x="256" y="140" width="238" height="34" rx="3"/><text class="t" x="268" y="162">Подбор и ранжирование</text>
+      <rect class="bx" x="256" y="180" width="238" height="34" rx="3"/><text class="t" x="268" y="202">Реестр и допуск</text>
+      <rect class="bx" x="256" y="220" width="238" height="34" rx="3"/><text class="t" x="268" y="242">Касания, T2I, потребление</text>
+      <text class="ts" x="256" y="276">границы контуров: допуск ≠ выдача ≠ расчёты</text>
+
+      <!-- внешние сервисы -->
+      <text class="ts" x="580" y="26">СЕРВИСЫ ПТК</text>
+      <rect class="bx" x="580" y="36" width="180" height="36" rx="3"/><text class="t" x="592" y="59">Marketplace Service</text>
+      <rect class="bx" x="580" y="80" width="180" height="36" rx="3"/><text class="t" x="592" y="103">Deal Engine · Escrow</text>
+      <rect class="bx" x="580" y="124" width="180" height="36" rx="3"/><text class="t" x="592" y="147">Auth · ЕСИА / КЭП</text>
+      <rect class="bx" x="580" y="168" width="180" height="36" rx="3"/><text class="t" x="592" y="191">Notification</text>
+      <rect class="bx" x="580" y="212" width="180" height="36" rx="3"/><text class="t" x="592" y="235">Arbitrage</text>
+      <rect class="bx" x="580" y="256" width="180" height="36" rx="3"/><text class="t" x="592" y="279">LLM-провайдер</text>
+
+      <!-- бд -->
+      <rect x="240" y="330" width="520" height="52" rx="4" fill="#FFFFFF" stroke="#DFE2DB"/>
+      <text class="t" x="258" y="352">PostgreSQL (Supabase) — общая база</text>
+      <text class="ts" x="258" y="370">agents · agent_mandates · agent_consent_journal · agent_touches · agent_result_log · usage · copay</text>
+
+      <path class="ln" d="M170 56 H236"/>
+      <path class="ln" d="M170 104 H236"/>
+      <path class="ln" d="M170 152 H236"/>
+      <path class="ln" d="M514 54 H576"/>
+      <path class="ln" d="M514 98 H576"/>
+      <path class="ln" d="M514 142 H576"/>
+      <path class="ln" d="M514 186 H576"/>
+      <path class="ln" d="M514 230 H576"/>
+      <path class="ln" d="M514 272 H576"/>
+      <path class="ln" d="M375 292 V326"/>
+      <path class="ln" d="M670 296 V326"/>
+      <text class="ts" x="392" y="316">агентный слой</text>
+      <text class="ts" x="686" y="316">каталог и заказы</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════ 03 ══════════ -->
+<section id="levels" data-roles="arch norm">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Два уровня агента, один сервис</h2></div>
+  <p>Вариант 3 означает, что оба агента живут на одном коде и одном реестре, но с разной областью видимости и разным происхождением покупателя. Конкуренции нет: агент селлера обслуживает уже пришедшего к нему покупателя, Агент Системы приводит нового.</p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Свойство</th><th>Агент селлера</th><th>Агент Системы</th></tr></thead>
+    <tbody>
+      <tr><td>Код в реестре</td><td class="mono">agent_kind=SELLER<br>agent_level=MIGRATED</td><td class="mono">agent_kind=BUYER<br>agent_level=NETWORK</td></tr>
+      <tr><td>Где живёт</td><td>TG-бот и сайт магазина</td><td>витрина Системы и партнёрские поверхности</td></tr>
+      <tr><td>Видит</td><td>только свой магазин</td><td>каталог Системы 🟢 + каталог рынка ⚪</td></tr>
+      <tr><td>Чей интерес представляет</td><td>селлера, но в рамках Правил</td><td>покупателя, включая рекомендацию вне Системы</td></tr>
+      <tr><td>Источник покупателя</td><td>база селлера, <code>source_type=MIGRATED</code></td><td>сеть, <code>source_type=NETWORK</code>; сделка помечается <code>AGENT</code></td></tr>
+      <tr><td>Платёжный мандат</td><td>требуется</td><td>требуется</td></tr>
+      <tr><td>Монетизация</td><td>нет — инструмент селлера</td><td>нет — канал привлечения, доход идёт из расчётов <span class="art">ст.7</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Правило разграничения.</b> Агент селлера не имеет доступа к каталогу рынка и к чужим магазинам; Агент Системы не имеет доступа к клиентской базе конкретного селлера. Технически это разные наборы прав на одни и те же эндпоинты, проверка — по <code>agent_level</code> в токене агента.</div>
+</section>
+
+<!-- ══════════ 04 ══════════ -->
+<section id="submodules" data-roles="arch dev">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Внутреннее устройство</h2></div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Подмодуль</th><th>Ответственность</th><th>Пишет в</th><th>Норма</th></tr></thead>
+    <tbody>
+      <tr><td><b>Registry</b></td><td>допуск агентов и поверхностей, статусы, отзыв</td><td class="mono">agents, agent_surfaces, agent_admission_log</td><td><span class="art">16</span> <span class="art">17</span></td></tr>
+      <tr><td><b>Mandate Manager</b></td><td>выпуск цепочки намерение→корзина→платёж, проверка области и лимита, истечение</td><td class="mono">agent_mandates</td><td><span class="art">15</span></td></tr>
+      <tr><td><b>Consent Writer</b></td><td>запись событий согласия, цепочка хэшей, только вставка</td><td class="mono">agent_consent_journal</td><td><span class="art">15</span></td></tr>
+      <tr><td><b>Touch Tracker</b></td><td>первое касание, привязка к идентичности, T2I</td><td class="mono">agent_touches</td><td><span class="art">18</span></td></tr>
+      <tr><td><b>Retriever</b></td><td>запросы к Marketplace Service (🟢) и к таблицам рынка (⚪), нормализация в единый вид</td><td>—</td><td><span class="art">19</span></td></tr>
+      <tr><td><b>Ranker</b></td><td>расчёт балла по активной версии весов, запись объяснения</td><td class="mono">agent_result_log</td><td><span class="art">19</span></td></tr>
+      <tr><td><b>Dialogue</b></td><td>прокси к модели, системный промпт, ограничение инструментов</td><td>—</td><td><span class="art">14</span></td></tr>
+      <tr><td><b>Meter</b></td><td>счётчики обращений, рекомендаций, мандатов, сделок и токенов</td><td class="mono">agent_usage_meter</td><td><span class="art">20</span></td></tr>
+      <tr><td><b>Evidence</b></td><td>сборка следа мандатов по сделке для арбитража</td><td class="mono">agent_disputes</td><td><span class="art">21</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="margin-top:10px">Три контура держатся раздельно на уровне ролей БД: <code>agent_admission</code> (Registry), <code>agent_runtime</code> (Mandate/Consent/Touch/Retriever/Ranker/Dialogue/Meter), <code>agent_readonly</code> (Evidence, BI). Ни одна роль не совмещает допуск и настройку весов.</p>
+</section>
+
+<!-- ══════════ 05 ══════════ -->
+<section id="api" data-roles="dev">
+  <div class="sec-head"><span class="sec-num">05</span><h2>API</h2></div>
+  <p>Базовый префикс <code>/api/v1/agent</code>. Аутентификация агента — заголовок <code>X-Agent-Key</code>, поверхность и уровень берутся из реестра, а не из запроса. Все ответы — <code>application/json</code>.</p>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/session</span><span class="ep-note">открыть сессию и записать касание · ст.18</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button><span class="k">// запрос</span>
+{ "surface_code": "SURF_SYSTEM", "channel": "AGENT", "anon_key": "anon-001" }
+
+<span class="k">// ответ 201</span>
+{ "session_id": 12, "agent": { "code": "AGENT_SYSTEM", "level": "NETWORK" },
+  "touch_id": 45, "first_touch": true }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/ask</span><span class="ep-note">диалог и подбор · ст.19</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button><span class="k">// запрос</span>
+{ "session_id": 12, "text": "нужен хлеб на закваске в Москве до 400 ₽",
+  "mandate_code": "MND-INT-1" }
+
+<span class="k">// ответ 200 — порядок задан весами, маркировка не влияет на порядок</span>
+{ "reply": "Три варианта. Первый — с гарантией расчётов Системы...",
+  "results": [
+    { "position": 1, "catalog": "SYSTEM", "sku_id": 8,  "score": 0.82,
+      "why": { "execution": 0.31, "price": 0.19, "rating": 0.12 } },
+    { "position": 2, "catalog": "MARKET", "market_product_id": 3, "score": 0.61,
+      "warning": "вне Системы: расчёты без эскроу, сроки не гарантируются" }
+  ],
+  "weights_version": "v1" }</pre>
+    <p class="muted" style="font-size:13px;margin-top:10px">Ответ без действующего мандата намерения допустим — это безмандатный трафик: подбор работает, оформление заказа нет.</p></div></details>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/mandate</span><span class="ep-note">выпуск мандата · ст.15</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button><span class="k">// запрос: платёжный мандат всегда с лимитом и сильной аутентификацией</span>
+{ "session_id": 12, "type": "PAYMENT", "parent": "MND-CART-1",
+  "amount_limit_kop": 100000, "auth_method": "ESIA", "auth_ref": "esia:req:777",
+  "valid_until": "2026-08-19T12:00:00Z" }
+
+<span class="k">// ответ 201</span>
+{ "code": "MND-PAY-1", "status": "ISSUED", "chain": ["MND-INT-1","MND-CART-1","MND-PAY-1"] }
+
+<span class="k">// ответ 422 — нарушение ст.15</span>
+{ "error": "mandate_payment_requires_strong_auth",
+  "article": "15", "detail": "PAYMENT допускает только ESIA или KEP и требует лимита суммы" }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-get">GET</span><span class="path">/api/v1/agent/mandate/:code</span><span class="ep-note">состояние и цепочка</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "code": "MND-PAY-1", "type": "PAYMENT", "status": "USED",
+  "scope": { "category": "bread", "city": "Москва" },
+  "amount_limit_kop": 100000, "valid_until": "2026-08-19T12:00:00Z",
+  "parent": "MND-CART-1", "consent_events": 4 }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/mandate/:code/revoke</span><span class="ep-note">отзыв покупателем · ст.15</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button><span class="k">// запрос</span>
+{ "reason": "передумал" }
+
+<span class="k">// ответ 200 — отзыв каскадом гасит дочерние мандаты</span>
+{ "code": "MND-CART-1", "status": "REVOKED", "revoked_children": ["MND-PAY-1"] }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/checkout</span><span class="ep-note">оформление через Marketplace · ст.15, 20</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button><span class="k">// запрос</span>
+{ "session_id": 12, "mandate_code": "MND-PAY-1",
+  "items": [ { "sku_id": 8, "qty": 1 } ], "payment_method": "SBP" }
+
+<span class="k">// ответ 201 — заказ создаёт Marketplace Service, Agent Service проставляет след</span>
+{ "order_code": "ORD-A0001", "total_kop": 35000, "source_type": "AGENT",
+  "agent": "AGENT_SYSTEM", "mandate": "MND-PAY-1", "escrow": true }
+
+<span class="k">// ответ 409 — сумма вне лимита мандата</span>
+{ "error": "mandate_limit_exceeded", "article": "15", "limit_kop": 100000, "requested_kop": 142000 }</pre>
+    <p class="muted" style="font-size:13px;margin-top:10px">Товар каталога рынка ⚪ оформить нельзя: <code>422 market_item_not_orderable</code> с подсказкой перейти на сайт продавца. Система не берёт денег и не даёт гарантий по сделке, которой не касалась.</p></div></details>
+
+  <details class="ep"><summary><span class="verb v-get">GET</span><span class="path">/api/v1/agent/trace/:order_code</span><span class="ep-note">след для спора · ст.21</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "order_code": "ORD-A0001",
+  "mandates": [
+    { "depth": 0, "type": "INTENT",  "code": "MND-INT-1",  "auth": "IN_APP" },
+    { "depth": 1, "type": "CART",    "code": "MND-CART-1", "auth": "IN_APP" },
+    { "depth": 2, "type": "PAYMENT", "code": "MND-PAY-1",  "auth": "ESIA", "limit_kop": 100000 } ],
+  "consent_chain_valid": true,
+  "results_shown": [ { "position": 1, "catalog": "SYSTEM", "sku_id": 8 },
+                     { "position": 2, "catalog": "MARKET", "market_product_id": 3 } ],
+  "first_touch": { "surface": "SURF_SYSTEM", "t2i_sec": 300 } }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-post">POST</span><span class="path">/api/v1/agent/registry/admit</span><span class="ep-note">допуск агента · ст.16 · контур допуска</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "code": "AGENT_PARTNER_1", "title": "Агент партнёрской поверхности",
+  "agent_kind": "BUYER", "agent_level": "NETWORK",
+  "surface_code": "SURF_PARTNER_1", "rules_ref": "ст.16.2" }</pre>
+    <p class="muted" style="font-size:13px;margin-top:10px">Ключ контура допуска не даёт доступа к <code>/ask</code> и к весам. Обратная сторона верна тоже.</p></div></details>
+
+  <details class="ep"><summary><span class="verb v-get">GET</span><span class="path">/api/v1/agent/metrics/t2i</span><span class="ep-note">квартальное раскрытие · ст.18</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "quarter": "2026Q3",
+  "by_surface": [ { "surface": "SURF_SYSTEM", "touches": 4120, "identified": 1180,
+                    "identify_rate_pct": 28.6, "t2i_median_sec": 412 } ] }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-get">GET</span><span class="path">/api/v1/agent/metrics/copay</span><span class="ep-note">база взноса · ст.20</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "period": "2026-08",
+  "units": [ { "kind": "REQUESTS", "qty": 12500, "cost_kop": 187500,
+               "cost_per_1000_kop": 15000 } ],
+  "tariff": "COPAY_AGENT_T1", "amount_kop": 15000, "basis": "TIERED" }</pre></div></details>
+
+  <details class="ep"><summary><span class="verb v-get">GET</span><span class="path">/api/v1/agent/health</span><span class="ep-note">состояние сервиса и норм</span></summary>
+    <div class="ep-body"><pre><button class="copy">копировать</button>{ "status": "ok", "db": "connected", "model": "reachable",
+  "norm_checks": [ { "norm": "ст.19 вес исполнения ≥ веса цены", "verdict": "OK" },
+                   { "norm": "ст.17.4 ≥2 активных поверхностей", "verdict": "OK" } ] }</pre>
+    <p class="muted" style="font-size:13px;margin-top:10px">Читает представление <code>v_agent_norm_checks</code> из миграции 05 — тот же приём, что в <code>/api/v1/smoke-test</code>: FAIL даёт 500 под внешний монитор.</p></div></details>
+</section>
+
+<!-- ══════════ 06 ══════════ -->
+<section id="rank" data-roles="arch dev norm">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Выдача: веса и две нормы</h2></div>
+  <p>Балл считается по активной версии весов из <code>agent_ranking_weights</code>. Веса меняются только изменением Правил, поэтому версия записывается в каждую строку лога выдачи — через год можно восстановить, по какой формуле покупатель увидел именно этот порядок.</p>
+  <p>Маркировка каталога не входит в формулу. 🟢 и ⚪ говорят покупателю о гарантиях расчётов, а не о качестве товара, и не двигают позицию.</p>
+
+  <div class="rank">
+    <div class="sliders">
+      <label for="w1">Исполнение</label><input id="w1" type="range" min="0" max="60" value="35"><span class="val" id="v1">0.35</span>
+      <label for="w2">Цена</label><input id="w2" type="range" min="0" max="60" value="25"><span class="val" id="v2">0.25</span>
+      <label for="w3">Ассортимент</label><input id="w3" type="range" min="0" max="60" value="15"><span class="val" id="v3">0.15</span>
+      <label for="w4">Близость</label><input id="w4" type="range" min="0" max="60" value="10"><span class="val" id="v4">0.10</span>
+      <label for="w5">Рейтинг</label><input id="w5" type="range" min="0" max="60" value="15"><span class="val" id="v5">0.15</span>
+    </div>
+    <div class="norm-msg norm-ok" id="normMsg">Вес исполнения 0.35 не ниже веса цены 0.25 — норма ст. 19 соблюдена.</div>
+    <div class="results" id="results"></div>
+    <div class="legend">
+      <span>🟢 каталог Системы — участники, эскроу, гарантия расчётов</span>
+      <span>⚪ каталог рынка — сведения из открытых источников, без гарантий</span>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">Попробуйте поднять вес цены выше веса исполнения — база не примет такую версию весов, и калькулятор ведёт себя так же, как <code>CHECK (w_execution &gt;= w_price)</code>.</p>
+</section>
+
+<!-- ══════════ 07 ══════════ -->
+<section id="flow" data-roles="arch dev">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Сценарий агентной сделки</h2></div>
+  <ol class="seq">
+    <li>Покупатель обращается к агенту на поверхности. Сервис открывает сессию и пишет касание; если идентичности ещё нет, касание анонимное. <span class="art">ст.18</span></li>
+    <li>Агент уточняет задачу и выпускает <b>мандат намерения</b>: категория, город, ограничения. Подтверждение — простое, в интерфейсе. <span class="art">ст.15</span></li>
+    <li>Retriever собирает варианты из каталога Системы и каталога рынка, Ranker считает баллы по активным весам, лог выдачи сохраняет позиции и объяснение. <span class="art">ст.19</span></li>
+    <li>Покупатель выбирает. Выпускается <b>мандат корзины</b> — конкретные позиции и количество.</li>
+    <li>Перед оплатой выпускается <b>мандат платежа</b>: только ЕСИА или КЭП, всегда с лимитом суммы. Каждое событие ложится в журнал согласий с хэшем предыдущего.</li>
+    <li>Agent Service вызывает Marketplace Service, тот создаёт заказ; сделка помечается <code>source_type=AGENT</code>, в неё вписываются агент, мандат, поверхность и первое касание.</li>
+    <li>Дальше работает обычный контур: эскроу, исполнение, клиринг, сплит по вкладу. Агентный слой в расчётах не участвует и доли не получает. <span class="art">ст.20</span></li>
+    <li>Счётчики потребления инкрементируются; в конце месяца начисляется взнос по ступенчатому тарифу, не с оборота.</li>
+    <li>Если возник спор — Arbitrage Service запрашивает след: цепочку мандатов, целостность журнала, что именно было показано. <span class="art">ст.21</span></li>
+  </ol>
+  <div class="callout"><b>Безмандатный трафик.</b> Разговор и подбор без мандата разрешены — иначе агент бесполезен для первого знакомства. Запрещено ровно одно: оформить заказ. Такие сессии видны отдельно и учитываются в потреблении, но не в GMV.</div>
+</section>
+
+<!-- ══════════ 08 ══════════ -->
+<section id="data" data-roles="dev norm">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Данные: что вшито в схему</h2></div>
+  <p>Четыре нормы агентного канала перенесены из текста Правил в ограничения базы. Их нельзя обойти ни ошибкой в коде, ни прямым запросом в SQL-редакторе.</p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Норма</th><th>Ограничение в 05_agent_layer.sql</th><th>Статья</th></tr></thead>
+    <tbody>
+      <tr><td>Место в выдаче не продаётся</td><td class="mono">CHECK (paid_placement = FALSE)</td><td><span class="art">19</span></td></tr>
+      <tr><td>Вес исполнения не ниже веса цены</td><td class="mono">CHECK (w_execution &gt;= w_price)</td><td><span class="art">19</span></td></tr>
+      <tr><td>Взнос не берётся процентом с оборота</td><td class="mono">CHECK (basis IN ('FIXED','TIERED','PER_UNIT'))</td><td><span class="art">20</span></td></tr>
+      <tr><td>Журнал согласий неизменяем</td><td class="mono">триггер запрета UPDATE / DELETE + цепочка хэшей</td><td><span class="art">15</span></td></tr>
+      <tr><td>Платёж только по сильному согласию</td><td class="mono">CHECK (type&lt;&gt;'PAYMENT' OR (auth IN ('ESIA','KEP') AND limit IS NOT NULL))</td><td><span class="art">15</span></td></tr>
+      <tr><td>Мандат корзины и платежа — только в цепочке</td><td class="mono">CHECK (type='INTENT' OR parent_mandate_id IS NOT NULL)</td><td><span class="art">15</span></td></tr>
+      <tr><td>Позиция выдачи — из одного каталога</td><td class="mono">CHECK (SYSTEM→sku_id XOR MARKET→market_product_id)</td><td><span class="art">19</span></td></tr>
+      <tr><td>Расчёты без крипты</td><td class="mono">CHECK (payment_method IN ('SBP','ACQUIRING','ESCROW'))</td><td><span class="art">20</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Представления для BI и мониторинга</h3>
+  <ul>
+    <li><code>v_agent_norm_checks</code> — светофор соблюдения норм, читается из <code>/agent/health</code> и smoke-test</li>
+    <li><code>v_agent_mandate_trail</code> — цепочка мандатов по сделке <span class="art">ст.21</span></li>
+    <li><code>v_t2i_quarterly</code> — раскрытие T2I по поверхностям <span class="art">ст.18</span></li>
+    <li><code>v_agent_catalog_mix</code> — доля 🟢 и ⚪ в выдаче и средние позиции <span class="art">ст.19</span></li>
+    <li><code>v_copay_base</code> — потребление и себестоимость на 1000 операций <span class="art">ст.20</span></li>
+  </ul>
+  <p class="muted">Таблицы с персональными данными (мандаты, журнал, касания, споры, начисления) закрыты RLS в режиме FORCE: через анонимный ключ PostgREST не видны, доступ только сервисной ролью.</p>
+</section>
+
+<!-- ══════════ 09 ══════════ -->
+<section id="nfr" data-roles="dev arch">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Нефункциональные требования</h2></div>
+  <div class="grid g3">
+    <div class="card"><h4>Отклик</h4><p>Подбор без модели — до 400 мс. Диалог с моделью — до 6 с, потоковый ответ. На бесплатном тарифе Render учитывается холодный старт около 30 с после простоя.</p></div>
+    <div class="card"><h4>Деградация</h4><p>Модель недоступна — сервис отвечает детерминированным поиском по тем же весам и честно помечает ответ как подбор без диалога. Мандаты и checkout продолжают работать.</p></div>
+    <div class="card"><h4>Стоимость</h4><p>Расход токенов пишется в счётчики как отдельная единица потребления. Кэш ответов на повторяющиеся запросы каталога — по ключу «намерение + город + сутки».</p></div>
+    <div class="card"><h4>Лимиты</h4><p>По агенту и по поверхности: запросов в минуту, мандатов в сутки, максимум позиций в выдаче. Превышение — 429, а не молчаливое усечение.</p></div>
+    <div class="card"><h4>Идемпотентность</h4><p><code>checkout</code> и выпуск мандата принимают <code>Idempotency-Key</code>: повтор при обрыве связи не создаёт вторую сделку.</p></div>
+    <div class="card"><h4>Наблюдаемость</h4><p>Каждый ответ агента получает <code>trace_id</code>, сквозной для лога выдачи, журнала согласий и заказа. Без него спор по ст. 21 не разобрать.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ 10 ══════════ -->
+<section id="deploy" data-roles="dev">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Развёртывание</h2></div>
+  <p>Отдельный Web Service рядом с существующим <code>marketplace-api</code>, та же база Supabase, тот же регион (Frankfurt). Разные процессы — разные ключи и разные лимиты.</p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Шаг</th><th>Действие</th><th>Проверка</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Применить <code>05_agent_layer.sql</code> в SQL Editor Supabase</td><td class="mono">SELECT * FROM v_agent_norm_checks;</td></tr>
+      <tr><td>2</td><td>Репозиторий <code>agent-service</code>, Node + Express, каталог <code>src/</code></td><td>сборка проходит</td></tr>
+      <tr><td>3</td><td>Переменные: <code>DATABASE_URL</code> (pooler, порт 6543), <code>ANTHROPIC_API_KEY</code>, <code>AGENT_RUNTIME_KEY</code>, <code>AGENT_ADMISSION_KEY</code></td><td>ключи не пересекаются</td></tr>
+      <tr><td>4</td><td>Web Service на Render, автодеплой из <code>main</code></td><td class="mono">GET /api/v1/agent/health → ok</td></tr>
+      <tr><td>5</td><td>Перевести <code>agent-buyer-live.html</code> с прокси в <code>server.js</code> на новый сервис</td><td>выдача содержит 🟢 и ⚪, лог заполняется</td></tr>
+      <tr><td>6</td><td>Подключить TG-бота Масса Матере как агента <code>AGENT_MM</code></td><td>сделки бота получают <code>agent_id</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Что снимается с server.js.</b> Прокси к модели уезжает из <code>marketplace-api</code> в <code>agent-service</code>. В <code>server.js</code> остаётся каталог, заказы и smoke-test; ключ модели из его окружения удаляется.</div>
+</section>
+
+<!-- ══════════ 11 ══════════ -->
+<section id="open" data-roles="norm arch">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Открытые вопросы</h2></div>
+  <ol>
+    <li><b>Держатель журнала согласий</b> — Организатор или Расчётный Банк. В схеме поле <code>holder</code> уже есть и по умолчанию стоит Организатор; смена держателя не потребует миграции, но потребует правки ст. 15.</li>
+    <li><b>Порог T2I</b> — нормой в Правилах или решением Организатора с обязательной публикацией. Схема считает метрику в обоих случаях.</li>
+    <li><b>Вторая поверхность</b> — ст. 17.4 требует не менее двух активных операторов. Сейчас в реестре витрина Системы и TG-бот селлера; для внешнего оператора нужен допуск и тариф.</li>
+    <li><b>Каталог рынка</b> — обновление данных на уровне 3 (парсинг моделью, около 3,6 $ в месяц на 12 пекарен) запланировано на Спринт 3; до этого ⚪ обновляется вручную.</li>
+    <li><b>Порядок в выдаче при равных баллах</b> — сейчас стабильная сортировка по идентификатору. Стоит зафиксировать правило нормой, иначе оно станет предметом спора.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Agent Service · спецификация модуля. Часть пула документов Системы; при расхождении норма — Правила ред. 3, настоящий документ — их техническая реализация. Схема БД: <code>05_agent_layer.sql</code>.</p>
+</footer>
+</div>
+
+<script>
+// ── фильтр по роли ────────────────────────────────────
+const pills = document.querySelectorAll('.pill[data-role]');
+pills.forEach(p => p.addEventListener('click', () => {
+  pills.forEach(x => x.setAttribute('aria-pressed', String(x === p)));
+  const role = p.dataset.role;
+  document.querySelectorAll('section[data-roles]').forEach(s => {
+    s.classList.toggle('hide', role !== 'all' && !s.dataset.roles.split(' ').includes(role));
+  });
+}));
+
+// ── копирование примеров ─────────────────────────────
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  const pre = b.closest('pre').cloneNode(true);
+  pre.querySelector('.copy')?.remove();
+  navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+    const t = b.textContent; b.textContent = 'скопировано';
+    setTimeout(() => b.textContent = t, 1400);
+  }).catch(() => { b.textContent = 'не вышло'; });
+}));
+
+// ── калькулятор выдачи ───────────────────────────────
+const items = [
+  { name: 'Хлеб на закваске · Масса Матере', cat: 'SYSTEM', execution: .92, price: .62, assortment: .70, distance: .80, rating: .88 },
+  { name: 'Чиабатта · пекарня «Зерно»',       cat: 'SYSTEM', execution: .74, price: .81, assortment: .55, distance: .62, rating: .71 },
+  { name: 'Ржаной подовый · пекарня рынка',   cat: 'MARKET', execution: .48, price: .94, assortment: .40, distance: .90, rating: .66 },
+  { name: 'Багет · сетевая пекарня',          cat: 'MARKET', execution: .55, price: .70, assortment: .85, distance: .45, rating: .60 }
+];
+const S = ['w1','w2','w3','w4','w5'].map(id => document.getElementById(id));
+const V = ['v1','v2','v3','v4','v5'].map(id => document.getElementById(id));
+const msg = document.getElementById('normMsg');
+const out = document.getElementById('results');
+let last = S.map(s => +s.value);
+
+function render() {
+  const raw = S.map(s => +s.value);
+  const sum = raw.reduce((a, b) => a + b, 0) || 1;
+  const w = raw.map(v => v / sum);
+  V.forEach((el, i) => el.textContent = w[i].toFixed(2));
+
+  const ok = w[0] >= w[1] - 1e-9;
+  msg.className = 'norm-msg ' + (ok ? 'norm-ok' : 'norm-bad');
+  msg.textContent = ok
+    ? `Вес исполнения ${w[0].toFixed(2)} не ниже веса цены ${w[1].toFixed(2)} — норма ст. 19 соблюдена.`
+    : `Вес цены ${w[1].toFixed(2)} выше веса исполнения ${w[0].toFixed(2)}. База отклонит такую версию весов: CHECK (w_execution >= w_price), ст. 19. Значения возвращены.`;
+
+  if (!ok) {                       // норма возвращает ползунки, как это сделал бы CHECK
+    setTimeout(() => { S.forEach((s, i) => s.value = last[i]); render(); }, 900);
+  } else {
+    last = raw;
+  }
+
+  const scored = items.map(it => ({
+    ...it,
+    score: w[0] * it.execution + w[1] * it.price + w[2] * it.assortment + w[3] * it.distance + w[4] * it.rating
+  })).sort((a, b) => b.score - a.score);
+
+  out.innerHTML = scored.map(it => `
+    <div class="row ${it.cat === 'SYSTEM' ? 'sys' : 'mkt'}">
+      <span class="dot">${it.cat === 'SYSTEM' ? '🟢' : '⚪'}</span>
+      <span class="nm">${it.name}</span>
+      <span class="bar"><i style="width:${Math.round(it.score * 100)}%"></i></span>
+      <span class="sc">${it.score.toFixed(3)}</span>
+    </div>`).join('');
+}
+S.forEach(s => s.addEventListener('input', render));
+render();
+</script>
+
+<div style="max-width:1080px;margin:20px auto;padding:12px 18px;background:#EEF2F7;border-left:4px solid #1F5C8B;border-radius:6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.55;color:#3E4A57">🗺 <b>Реестру агентов нужны две колонки: principal и knowledge.</b> Откуда они берутся, почему в Agent Card стандарта их нет и какие нормы становятся машинной проверкой карточки — <a href="agents-field-map.html" style="color:#1F5C8B;font-weight:600">Карта поля агентов</a>.</div>
+</body>
+</html>

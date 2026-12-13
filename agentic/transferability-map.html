@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приложение Е — Карта переносимости кода massamadre.ru · У Нас Вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#7b2ff7; --brand-d:#5f1fd6; --brand-l:#f0e9fe; --pink:#ff5fa2;
+  --ink:#241a33; --soft:#6b5f7a; --rule:#e6def2; --paper:#f8f6fc; --card:#fff;
+  --ok:#0B6B57; --ok-l:#e6f5f0; --warn:#8a6810; --warn-l:#fbf4e3; --bad:#a4243b; --bad-l:#fbeaed;
+  --sidebar:#1e1430;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;inset:0 auto 0 0;width:252px;z-index:70;overflow-y:auto}}
+.side{background:var(--sidebar);color:#e9e3f5;padding:16px 0 40px;overflow-y:auto;position:sticky;top:0;height:100vh}
+.side .brand{padding:0 18px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.side .brand b{display:block;font-size:15px}
+.side .brand small{font-size:10.5px;opacity:.6}
+.side .grp{font-size:10.5px;letter-spacing:.06em;color:#8d80a5;padding:13px 18px 5px;font-weight:600}
+.side a{display:flex;gap:9px;padding:8px 18px;color:#d8cfe9;text-decoration:none;font-size:13px}
+.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side a .num{font-family:var(--mono);font-size:11px;opacity:.55;min-width:20px}
+.topbar{background:#fff;border-bottom:1px solid var(--rule);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40}
+.topbar h1{font-size:16.5px;margin:0;font-weight:800}
+.topbar .sub{font-size:12.5px;color:var(--soft)}
+.burger{display:none;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer}
+@media(max-width:980px){.burger{display:block}}
+.topbar .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:18px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+main{padding:24px 24px 90px;max-width:980px}
+@media(max-width:600px){main{padding:16px 14px 60px}}
+h2.h{font-size:22px;font-weight:800;margin:34px 0 6px;letter-spacing:-.02em;scroll-margin-top:70px}
+h2.h:first-child{margin-top:0}
+p{margin:0 0 12px;max-width:74ch}
+.lead{color:var(--soft);font-size:14.5px;max-width:74ch}
+code{font-family:var(--mono);font-size:.86em;background:var(--brand-l);color:var(--brand-d);padding:1px 6px;border-radius:5px}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.tbl th{text-align:left;font-size:11.5px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr.grp td{background:#faf8fe;font-weight:700}
+.pill{font-size:10.5px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.p-as{background:var(--ok-l);color:var(--ok)}
+.p-cfg{background:var(--warn-l);color:var(--warn)}
+.p-re{background:var(--bad-l);color:var(--bad)}
+.find{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:12px 0;border-left:4px solid var(--ok)}
+.find.bad{border-left-color:var(--bad)}
+.find h3{margin:0 0 6px;font-size:15.5px;font-weight:800;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.find h3 .tag{font-size:10.5px;font-weight:700;border-radius:9px;padding:2px 8px}
+.find h3 .tag.g{background:var(--ok-l);color:var(--ok)}
+.find h3 .tag.b{background:var(--bad-l);color:var(--bad)}
+.find p{margin:0 0 8px;font-size:13.5px}
+.find p:last-child{margin-bottom:0}
+.find .ev{font-family:var(--mono);font-size:11.5px;color:var(--soft);background:var(--paper);border-radius:7px;padding:6px 10px;margin-top:8px}
+.hide-g .find:not(.bad),.hide-b .find.bad{display:none}
+.delta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:760px){.delta{grid-template-columns:1fr}}
+.delta div{border:1px solid var(--rule);border-radius:12px;padding:13px 15px;background:#fff}
+.delta .l{font-size:11.5px;color:var(--soft)}
+.delta .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.delta .n{font-size:11.5px;color:var(--soft);margin-top:2px}
+.delta .minus{color:var(--ok)} .delta .plus{color:var(--bad)}
+.warn-box{background:var(--warn-l);border:1px solid #eddcae;border-radius:14px;padding:15px 19px;margin:16px 0;font-size:13.5px}
+.warn-box b{display:block;margin-bottom:4px}
+.ok-box{background:var(--ok-l);border:1px solid #c6e6db;border-radius:14px;padding:15px 19px;margin:16px 0;font-size:13.5px}
+.ok-box b{display:block;margin-bottom:4px}
+ul.tight{margin:0 0 12px;padding-left:20px;max-width:74ch}
+ul.tight li{margin-bottom:6px}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;color:var(--soft);font-size:12.5px}
+footer a{color:var(--brand-d)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="brand"><b>Приложение Е</b><small>карта переносимости massamadre.ru</small></div>
+    <div class="grp">Разделы</div>
+    <a href="#i1"><span class="num">1</span>Что прочитано</a>
+    <a href="#i2"><span class="num">2</span>Инвентарь по файлам</a>
+    <a href="#i3"><span class="num">3</span>Находки</a>
+    <a href="#i4"><span class="num">4</span>Бренд-константы</a>
+    <a href="#i5"><span class="num">5</span>Уточнение оценок</a>
+    <div class="grp">Связанные</div>
+    <a href="decisions-appendix.html"><span class="num">А</span>Решения</a>
+    <a href="config-complexity.html"><span class="num">Б</span>Сложность</a>
+    <a href="plan-work-testing.html"><span class="num">В</span>План работ</a>
+    <a href="axes-detail.html"><span class="num">Г</span>Оси</a>
+    <a href="estimate-calculator.html"><span class="num">Д</span>Калькулятор</a>
+  </nav>
+
+  <div>
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Разделы">☰</button>
+      <div>
+        <h1>Приложение Е. Карта переносимости кода</h1>
+        <div class="sub">Прочитан боевой код massamadre.ru · оценки уточнены по факту</div>
+      </div>
+      <div class="right">
+        <button class="chip" data-f="all" aria-pressed="true">Все находки</button>
+        <button class="chip" data-f="g" aria-pressed="false">В плюс</button>
+        <button class="chip" data-f="b" aria-pressed="false">В минус</button>
+      </div>
+    </div>
+
+    <main id="main">
+
+      <h2 class="h" id="i1">1. Что прочитано</h2>
+      <p class="lead">Тридцать три файла: сайт целиком, девять экранов кабинета, четыре карточки товара, бот на Python, бот VK, единый Apps Script, конфигурация сборки и развёртывания. Около шести с половиной тысяч строк кода плюс разметка.</p>
+      <p>Главный вывод сразу: <b>кодовая база к переносу пригодна, но не в том месте, где я ожидал экономии, и не в том, где ожидал проблем.</b> Каталог, платежи и ключи оказались устроены лучше, чем я закладывал. Учёт остатка и авторизация кабинета — хуже.</p>
+
+      <h2 class="h" id="i2">2. Инвентарь по файлам</h2>
+      <p class="lead">Три статуса: <span class="pill p-as">как есть</span> — переносится с заменой контента, <span class="pill p-cfg">через конфиг</span> — требует вынесения констант, <span class="pill p-re">переписать</span> — логика привязана к предметной области или сделана временно.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Файл</th><th>Строк</th><th>Статус</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Витрина покупателя</td></tr>
+          <tr><td><code>catalog.html</code></td><td>632</td><td><span class="pill p-cfg">через конфиг</span></td><td>Товары уже читаются из Sheets, <code>config.json</code> — резерв. Зашит адрес Apps Script. Корзина синхронизируется с ботом по телефону</td></tr>
+          <tr><td><code>card.html</code></td><td>292</td><td><span class="pill p-as">как есть</span></td><td>Универсальная карточка по <code>?id=</code>, бренда почти нет. Лучший файл в наборе</td></tr>
+          <tr><td><code>card-*.html</code> ×4</td><td>~32 000 знаков каждый</td><td><span class="pill p-re">переписать</span></td><td>Статические карточки конкретного хлеба. Заменяются контентом, не кодом — либо отказ в пользу <code>card.html</code></td></tr>
+          <tr><td><code>sourdough-shop.html</code></td><td>1122</td><td><span class="pill p-cfg">через конфиг</span></td><td>Виджет-магазин с ИИ-консультантом и оформлением заказа. 26 бренд-упоминаний</td></tr>
+          <tr><td><code>sourdough-showcase.html</code></td><td>445</td><td><span class="pill p-cfg">через конфиг</span></td><td>Экран наличия. Логика стоп-листа, а не количества</td></tr>
+          <tr><td><code>reviews-widget.html</code>, <code>schedule.html</code>, <code>taplink.html</code></td><td>399–508</td><td><span class="pill p-as">как есть</span></td><td>Отзывы и расписание переносятся почти без правок; taplink — вёрстка под бренд</td></tr>
+          <tr class="grp"><td colspan="4">Кабинет продавца</td></tr>
+          <tr><td><code>cabinet-orders</code>, <code>-analytics</code>, <code>-funnel</code>, <code>-reviews</code></td><td>18–43 КБ</td><td><span class="pill p-as">как есть</span></td><td>Читают единый Apps Script. Бренд-упоминаний 2–3 на файл — почти чистые</td></tr>
+          <tr><td><code>cabinet-products</code>, <code>-prices</code>, <code>-stock</code>, <code>-card</code></td><td>20–24 КБ</td><td><span class="pill p-cfg">через конфиг</span></td><td>Пишут в таблицу через <code>_type: 'product'</code>. Схема полей под хлеб — расширять</td></tr>
+          <tr><td><code>cabinet-promo.html</code></td><td>28 КБ</td><td><span class="pill p-re">переписать</span></td><td>Двенадцать бренд-упоминаний: механики промо завязаны на выпечку и дни недели</td></tr>
+          <tr><td><code>sourdough-admin.html</code></td><td>504</td><td><span class="pill p-re">переписать</span></td><td>Вход только на стороне браузера — см. находку ниже</td></tr>
+          <tr class="grp"><td colspan="4">Серверная часть</td></tr>
+          <tr><td><code>main.py</code></td><td>1996</td><td><span class="pill p-cfg">через конфиг</span></td><td>Бот, оплата, прокси ИИ, уведомления, корзины. 52 бренд-упоминания, но почти все — в текстах сообщений</td></tr>
+          <tr><td><code>vk_bot.py</code></td><td>468</td><td><span class="pill p-as">как есть</span></td><td>Читает товары из того же источника, 8 упоминаний</td></tr>
+          <tr><td><code>sheets-unified-api.gs</code></td><td>~330</td><td><span class="pill p-cfg">через конфиг</span></td><td>Один эндпоинт на заказы, отзывы, статистику, товары. Схема заказа — 14 колонок под выпечку</td></tr>
+          <tr><td><code>build.sh</code>, <code>render.yaml</code>, <code>config.json</code></td><td>—</td><td><span class="pill p-as">как есть</span></td><td>Механизм подстановки и воспроизводимое развёртывание уже есть</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 class="h" id="i3">3. Находки</h2>
+      <p class="lead">Восемь существенных. Четыре меняют оценку в меньшую сторону, четыре — в большую.</p>
+
+      <div class="find">
+        <h3>Каталог уже параметризован <span class="tag g">в плюс</span></h3>
+        <p>Товары загружаются из таблицы через <code>action=products</code>, а зашитый список в коде — только резерв на случай недоступности источника. Оба бота и витрина читают один источник.</p>
+        <p>Значит перенос каталога на тридцать позиций сублимата — это наполнение таблицы, а не правка кода. Ровно то поведение, которого требует white-label.</p>
+        <div class="ev">main.py: load_products_from_sheets() · PRODUCTS = резерв · vk_bot.py читает тот же источник</div>
+      </div>
+
+      <div class="find">
+        <h3>Ключи уже на сервере <span class="tag g">в плюс</span></h3>
+        <p>Пункт минимума про серверный прокси фактически выполнен. Ключ модели живёт в переменной окружения, витрина обращается к маршруту <code>/api/ask-faq</code>. Прямой вызов из браузера остался только для превью внутри среды разработки и в бою не срабатывает. Токен бота тоже спрятан — уведомление о заказе идёт через <code>/api/notify-order</code>, и в комментарии честно указано, что раньше было небезопасно.</p>
+        <div class="ev">main.py:1758 ask_faq_route · main.py:1784 notify_order_route</div>
+      </div>
+
+      <div class="find">
+        <h3>Переключение платёжного провайдера уже есть <span class="tag g">в плюс</span></h3>
+        <p>Провайдер выбирается переменной окружения, оба набора ключей могут быть заполнены одновременно, используется указанный. Это зачаток того самого адаптера — не полноценный интерфейс из четырёх операций, но правильная идея уже в коде и в развёртывании.</p>
+        <div class="ev">render.yaml: PAYMENT_PROVIDER = yookassa | yoomoney</div>
+      </div>
+
+      <div class="find">
+        <h3>Развёртывание воспроизводимо <span class="tag g">в плюс</span></h3>
+        <p>Единый план развёртывания описывает оба сервиса, подпапки и связь между ними: сайт сам узнаёт адрес бота. Сборка подставляет адреса вместо плейсхолдеров. Второй экземпляр платформы поднимается копированием плана, а не ручной настройкой.</p>
+        <div class="ev">render.yaml: rootDir + fromService · build.sh: safe_replace</div>
+      </div>
+
+      <div class="find bad">
+        <h3>Авторизации кабинета нет — есть её имитация <span class="tag b">в минус</span></h3>
+        <p>Вход в админ-панель проверяется целиком в браузере: пароль хранится в локальном хранилище, факт входа — флагом в сессии. Любой человек, открывший страницу, ставит этот флаг вручную за десять секунд и получает панель. Смена пароля тоже пишет в браузер, а не на сервер.</p>
+        <p>То же по сути и с кабинетом: экраны пишут в таблицу анонимно, никакой проверки, кто пишет, нет.</p>
+        <p>Это не перенос за полтора дня, как я закладывал. Нужен серверный контур: наш проверенный модуль входа плюс защита записи в источник данных. <b>Плюс два дня к оценке.</b></p>
+        <div class="ev">sourdough-admin.html:286 sessionStorage 'admin-auth' · localStorage 'admin-pass'</div>
+      </div>
+
+      <div class="find bad">
+        <h3>Количественного остатка нет <span class="tag b">в минус</span></h3>
+        <p>Остаток в системе — это булев стоп-лист: позиция либо доступна, либо нет. Для пекарни, где партия печётся под заказ, этого достаточно. Для тридцати позиций с закупкой партиями, буфером и синхронизацией с площадкой — нет.</p>
+        <p>Значит единый источник остатка и правило резерва строятся с нуля, а не переносятся. <b>Плюс два дня.</b></p>
+        <div class="ev">main.py:212 stoplist = load_json("stoplist.json", {}) · /api/stock → outOfStock: [...]</div>
+      </div>
+
+      <div class="find bad">
+        <h3>Состояние хранится в файлах на диске <span class="tag b">в минус</span></h3>
+        <p>Заказы, корзины и стоп-лист сохраняются в файлы рядом с приложением. На площадке размещения файловая система эфемерна: при каждом переразвёртывании или перезапуске данные обнуляются. Для бота, где заказ сразу дублируется в таблицу, это терпимо. Для остатка, резерва и статусов отправлений — нет: именно там потеря состояния означает двойную продажу.</p>
+        <p>Нужен постоянный источник — таблица как сейчас или база. <b>Плюс полтора дня.</b></p>
+        <div class="ev">main.py:210-211 carts.json, orders.json через load_json/save_json</div>
+      </div>
+
+      <div class="find bad">
+        <h3>Адрес источника данных зашит в тринадцати файлах <span class="tag b">в минус</span></h3>
+        <p>Механизм подстановки существует и работает, но им закрыты не все файлы: тринадцать страниц содержат конкретный адрес развёртывания скрипта прямо в коде. Заметьте — это те самые файлы, которые в наборе лежат уже собранными, то есть в хранилище, вероятно, хранятся результаты сборки, а не исходники с плейсхолдерами.</p>
+        <p>Для второго бренда это тринадцать точек правки. <b>Плюс полдня</b> на приведение к единому конфигу, и это стоит сделать до всего остального.</p>
+        <div class="ev">catalog, card, schedule, sourdough-shop и девять экранов кабинета</div>
+      </div>
+
+      <h2 class="h" id="i4">4. Бренд-константы: измеренная цена white-label</h2>
+      <p class="lead">Обещанная проверка тезиса «проект есть экземпляр платформы». Считались упоминания названия, продукта и предметной области.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Файл</th><th>Упоминаний</th><th>Природа</th></tr></thead>
+        <tbody>
+          <tr><td><code>main.py</code></td><td>52</td><td>Тексты сообщений бота — выносятся в файл текстов, работа механическая</td></tr>
+          <tr><td><code>sourdough-shop.html</code></td><td>26</td><td>Заголовки, подсказки консультанта, описания</td></tr>
+          <tr><td><code>catalog.html</code>, <code>sourdough-showcase.html</code></td><td>19 каждый</td><td>Шапка, хлебные крошки, тексты состояний</td></tr>
+          <tr><td><code>cabinet-promo.html</code></td><td>12</td><td>Механики промо завязаны на дни выпечки — здесь не текст, а логика</td></tr>
+          <tr><td><code>reviews-widget.html</code>, <code>sourdough-admin.html</code></td><td>12 каждый</td><td>Тексты и подписи</td></tr>
+          <tr><td>Экраны кабинета (кроме промо)</td><td>0–6</td><td>Практически чистые — лучшая часть кодовой базы</td></tr>
+          <tr><td><code>card.html</code></td><td>2</td><td>Эталон: универсальная карточка почти не знает о бренде</td></tr>
+        </tbody>
+      </table></div>
+      <div class="ok-box">
+        <b>Вывод по white-label</b>
+        Констант много, но подавляющее большинство — это тексты, а не логика. Настоящей привязки к предметной области две: промо-механики вокруг дней выпечки и стоп-лист вместо количества. Вынесение текстов в конфиг — полтора-два дня механической работы, ровно как и закладывалось. Тезис подтверждается: это платформа с невынесенными текстами, а не сайт одного бренда.
+      </div>
+
+      <h2 class="h" id="i5">5. Уточнение оценок</h2>
+      <p class="lead">Четыре находки в плюс не компенсируются четырьмя в минус: минусы дороже, потому что касаются ядра.</p>
+      <div class="delta">
+        <div><div class="l">Экономия против плана</div><div class="v minus">−3 дня</div><div class="n">каталог, прокси ключей, зачаток адаптера, развёртывание</div></div>
+        <div><div class="l">Добавка против плана</div><div class="v plus">+6 дней</div><div class="n">авторизация, остаток, персистентность, конфиг адресов</div></div>
+        <div><div class="l">Чистое изменение</div><div class="v plus">+3 дня</div><div class="n">к ядру, около одного процента общего объёма</div></div>
+      </div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Позиция калькулятора</th><th>Было</th><th>Стало</th><th>Причина</th></tr></thead>
+        <tbody>
+          <tr><td>Каркас и конфиг бренда</td><td>2–3</td><td>2,5–3,5</td><td>Плюс приведение тринадцати зашитых адресов к конфигу</td></tr>
+          <tr><td>Каталог и единый остаток</td><td>4–5</td><td>6–7</td><td>Количественный остаток и резерв строятся с нуля: в источнике только стоп-лист</td></tr>
+          <tr><td>Кабинет с авторизацией</td><td>4–5</td><td>6–7</td><td>Вход был браузерным — нужен серверный контур и защита записи</td></tr>
+          <tr><td>Платёжный слой</td><td>4</td><td>3,5</td><td>Переключение провайдера уже есть, достраивается до полного интерфейса</td></tr>
+          <tr><td>Агент витрины</td><td>2</td><td>1,5</td><td>Серверный прокси написан и работает</td></tr>
+          <tr><td>Бот и общая корзина</td><td>4–5</td><td>3,5–4,5</td><td>Каталог читается из общего источника, клонирование дешевле ожидаемого</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn-box">
+        <b>Что стоит сделать раньше всего</b>
+        Порядок правок вытекает из находок: сначала конфиг адресов (полдня, разблокирует всё остальное), затем серверная авторизация (иначе кабинет второго бренда открыт так же, как первого), затем количественный остаток (без него нельзя строить синхронизацию с площадкой и резерв). Интеграции и агенты — только после.
+      </div>
+      <p>Отдельно к приложению А: пункт минимума про серверный прокси ключей можно считать выполненным заранее, а пункт про авторизацию кабинета переходит из «переноса» в «разработку» — приложение Д обновлено соответствующими числами.</p>
+
+      <footer>
+        Приложение Е к техническому заданию «У Нас Вкус» ·
+        <a href="decisions-appendix.html">А</a> · <a href="config-complexity.html">Б</a> ·
+        <a href="plan-work-testing.html">В</a> · <a href="axes-detail.html">Г</a> ·
+        <a href="estimate-calculator.html">Д</a>
+      </footer>
+    </main>
+  </div>
+</div>
+<script>
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.f){
+    document.querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+    const m=document.getElementById('main'); m.classList.remove('hide-g','hide-b');
+    if(b.dataset.f==='g') m.classList.add('hide-b');
+    if(b.dataset.f==='b') m.classList.add('hide-g');
+    return;
+  }
+  if(b.id==='burger') document.getElementById('side').classList.toggle('open');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приложение Д — Минимум и расширения: калькулятор оценок · У Нас Вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#7b2ff7; --brand-d:#5f1fd6; --brand-l:#f0e9fe; --pink:#ff5fa2;
+  --ink:#241a33; --soft:#6b5f7a; --rule:#e6def2; --paper:#f8f6fc; --card:#fff;
+  --ok:#0B6B57; --ok-l:#e6f5f0; --warn:#8a6810; --warn-l:#fbf4e3; --bad:#a4243b; --bad-l:#fbeaed;
+  --sidebar:#1e1430;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.shell{display:grid;grid-template-columns:246px 1fr;min-height:100vh}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;inset:0 auto 0 0;width:246px;z-index:70;overflow-y:auto}}
+.side{background:var(--sidebar);color:#e9e3f5;padding:16px 0 40px;overflow-y:auto;position:sticky;top:0;height:100vh}
+.side .brand{padding:0 18px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.side .brand b{display:block;font-size:15px}
+.side .brand small{font-size:10.5px;opacity:.6}
+.side .grp{font-size:10.5px;letter-spacing:.06em;color:#8d80a5;padding:13px 18px 5px;font-weight:600}
+.side a{display:flex;gap:9px;padding:8px 18px;color:#d8cfe9;text-decoration:none;font-size:13px}
+.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side a .num{font-family:var(--mono);font-size:11px;opacity:.55;min-width:20px}
+.topbar{background:#fff;border-bottom:1px solid var(--rule);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40}
+.topbar h1{font-size:16.5px;margin:0;font-weight:800}
+.topbar .sub{font-size:12.5px;color:var(--soft)}
+.burger{display:none;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer}
+@media(max-width:980px){.burger{display:block}}
+.topbar .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ghost{border:1px solid var(--rule);background:#fff;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--brand);color:var(--brand-d)}
+main{padding:22px 24px 80px;max-width:1000px}
+@media(max-width:600px){main{padding:16px 14px 60px}}
+h2.h{font-size:21px;font-weight:800;margin:32px 0 6px;letter-spacing:-.02em;scroll-margin-top:70px}
+h2.h:first-child{margin-top:0}
+p{margin:0 0 12px;max-width:74ch}
+.lead{color:var(--soft);font-size:14.5px;max-width:74ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--brand-l);color:var(--brand-d);padding:1px 6px;border-radius:5px}
+
+/* калькулятор */
+.calc{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin:16px 0}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
+.ctl-h{font-size:10.5px;letter-spacing:.05em;font-weight:700;color:var(--soft);margin:14px 0 6px;display:flex;align-items:baseline;gap:8px}
+.ctl-h:first-child{margin-top:0}
+.ctl-h span{font-weight:500;color:var(--soft);letter-spacing:0;font-size:11px;text-transform:none}
+.it{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.it:last-child{border-bottom:none}
+.it .tgl{width:34px;height:20px;border-radius:12px;border:none;background:var(--rule);position:relative;flex-shrink:0;cursor:pointer}
+.it .tgl::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.it .tgl[aria-pressed="true"]{background:var(--brand)}
+.it .tgl[aria-pressed="true"]::after{transform:translateX(14px)}
+.it .tgl.lock{background:var(--ink);cursor:not-allowed}
+.it .tgl.lock::after{transform:translateX(14px)}
+.it .nm{flex:1;font-size:13px;font-weight:600;min-width:110px}
+.it .nm span{display:block;font-size:11px;color:var(--soft);font-weight:400}
+.it .nm em{font-style:normal;font-size:10px;font-weight:700;color:var(--brand-d);background:var(--brand-l);border-radius:7px;padding:0 6px;margin-left:5px}
+.it .d{font-family:var(--mono);font-size:12px;color:var(--soft);white-space:nowrap;text-align:right}
+.it .d b{color:var(--ink);font-weight:700}
+.it.off{opacity:.4}
+.res{position:sticky;top:78px;align-self:start}
+.rc{border:1px solid var(--rule);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.rc .l{font-size:11px;color:var(--soft)}
+.rc .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.rc .n{font-size:11px;color:var(--soft)}
+.rc.core{background:var(--ok-l);border-color:#c6e6db}
+.rc.ext{background:var(--warn-l);border-color:#eddcae}
+.rc.tot{background:var(--brand-l);border-color:#ddd0f8}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fnote{font-size:11px;color:var(--soft);line-height:1.45;margin-top:8px}
+
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.tbl th{text-align:left;font-size:11.5px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr.grp td{background:#faf8fe;font-weight:700}
+.tbl td.num{font-family:var(--mono);white-space:nowrap}
+.warn-box{background:var(--warn-l);border:1px solid #eddcae;border-radius:14px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.warn-box b{display:block;margin-bottom:4px}
+.ok-box{background:var(--ok-l);border:1px solid #c6e6db;border-radius:14px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.ok-box b{display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;color:var(--soft);font-size:12.5px}
+footer a{color:var(--brand-d)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="brand"><b>Приложение Д</b><small>минимум + расширения · калькулятор</small></div>
+    <div class="grp">Разделы</div>
+    <a href="#c1"><span class="num">1</span>Калькулятор</a>
+    <a href="#c2"><span class="num">2</span>Минимум построчно</a>
+    <a href="#c3"><span class="num">3</span>Расширения построчно</a>
+    <a href="#c4"><span class="num">4</span>Как читать оценки</a>
+    <div class="grp">Связанные</div>
+    <a href="decisions-appendix.html"><span class="num">А</span>Решения</a>
+    <a href="config-complexity.html"><span class="num">Б</span>Сложность</a>
+    <a href="plan-work-testing.html"><span class="num">В</span>План работ</a>
+    <a href="axes-detail.html"><span class="num">Г</span>Оси подробно</a>
+    <a href="transferability-map.html"><span class="num">Е</span>Карта переносимости</a>
+  </nav>
+
+  <div>
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Разделы">☰</button>
+      <div>
+        <h1>Приложение Д. Минимум и расширения</h1>
+        <div class="sub">Разработка и тестирование считаются раздельно</div>
+      </div>
+      <div class="right">
+        <button class="ghost" id="pMin">Только минимум</button>
+        <button class="ghost" id="pWave1">Волна 1</button>
+        <button class="ghost" id="pAll">Всё</button>
+      </div>
+    </div>
+
+    <main>
+      <h2 class="h" id="c1">1. Калькулятор</h2>
+      <p class="lead">Ядро выключить нельзя — это обязательный минимум из приложения А, он же страховочный каркас. Расширения включаются поштучно; зависимые включаются автоматически. Оценки в рабочих днях одного исполнителя с Claude Code.</p>
+      <div class="calc">
+        <div class="panel" id="items"></div>
+        <div class="res">
+          <div class="panel">
+            <div class="rc core"><div class="l">Ядро — обязательный минимум</div><div class="v" id="rCore">—</div><div class="n" id="rCoreN">—</div></div>
+            <div class="rc ext"><div class="l">Расширения</div><div class="v" id="rExt">—</div><div class="n" id="rExtN">—</div></div>
+            <div class="rc tot"><div class="l">Итого объём работ</div><div class="v" id="rTot">—</div><div class="n" id="rTotN">—</div></div>
+            <div class="split">
+              <div class="rc"><div class="l">Разработка</div><div class="v" id="rDev">—</div></div>
+              <div class="rc"><div class="l">Тестирование</div><div class="v" id="rTest">—</div></div>
+            </div>
+            <div class="split">
+              <div class="rc"><div class="l">Календарно, 1 поток</div><div class="v" id="rW1">—</div></div>
+              <div class="rc"><div class="l">Живых сценариев</div><div class="v" id="rLive">—</div></div>
+            </div>
+            <div class="fnote" id="fnote"></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h" id="c2">2. Обязательный минимум построчно</h2>
+      <p class="lead">Девять требований из приложения А с оценкой разработки и тестирования по каждому. Столбец «носитель» показывает, внутри какого блока ядра требование живёт — само по себе требование не существует в отрыве от кода, который оно защищает.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Требование</th><th class="num">Разр.</th><th class="num">Тест</th><th>Носитель</th><th>Чем проверяется</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Авторизация кабинета</b><br><span style="color:var(--soft);font-size:12.5px">seller_id только из токена, проверка владения на каждой записи</span></td><td class="num">1,5</td><td class="num">1</td><td>Кабинет</td><td>Перенос готового модуля: 15 автотестов есть. Живьём — попытка записи в чужой магазин</td></tr>
+          <tr><td><b>2. Фильтр ответов агента</b><br><span style="color:var(--soft);font-size:12.5px">детерминированный, перед отправкой, с журналом</span></td><td class="num">2,5</td><td class="num">1,5</td><td>Агент-ответчик</td><td>Полный перебор запрещённых конструкций на L1 плюс инвариант «ответ чист»</td></tr>
+          <tr><td><b>3. Адаптер платежей</b><br><span style="color:var(--soft);font-size:12.5px">четыре операции, включая возврат и статус</span></td><td class="num">4</td><td class="num">1,5</td><td>Платёжный слой</td><td>Заглушка второго провайдера реализует тот же интерфейс — это и есть доказательство</td></tr>
+          <tr><td><b>4. Поле режима исполнения у SKU</b><br><span style="color:var(--soft);font-size:12.5px">даже если каталог пока в одном режиме</span></td><td class="num">0,5</td><td class="num">0,5</td><td>Каталог</td><td>Тест: смена значения меняет источник остатка и не требует правок в других местах</td></tr>
+          <tr><td><b>5. Единый остаток и правило резерва</b><br><span style="color:var(--soft);font-size:12.5px">товар не продаётся дважды</span></td><td class="num">2</td><td class="num">1</td><td>Каталог</td><td>Инвариант остатка на всех сочетаниях плюс живой сценарий параллельной продажи</td></tr>
+          <tr><td><b>6. Конфиг бренда отдельно от кода</b><br><span style="color:var(--soft);font-size:12.5px">ни одной бренд-зависимой константы</span></td><td class="num">1,5</td><td class="num">0,5</td><td>Каркас</td><td>Автотест: поиск названия бренда по исходникам вне конфига даёт ноль совпадений</td></tr>
+          <tr><td><b>7. Серверный прокси для ключей</b><br><span style="color:var(--soft);font-size:12.5px">ключи не попадают в браузер</span></td><td class="num">1</td><td class="num">0,5</td><td>Каркас</td><td>Проверка исходников страницы и сетевых запросов на приёмке</td></tr>
+          <tr><td><b>8. Документы на витрине</b><br><span style="color:var(--soft);font-size:12.5px">до открытия приёма платежей</span></td><td class="num">1</td><td class="num">0,25</td><td>Витрина</td><td>Чек-лист: все документы доступны, согласие фиксируется</td></tr>
+          <tr><td><b>9. Мобильная вёрстка витрины</b><br><span style="color:var(--soft);font-size:12.5px">не адаптив по остаточному принципу</span></td><td class="num">2</td><td class="num">1</td><td>Витрина</td><td>Проход человеком с телефона — обязательный сценарий L4</td></tr>
+          <tr class="grp"><td>Итого по девяти требованиям</td><td class="num">16</td><td class="num">7,75</td><td colspan="2">≈ 24 дня — это цена качества, а не функциональности</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn-box">
+        <b>Почему в калькуляторе ядро больше 24 дней</b>
+        Требования не висят в воздухе: авторизация нужна кабинету, мобильная вёрстка — витрине, поле режима — каталогу. В калькуляторе ядро включает и сами эти носители в минимальном виде, то есть работающий магазин без интеграций и агентов. Двадцать четыре дня — это надбавка за то, чтобы сделать правильно, поверх кода, который пишется в любом случае.
+      </div>
+
+      <h2 class="h" id="c3">3. Расширения построчно</h2>
+      <p class="lead">Каждое расширение — самостоятельная единица с зависимостями. Столбец «живых» показывает, сколько сценариев добавляется в ту самую матрицу приёмки, которую нельзя перебрать машиной.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Расширение</th><th class="num">Разр.</th><th class="num">Тест</th><th class="num">Живых</th><th>Зависит от</th><th>Что появляется у клиента</th></tr></thead>
+        <tbody id="extTable"></tbody>
+      </table></div>
+
+      <h2 class="h" id="c4">4. Как читать эти оценки</h2>
+      <p class="lead">Три оговорки, без которых цифры вводят в заблуждение.</p>
+      <div class="ok-box">
+        <b>Тестирование — это не проверка руками</b>
+        В столбце «тест» — написание автотестов слоёв L1 и L2 и подготовка живых сценариев. Прогон автотестов занимает секунды и в оценку не входит. Живая приёмка идёт отдельным этапом и считается в часах: около 25 минут на сценарий.
+      </div>
+      <p><b>Соотношение примерно один к двум.</b> На каждые два дня разработки приходится день тестирования — и это не запас, а норма для системы, где ошибка стоит денег или блокировки аккаунта. Если подрядчик закладывает меньше, тестов не будет, будет ручная проверка счастливого пути.</p>
+      <p><b>Календарь считается делением на пять, а не на восемь.</b> Рабочий день не бывает полным: согласования, ожидание ключей, ответы заказчика. Второй поток даёт выигрыш примерно в полтора раза, а не вдвое — интеграции зависят от каталога и кабинета.</p>
+      <p><b>Оценки предполагают закрытые вопросы.</b> Шестнадцать блокирующих из вопросника и двенадцать сочетаний неопределённой семантики. Каждый незакрытый — либо простой, либо переделка после того, как разработчик выбрал поведение сам.</p>
+
+      <footer>
+        Приложение Д к техническому заданию «У Нас Вкус» ·
+        <a href="decisions-appendix.html">приложение А</a> ·
+        <a href="config-complexity.html">Б</a> ·
+        <a href="plan-work-testing.html">В</a> ·
+        <a href="axes-detail.html">Г</a>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+/* dev — разработка, test — написание тестов, live — живых сценариев приёмки */
+const ITEMS=[
+ // ЯДРО
+ {id:'k1', g:'core', n:'Каркас и конфиг бренда', s:'репозиторий, окружения, CI, серверный прокси ключей', req:'6, 7', dev:[2.5,3.5], test:1, live:0},
+ {id:'k2', g:'core', n:'Каталог и единый остаток', s:'схема SKU, поле режима исполнения, буфер резерва, импорт', req:'4, 5', dev:[6,7], test:2, live:1},
+ {id:'k3', g:'core', n:'Витрина базовая + мобайл', s:'каталог, карточка, корзина, наборы, документы', req:'8, 9', dev:[4,5], test:2, live:1},
+ {id:'k4', g:'core', n:'Кабинет с авторизацией', s:'вход, товары, цены, заказы, проверка владения', req:'1', dev:[6,7], test:2, live:1},
+ {id:'k5', g:'core', n:'Платёжный слой', s:'интерфейс из четырёх операций, ЮKassa, чеки, заглушка Системы', req:'3', dev:[3.5,3.5], test:1.5, live:1},
+
+ // РАСШИРЕНИЯ
+ {id:'e1', g:'Ozon', n:'Цены и остатки на площадке', s:'клиент API, синхронизация, алерты, деградация', dev:[3,3], test:1, live:2, dep:['k2','k4'],
+  cl:'Товар на площадке всегда с актуальной ценой и остатком без ручного ввода'},
+ {id:'e2', g:'Ozon', n:'Заказы FBS и FBO', s:'вебхуки, статусы, отгрузка, разделение смешанной корзины', dev:[4,5], test:1.5, live:3, dep:['e1'],
+  cl:'Заказы площадки приходят в тот же кабинет, что и свои — одна очередь вместо двух окон'},
+ {id:'e3', g:'Ozon', n:'Отзывы, чаты и агент-ответчик', s:'чтение, генерация, фильтр шести правил, очередь модерации, журнал', req:'2', dev:[4,5], test:2, live:1, dep:['e1','e5'],
+  cl:'Похвала закрывается автоматически, критика приходит человеку — экономия примерно пятнадцати из шестнадцати ответов'},
+ {id:'e4', g:'Ozon', n:'Wildberries вторым маркетплейсом', s:'второй клиент API поверх той же модели', dev:[5,6], test:2, live:2, dep:['e2'],
+  cl:'Второй канал сбыта на том же каталоге и остатке'},
+
+ {id:'e5', g:'Агенты', n:'Агент витрины на живом каталоге', s:'серверный прокси, лимиты, журнал диалогов', dev:[1.5,1.5], test:1, live:1, dep:['k3'],
+  cl:'Покупатель собирает набор фразой; в кабинете видно долю и чек заказов от агента'},
+ {id:'e6', g:'Агенты', n:'Агент-аналитик кабинета', s:'паттерны отзывов, проблемные позиции, регулярный отчёт', dev:[2,3], test:1, live:0, dep:['e3'],
+  cl:'Разбор двух тысяч отзывов автоматически вместо ручного анализа раз в полгода'},
+ {id:'e7', g:'Агенты', n:'Переключатель автономии в кабинете', s:'порог как настройка вместо правки конфига', dev:[1,1], test:0.25, live:0, dep:['e3'],
+  cl:'Режим ответов меняется без разработчика'},
+
+ {id:'e8', g:'Каналы и продажи', n:'Telegram-бот и общая корзина', s:'клон бота, синхронизация по телефону, заказы в общую очередь', dev:[3.5,4.5], test:1.5, live:1, dep:['k5'],
+  cl:'Канал без комиссии площадки и прямой контакт с покупателем'},
+ {id:'e9', g:'Каналы и продажи', n:'Наборы как отдельные позиции', s:'бандлы с собственной ценой и остатком, решение ценового паритета', dev:[1,2], test:0.5, live:0, dep:['k2'],
+  cl:'Средний чек выше, а скидка за набор не роняет индекс цен на площадке'},
+
+ {id:'e10', g:'Расчёты', n:'Второй адаптер — Система и эскроу', s:'реализация интерфейса, статусы эскроу, связь с клирингом', dev:[3,4], test:1.5, live:2, dep:['k5'],
+  cl:'Гарантия для покупателя как аргумент в продаже плюс доступ к каталогу и агентному каналу Системы'},
+ {id:'e11', g:'Расчёты', n:'Автовозврат по правилу', s:'порог суммы, срок, счётчик на клиента', dev:[1,2], test:0.5, live:1, dep:['k5'],
+  cl:'Мгновенный возврат вместо ожидания оператора — снимает негатив до того, как он станет отзывом'},
+
+ {id:'e12', g:'Остаток', n:'Общий пул вместо буфера', s:'атомарное списание, обработка гонок, мгновенная обратная синхронизация', dev:[4,4], test:1.5, live:2, dep:['e1'],
+  cl:'Страховой запас перестаёт простаивать — вся партия в продаже во всех каналах'},
+
+ {id:'e13', g:'White-label', n:'Мастер онбординга селлера', s:'провижининг адреса, импорт с сопоставлением колонок, проверка ключей, контрольный заказ', dev:[5,6], test:1.5, live:1, dep:['e1','k4'],
+  cl:'Новый селлер запускается за тридцать минут сам — лицензия становится продуктом, а не проектом'}
+];
+const CORE=ITEMS.filter(i=>i.g==='core').map(i=>i.id);
+const WAVE1=['e1','e2','e5','e9'];
+const state=Object.fromEntries(ITEMS.map(i=>[i.id, CORE.includes(i.id)||WAVE1.includes(i.id)]));
+
+function ensureDeps(){
+  let changed=true;
+  while(changed){ changed=false;
+    ITEMS.forEach(i=>{ if(state[i.id]&&i.dep) i.dep.forEach(d=>{ if(!state[d]){ state[d]=true; changed=true; } }); });
+  }
+}
+const rng=d=>d[0]===d[1]?String(d[0]):d[0]+'–'+d[1];
+function render(){
+  ensureDeps();
+  const groups=[...new Set(ITEMS.map(i=>i.g))];
+  document.getElementById('items').innerHTML=groups.map(g=>{
+    const label=g==='core'?'ЯДРО · ОБЯЗАТЕЛЬНЫЙ МИНИМУМ':g.toUpperCase();
+    const hint=g==='core'?'<span>выключить нельзя</span>':'';
+    return `<div class="ctl-h">${label}${hint}</div>`+ITEMS.filter(i=>i.g===g).map(i=>`
+      <div class="it ${state[i.id]?'':'off'}">
+        <button class="tgl ${i.g==='core'?'lock':''}" data-it="${i.id}" aria-pressed="${state[i.id]}" ${i.g==='core'?'disabled':''} aria-label="${i.n}"></button>
+        <div class="nm">${i.n}${i.req?`<em>п. ${i.req}</em>`:''}<span>${i.s}</span></div>
+        <div class="d"><b>${rng(i.dev)}</b> + ${i.test}</div>
+      </div>`).join('');
+  }).join('');
+
+  document.getElementById('extTable').innerHTML=groups.filter(g=>g!=='core').map(g=>
+    `<tr class="grp"><td colspan="6">${g}</td></tr>`+
+    ITEMS.filter(i=>i.g===g).map(i=>`<tr>
+      <td><b>${i.n}</b><br><span style="color:var(--soft);font-size:12.5px">${i.s}</span></td>
+      <td class="num">${rng(i.dev)}</td><td class="num">${i.test}</td><td class="num">${i.live||'—'}</td>
+      <td>${(i.dep||[]).map(d=>ITEMS.find(x=>x.id===d).n).join(', ')||'ядро'}</td>
+      <td>${i.cl||''}</td></tr>`).join('')).join('');
+  calc();
+}
+function calc(){
+  const on=ITEMS.filter(i=>state[i.id]);
+  const core=on.filter(i=>i.g==='core'), ext=on.filter(i=>i.g!=='core');
+  const sum=arr=>({
+    lo:arr.reduce((a,i)=>a+i.dev[0],0), hi:arr.reduce((a,i)=>a+i.dev[1],0),
+    t:arr.reduce((a,i)=>a+i.test,0), live:arr.reduce((a,i)=>a+(i.live||0),0)
+  });
+  const c=sum(core), e=sum(ext);
+  const devLo=c.lo+e.lo, devHi=c.hi+e.hi, test=c.t+e.t;
+  const totLo=devLo+test, totHi=devHi+test;
+  const mid=(totLo+totHi)/2;
+  const live=4+c.live+e.live;                       // 4 базовых профиля всегда
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('rCore',(c.lo+c.t)+'–'+(c.hi+c.t)+' дн.'); set('rCoreN','разработка '+c.lo+'–'+c.hi+' · тесты '+c.t);
+  set('rExt', ext.length?((e.lo+e.t)+'–'+(e.hi+e.t)+' дн.'):'0 дн.');
+  set('rExtN', ext.length+' включено');
+  set('rTot', totLo+'–'+totHi+' дн.'); set('rTotN','≈ '+Math.round(mid)+' дней объёма');
+  set('rDev', devLo+'–'+devHi); set('rTest', test.toString().replace('.',','));
+  set('rW1', (Math.round(mid/5*10)/10)+' нед.');
+  set('rLive', live);
+  document.getElementById('fnote').innerHTML=
+    'Живая приёмка: '+live+' × 25 мин ≈ '+(Math.round(live*25/60*10)/10)+' ч. '+
+    'Прогон автотестов — секунды, в оценку не входит. Сумма разработки и тестов сходится с оценками этапов приложения В, где они даны одной цифрой.';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.it){ if(CORE.includes(b.dataset.it)) return; state[b.dataset.it]=!state[b.dataset.it]; render(); return; }
+  if(b.id==='pMin'){ ITEMS.forEach(i=>state[i.id]=CORE.includes(i.id)); render(); return; }
+  if(b.id==='pWave1'){ ITEMS.forEach(i=>state[i.id]=CORE.includes(i.id)||WAVE1.includes(i.id)); render(); return; }
+  if(b.id==='pAll'){ ITEMS.forEach(i=>state[i.id]=true); render(); return; }
+  if(b.id==='burger'){ document.getElementById('side').classList.toggle('open'); }
+});
+render();
+</script>
+</body>
+</html>
