@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель партнёров: план, факт, разрыв, задача</title>
+<meta name="description" content="Инструмент узла: план месяца партнёру в клиентах, факт баллов из выгрузки кабинета, разрыв из четырёх частей и одна задача на неделю по каждому партнёру.">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--ok:#0f6e56;--ok-soft:#e1f5ee;--warn:#8a5a00;--warn-soft:#fdf3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:940px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:27px;line-height:1.25;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:32px 0 10px;font-weight:600}
+h3{font-size:16px;margin:18px 0 6px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 18px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.big{font-size:32px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.med{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.k{font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--accent-soft);color:var(--accent)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+input[type=number]{width:100%;max-width:92px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+button{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+button:hover{background:#f3f4f6}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sw button{border:0;border-radius:0;padding:5px 10px;font-size:12.5px;background:#fff;color:var(--mute);border-right:1px solid var(--line)}
+.sw button:last-child{border-right:0}
+.sw button.on{background:var(--ink);color:#fff}
+.sw button.on.half{background:var(--warn);color:#fff}
+.fld{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fld:last-child{border-bottom:0}
+.fld label{font-size:13.5px;line-height:1.45}
+.fld .u{color:var(--mute);font-size:12px;display:block}
+.pk{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;background:#fff}
+.pk .ph{padding:11px 15px;background:#f6f7f9;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pk .ph b{font-size:15.5px}
+.pk .ph .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:14px}
+.pr{padding:12px 15px;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr.on{background:#fcfdfc}
+.pr .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pr .t{font-weight:600;font-size:14.5px;flex:1;min-width:200px}
+.pr .act{font-size:13.5px;margin:5px 0 0;line-height:1.55}
+.pr .s{font-size:13px;color:#3f444d;margin:6px 0 0;padding:7px 11px;background:#f8f9fb;border-left:2px solid var(--line);border-radius:0 6px 6px 0}
+.pr .mt{font-size:12.5px;color:var(--mute);margin:6px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+.pr .mt b{color:var(--ink)}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:4px;width:16px;height:16px;flex:0 0 auto}
+.chk .n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.chk.done span{color:var(--mute);text-decoration:line-through}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:640px){#tm{min-width:560px}}
+.bn{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;line-height:1.6}
+.bn b{color:var(--accent)}
+.okb{border-left:3px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;line-height:1.6}
+a{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0;margin:12px 0;background:#fff}
+summary{padding:11px 15px;cursor:pointer;font-weight:600;font-size:15px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .in{padding:12px 15px}
+
+.pcard{border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.pcard .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid var(--line)}
+.pcard .ph input.nm{font:inherit;font-size:15px;font-weight:600;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 6px;min-width:150px;flex:1}
+.pcard .ph input.nm:hover{border-color:var(--line);background:#fff}
+.pcard .bd{padding:12px 14px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.blk{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.blk.fromcab{border-color:#bfe3d6;background:var(--ok-soft)}
+.blk.fromsay{border-color:#f0ddb6;background:var(--warn-soft)}
+.blk h4{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--mute);text-transform:none}
+.cls{display:grid;grid-template-columns:22px minmax(0,1fr) 78px;gap:6px;align-items:center;padding:3px 0;font-size:13.5px}
+.cls b{font-weight:700}
+.gap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:700px){.gap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gp{border-radius:10px;padding:8px 10px;background:#f6f7f9}
+.gp .v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.gp .l{font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.gp.hot{background:var(--accent-soft)}
+.gp.hot .v{color:var(--accent)}
+.task{margin-top:10px;padding:9px 12px;border-left:3px solid var(--ink);background:#f8f9fb;border-radius:0 8px 8px 0;font-size:14px;line-height:1.55}
+.task b{font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.st .v{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.st .l{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
+textarea{width:100%;min-height:110px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:9px 11px;border:1px solid var(--line);border-radius:8px;resize:vertical;color:var(--ink);background:#fff}
+select{font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=date]{font:inherit;font-size:13px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=number].w{max-width:66px}
+.del{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;padding:2px 6px;cursor:pointer}
+.del:hover{color:var(--accent);background:transparent}
+.lead a,.hint a{color:var(--accent)}
+</style></head><body><div class="wrap">
+<h1>Панель партнёров: план, факт, разрыв, задача</h1>
+<p class="lead">План месяца ставится партнёру в клиентах — он их контролирует. Факт берётся из выгрузки кабинета — это баллы, и это единственное, что можно проверить. Разница раскладывается на четыре части, и каждая часть превращается в одну задачу на неделю.</p>
+
+<div class="bn"><b>Кабинет показывает баллы, но не показывает, из каких клиентов они сложились.</b> Поэтому в панели две колонки факта: зелёная — из выгрузки, её можно предъявить; жёлтая — со слов партнёра, она нужна только чтобы понять, <em>где</em> потерялось. Если жёлтая обещает больше, чем даёт зелёная, панель это покажет сама.</div>
+
+<h2>Сводка узла</h2>
+<div class="sum" id="sum"></div>
+<div class="row">
+ <label class="note">Мой уровень <select id="myLv"></select></label>
+ <span class="note">ставка за первое поколение: <b class="k" id="myRate">27 ₽</b></span>
+ <span class="note">месяц <input type="month" id="mon" style="font:inherit;font-size:13px;padding:4px 7px;border:1px solid var(--line);border-radius:6px"></span>
+</div>
+
+<h2>Выгрузка из кабинета</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Скопируйте из выгрузки два столбца — фамилию и личные баллы за месяц — и вставьте сюда. Разделитель любой: табуляция, точка с запятой или несколько пробелов. Третьим числом можно добавить баллы его команды, если они в выгрузке есть.</p>
+<textarea id="imp" placeholder="Иванова 118&#10;Петров;64&#10;Сидорова	212	340"></textarea>
+<div class="row">
+ <button id="bImp">Разнести по партнёрам</button>
+ <button id="bImpNew">Разнести и добавить незнакомых</button>
+ <span class="note" id="impMsg"></span>
+</div>
+<p class="hint">Совпадение ищется по фамилии, регистр и лишние пробелы не мешают. Ничего не затирается молча: сколько строк легло и сколько не нашлось — написано рядом с кнопкой.</p>
+</div>
+
+<h2>Партнёры</h2>
+<div class="row">
+ <button id="bAdd">Добавить партнёра</button>
+ <button id="b20">Поставить двадцать строк</button>
+ <button id="bClr">Очистить всё</button>
+ <span class="note">Всё сохраняется в этом браузере.</span>
+</div>
+<div id="list"></div>
+
+<h2>Что делать на этой неделе</h2>
+<p class="note">Пять партнёров с самым большим разрывом. Задача берётся из той части разрыва, которая больше всех.</p>
+<div id="top"></div>
+<h2>Как этим пользоваться</h2>
+
+<h3>План ставится в клиентах, а не в рублях</h3>
+<p>Рубли партнёр не контролирует: они зависят от его уровня, от ставки и от того, когда банк закроет месяц. Клиентов он контролирует полностью. Поэтому в плане стоят четыре числа — сколько человек каждого класса он берёт за месяц, — а рубли считаются сами. Ступень подставляет эти числа из <a href="ladder.html">лестницы</a>, дальше их можно править руками под конкретного человека.</p>
+
+<h3>Разрыв раскладывается на четыре части, и сумма сходится до рубля</h3>
+<p><b>Не сделано</b> — клиентов не нашли. Переносится в план следующего месяца.<br>
+<b>Потеряно на сроках</b> — клиент оформлен, но баллов не дал: не активировал карту, не выполнил условие, сгорело окно. Вернуть нельзя.<br>
+<b>В резерве</b> — в работе, окно ещё открыто. Закрывается до конца срока.<br>
+<b>Падение ставки</b> — недобор до уровня бьёт не только по недостающим баллам, но и по всем уже заработанным. Это следствие первых трёх, но считать его надо отдельно: именно он даёт самый сильный довод в последнюю неделю месяца.</p>
+
+<h3>Зелёное и жёлтое</h3>
+<p>Зелёное — из выгрузки, проверяемое. Жёлтое — со слов. Панель сравнивает одно с другим и ставит метку «со слов больше», когда заявленные оформления не подтверждаются баллами. Это не обвинение: чаще всего разница и есть сгоревшая активация, то есть вторая часть разрыва.</p>
+
+<h3>Чего панель не знает</h3>
+<p>Она не знает, что именно в выгрузке кабинета: столбцы надо будет назвать один раз, после первой настоящей выгрузки. Она считает баллы по классам как 13, 15, 25 и 90 — без доплат за выполненные условия, поэтому план в баллах может расходиться с <a href="ladder.html">лестницей</a> на несколько баллов; план в баллах можно поправить руками. Порог уровня она берёт по сумме личных баллов и баллов команды, как в <a href="guide.html">инструкции</a>.</p>
+
+<p class="hint">Рядом: <a href="work.html">личный план продаж</a> · <a href="sales-v1.html">практики и классы</a> · <a href="cycle.html">цикл месяца целиком</a> · <a href="ladder.html">лестница и ступени</a> · <a href="guide.html">уровни банка</a> · <a href="calc2.html">модель баллов и денег</a></p>
+</div>
+<script>
+(function(){
+var PTS={a:13,b:15,c:25,d:90}, CONT={a:4,b:10,c:29,d:81}, HRS={a:1.0,b:1.6,c:2.4,d:6.0};
+var LV=[['А1',40,100,0,0],['А2',60,102,0,0],['А3',100,105,10,0],['А4',200,110,25,5],
+        ['А5',300,115,25,10],['А6',500,120,27,15],['А7',1200,125,30,20],['А8',2400,130,40,25],
+        ['А9',5000,135,50,30],['А10',10000,140,60,30]];
+var QUAL=40;
+var STEPS={
+ C1:{t:'С1 Старт',        a:5,b:0,c:0,d:0, team:0},
+ C2:{t:'С2 Продавец',     a:6,b:3,c:1,d:0, team:0},
+ C3:{t:'С3 Наставник',    a:6,b:3,c:1,d:0, team:400},
+ C4:{t:'С4 Структура',    a:3,b:2,c:1,d:0, team:2355},
+ C5:{t:'С5 Сеть',         a:4,b:3,c:2,d:0, team:2850}
+};
+var KEY='partners_v1', S={my:5,mon:'',rows:[]};
+
+function lvIdx(p){var i=-1,k;for(k=0;k<LV.length;k++){if(p>=LV[k][1])i=k;}return i;}
+function ownRate(p){var i=lvIdx(p);return i<0?0:LV[i][2];}
+function lvName(p){var i=lvIdx(p);return i<0?'ниже А1':LV[i][0];}
+function nextLv(p){var i=lvIdx(p);return i>=LV.length-1?null:LV[i+1];}
+function money(v){v=Math.round(v);return v.toLocaleString('ru-RU')+' ₽';}
+function num(v){return (Math.round(v*10)/10).toLocaleString('ru-RU');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function daysSince(d){if(!d)return null;var t=Date.parse(d+'T00:00:00');if(isNaN(t))return null;return Math.floor((Date.now()-t)/86400000);}
+
+function blank(n){return {n:n||'',st:'C1',pa:5,pb:0,pc:0,pd:0,pts:'',tp:0,oa:0,ob:0,oc:0,od:0,res:0,fact:0,team:0,last:''};}
+
+function calc(r){
+ var o={};
+ o.planCl=(+r.pa||0)+(+r.pb||0)+(+r.pc||0)+(+r.pd||0);
+ o.planAuto=(+r.pa||0)*PTS.a+(+r.pb||0)*PTS.b+(+r.pc||0)*PTS.c+(+r.pd||0)*PTS.d;
+ o.P = r.pts==='' || r.pts===null ? o.planAuto : (+r.pts||0);
+ o.cont=(+r.pa||0)*CONT.a+(+r.pb||0)*CONT.b+(+r.pc||0)*CONT.c+(+r.pd||0)*CONT.d;
+ o.hrs=(+r.pa||0)*HRS.a+(+r.pb||0)*HRS.b+(+r.pc||0)*HRS.c+(+r.pd||0)*HRS.d;
+ o.O=(+r.oa||0)*PTS.a+(+r.ob||0)*PTS.b+(+r.oc||0)*PTS.c+(+r.od||0)*PTS.d;
+ o.R=+r.res||0; o.F=+r.fact||0; o.TF=+r.team||0; o.TP=+r.tp||0;
+ o.Rp=ownRate(o.P+o.TP); o.Rf=ownRate(o.F+o.TF);
+ o.lvP=lvName(o.P+o.TP); o.lvF=lvName(o.F+o.TF);
+ o.qual=o.F>=QUAL;
+ o.planMoney=o.P*o.Rp; o.factMoney=o.qual?o.F*o.Rf:0;
+ o.total=o.planMoney-o.factMoney;
+ o.g2=Math.max(0,o.O-o.F)*o.Rp;
+ o.g3=o.R*o.Rp;
+ o.g4=o.qual?Math.max(0,o.Rp-o.Rf)*o.F:o.F*o.Rp;
+ o.g1=o.total-o.g2-o.g3-o.g4;
+ o.said=o.O-o.F;
+ var nl=nextLv(o.F+o.TF);
+ o.need=nl?nl[1]-(o.F+o.TF):0; o.nextName=nl?nl[0]:''; o.nextRate=nl?nl[2]:0;
+ o.upGain=nl?(nl[2]-o.Rf)*o.F+o.need*nl[2]:0;
+ o.silent=daysSince(r.last);
+ return o;
+}
+
+function taskOf(r,o){
+ if(o.total<=0) return {t:'Плана достиг. Следующая ступень и второе предложение каждому клиенту.',l:'sales-v1.html#p1',k:'ok'};
+ var m=Math.max(o.g1,o.g2,o.g3,o.g4);
+ if(!o.qual) return {t:'Не взят порог: '+num(QUAL-o.F)+' Б до сорока. Без них выплата за месяц ноль. Самое дешёвое — доп. условия уже оформленным.',l:'sales-v1.html#p19',k:'bad'};
+ if(m===o.g3&&o.g3>0) return {t:num(o.R)+' Б в работе, окно ещё открыто — '+money(o.g3)+'. Дожать до конца срока: заявку заполнять при человеке, а не после.',l:'sales-v1.html#p6',k:'warn'};
+ if(m===o.g2&&o.g2>0) return {t:'Оформлено на '+num(o.O)+' Б, начислено '+num(o.F)+' Б. Разница '+money(o.g2)+' сгорела на условиях. Звонок на третий день и чек-лист из четырёх строк каждому.',l:'sales-v1.html#p18',k:'bad'};
+ if(m===o.g4&&o.g4>0) return {t:'Не хватает '+num(o.need)+' Б до '+o.nextName+'. Это не '+money(o.need*o.nextRate)+', а '+money(o.upGain)+': подорожает весь месяц задним числом.',l:'sales-v1.html#p1',k:'warn'};
+ return {t:'Клиентов не найдено на '+money(Math.max(0,o.g1))+'. Выписать базу на бумагу и разметить по поводам: платит за карту, есть ИП, меняет работу, покупает машину.',l:'sales-v1.html#p13',k:''};
+}
+function clsRow(lab,key,val,i,grp){
+ return '<div class="cls"><b>'+lab+'</b><span class="note">'+grp+'</span>'+
+  '<input type="number" min="0" step="1" class="w" data-i="'+i+'" data-f="'+key+'" value="'+(val||0)+'"></div>';
+}
+
+function cardHTML(r,i){
+ var o=calc(r), t=taskOf(r,o), tags='';
+ if(!o.qual) tags+='<span class="tag bad">не квалифицирован</span> ';
+ else tags+='<span class="tag ok">квалифицирован</span> ';
+ if(o.said>0.5) tags+='<span class="tag warn">со слов больше на '+num(o.said)+' Б</span> ';
+ if(o.silent!==null&&o.silent>14) tags+='<span class="tag bad">молчит '+o.silent+' дн.</span> ';
+ var opts='';
+ for(var k in STEPS) opts+='<option value="'+k+'"'+(r.st===k?' selected':'')+'>'+STEPS[k].t+'</option>';
+ var parts=[['Не сделано',o.g1,'клиентов не нашли'],['Потеряно на сроках',o.g2,'оформлено, баллов нет'],
+            ['В резерве',o.g3,'в работе, окно открыто'],[o.qual?'Падение ставки':'Порог не взят',o.g4,o.qual?'бьёт по всем баллам':'выплата ноль']];
+ var mx=Math.max(o.g1,o.g2,o.g3,o.g4);
+ var gaps=parts.map(function(p){
+   return '<div class="gp'+(p[1]===mx&&p[1]>0?' hot':'')+'"><div class="v">'+money(p[1])+'</div><div class="l">'+p[0]+'<br>'+p[2]+'</div></div>';
+ }).join('');
+ return '<div class="pcard" data-i="'+i+'">'+
+ '<div class="ph"><input class="nm" data-i="'+i+'" data-f="n" value="'+esc(r.n)+'" placeholder="Фамилия партнёра">'+
+   '<select data-i="'+i+'" data-f="st">'+opts+'</select>'+
+   '<span class="note">разговор <input type="date" data-i="'+i+'" data-f="last" value="'+esc(r.last)+'"></span>'+
+   '<span style="flex:1"></span>'+tags+
+   '<button class="del" data-del="'+i+'" title="Убрать">×</button></div>'+
+ '<div class="bd"><div class="cols3">'+
+  '<div class="blk"><h4>ПЛАН МЕСЯЦА · КЛИЕНТОВ</h4>'+
+   clsRow('A','pa',r.pa,i,'карта, Госуслуги')+clsRow('B','pb',r.pb,i,'кредитка, РКО')+
+   clsRow('C','pc',r.pc,i,'КАСКО, эквайринг')+clsRow('D','pd',r.pd,i,'HR-кандидат')+
+   '<div class="cls" style="border-top:1px solid var(--line);margin-top:6px;padding-top:7px"><b></b><span class="note">своих баллов</span>'+
+     '<input type="number" min="0" class="w" data-i="'+i+'" data-f="pts" value="'+(r.pts===''?'':r.pts)+'" placeholder="'+o.planAuto+'"></div>'+
+   '<div class="cls"><b></b><span class="note">команда, баллов</span><input type="number" min="0" class="w" data-i="'+i+'" data-f="tp" value="'+(r.tp||0)+'"></div>'+
+   '<p class="hint" style="margin-top:7px">'+num(o.cont)+' контактов · '+num(o.hrs)+' ч · уровень '+o.lvP+' · '+money(o.planMoney)+'</p></div>'+
+  '<div class="blk fromsay"><h4>СО СЛОВ · ОФОРМЛЕНО</h4>'+
+   clsRow('A','oa',r.oa,i,'карта, Госуслуги')+clsRow('B','ob',r.ob,i,'кредитка, РКО')+
+   clsRow('C','oc',r.oc,i,'КАСКО, эквайринг')+clsRow('D','od',r.od,i,'HR-кандидат')+
+   '<div class="cls" style="border-top:1px solid #f0ddb6;margin-top:6px;padding-top:7px"><b></b><span class="note">в работе, баллов</span>'+
+     '<input type="number" min="0" class="w" data-i="'+i+'" data-f="res" value="'+(r.res||0)+'"></div>'+
+   '<p class="hint" style="margin-top:7px">обещает '+num(o.O)+' Б</p></div>'+
+  '<div class="blk fromcab"><h4>ИЗ ВЫГРУЗКИ · НАЧИСЛЕНО</h4>'+
+   '<div class="cls"><b></b><span class="note">личных баллов</span><input type="number" min="0" class="w" data-i="'+i+'" data-f="fact" value="'+(r.fact||0)+'"></div>'+
+   '<div class="cls"><b></b><span class="note">баллов команды</span><input type="number" min="0" class="w" data-i="'+i+'" data-f="team" value="'+(r.team||0)+'"></div>'+
+   '<p class="hint" style="margin-top:7px">уровень '+o.lvF+' · ставка '+o.Rf+' ₽ · '+money(o.factMoney)+'<br>узлу с него: '+money(o.F*LV[S.my][3])+'</p></div>'+
+ '</div>'+
+ '<div class="gap">'+gaps+'</div>'+
+ '<div class="task"><b>'+(o.total>0?'Разрыв '+money(o.total)+'.':'План выполнен.')+'</b> '+t.t+' <a href="'+t.l+'">открыть практику →</a></div>'+
+ '</div></div>';
+}
+
+function drawSum(){
+ var n=S.rows.length,q=0,F=0,gap=0,sil=0,g=[0,0,0,0];
+ S.rows.forEach(function(r){var o=calc(r);if(o.qual)q++;F+=o.F;if(o.total>0)gap+=o.total;
+  if(o.silent!==null&&o.silent>14)sil++;g[0]+=Math.max(0,o.g1);g[1]+=o.g2;g[2]+=o.g3;g[3]+=o.g4;});
+ var node=F*LV[S.my][3];
+ var tiles=[[n,'партнёров в панели'],[q+' из '+n,'прошли порог 40 Б'],[num(F)+' Б','личных баллов за месяц'],
+  [money(node),'узлу за первое поколение'],[sil,'молчат больше двух недель'],[money(gap),'общий разрыв']];
+ document.getElementById('sum').innerHTML=tiles.map(function(t){
+  return '<div class="st"><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>';}).join('');
+ var top=S.rows.map(function(r,i){return {r:r,o:calc(r),i:i};}).filter(function(x){return x.o.total>0&&x.r.n;})
+   .sort(function(a,b){return b.o.total-a.o.total;}).slice(0,5);
+ document.getElementById('top').innerHTML = top.length? top.map(function(x){
+   var t=taskOf(x.r,x.o);
+   return '<div class="pr"><div class="hd"><div class="t">'+esc(x.r.n)+' · '+STEPS[x.r.st].t+'</div><div class="k" style="font-weight:600">'+money(x.o.total)+'</div></div><div class="act">'+t.t+' <a href="'+t.l+'">практика →</a></div></div>';
+ }).join('') : '<p class="note">Пока нечего показать: добавьте партнёров и впишите факт из выгрузки.</p>';
+}
+function draw(){
+ document.getElementById('list').innerHTML=S.rows.map(cardHTML).join('');
+ drawSum(); save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.rows)S=v;}catch(e){}}
+
+document.getElementById('list').addEventListener('input',function(e){
+ var el=e.target, i=el.getAttribute('data-i'), f=el.getAttribute('data-f');
+ if(i===null||!f) return;
+ var r=S.rows[+i];
+ if(f==='n'||f==='last') r[f]=el.value;
+ else if(f==='pts') r.pts = el.value===''?'':(+el.value||0);
+ else r[f]=+el.value||0;
+ if(f==='n'||f==='last'){drawSum();save();return;}
+ var card=el.closest('.pcard'); var html=cardHTML(r,+i);
+ var tmp=document.createElement('div'); tmp.innerHTML=html;
+ var act=document.activeElement, id=act?act.getAttribute('data-f'):null;
+ card.replaceWith(tmp.firstChild);
+ if(id){var again=document.querySelector('.pcard[data-i="'+i+'"] [data-f="'+id+'"]');
+        if(again){again.focus();try{again.setSelectionRange(again.value.length,again.value.length);}catch(e2){}}}
+ drawSum(); save();
+});
+document.getElementById('list').addEventListener('change',function(e){
+ var el=e.target;
+ if(el.getAttribute('data-f')==='st'){
+  var i=+el.getAttribute('data-i'), s=STEPS[el.value], r=S.rows[i];
+  r.st=el.value; r.pa=s.a; r.pb=s.b; r.pc=s.c; r.pd=s.d; r.tp=s.team; r.pts='';
+  draw();
+ }
+});
+document.getElementById('list').addEventListener('click',function(e){
+ var d=e.target.getAttribute&&e.target.getAttribute('data-del');
+ if(d!==null&&d!==undefined){ S.rows.splice(+d,1); draw(); }
+});
+
+document.getElementById('bAdd').onclick=function(){S.rows.push(blank(''));draw();};
+document.getElementById('b20').onclick=function(){
+ while(S.rows.length<20) S.rows.push(blank(''));
+ draw();
+};
+document.getElementById('bClr').onclick=function(){
+ if(S.rows.length&&!confirm('Убрать всех партнёров и все числа?')) return;
+ S.rows=[]; draw();
+};
+
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я]/g,'');}
+function doImport(addNew){
+ var txt=document.getElementById('imp').value, lines=txt.split(/\r?\n/), hit=0, miss=[], add=0;
+ lines.forEach(function(L){
+  if(!L.trim()) return;
+  var m=L.trim().match(/^(.+?)[\t;,]+\s*(-?\d[\d\s]*)(?:[\t;,]+\s*(-?\d[\d\s]*))?\s*$/)
+      || L.trim().match(/^(.+?)\s{2,}(-?\d[\d\s]*)(?:\s{2,}(-?\d[\d\s]*))?\s*$/)
+      || L.trim().match(/^(\D+?)\s+(\d+)(?:\s+(\d+))?\s*$/);
+  if(!m){miss.push(L.trim().slice(0,28));return;}
+  var nm=m[1].trim(), f=+String(m[2]).replace(/\s/g,''), tm=m[3]!==undefined?+String(m[3]).replace(/\s/g,''):null;
+  var key=norm(nm.split(/\s+/)[0]);
+  var row=null;
+  for(var i=0;i<S.rows.length;i++){
+   var cand=norm(String(S.rows[i].n).split(/\s+/)[0]);
+   if(cand&&key&&(cand===key||cand.indexOf(key)===0||key.indexOf(cand)===0)){row=S.rows[i];break;}
+  }
+  if(!row){ if(!addNew){miss.push(nm.slice(0,28));return;} row=blank(nm); S.rows.push(row); add++; }
+  row.fact=f; if(tm!==null) row.team=tm; hit++;
+ });
+ var msg='Разнесено: '+hit+(add?', добавлено новых: '+add:'');
+ if(miss.length) msg+=' · не нашлось: '+miss.slice(0,6).join(', ')+(miss.length>6?' и ещё '+(miss.length-6):'');
+ document.getElementById('impMsg').textContent=msg;
+ draw();
+}
+document.getElementById('bImp').onclick=function(){doImport(false);};
+document.getElementById('bImpNew').onclick=function(){doImport(true);};
+
+var sel=document.getElementById('myLv');
+sel.innerHTML=LV.map(function(l,i){return '<option value="'+i+'">'+l[0]+' · первое поколение '+l[3]+' ₽</option>';}).join('');
+sel.onchange=function(){S.my=+sel.value;document.getElementById('myRate').textContent=LV[S.my][3]+' ₽';draw();};
+var mon=document.getElementById('mon');
+mon.onchange=function(){S.mon=mon.value;save();};
+
+load();
+sel.value=S.my; document.getElementById('myRate').textContent=LV[S.my][3]+' ₽';
+if(!S.mon){var d=new Date();S.mon=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+mon.value=S.mon;
+if(!S.rows.length) S.rows=[blank('')];
+draw();
+})();
+</script>
+</body></html>
