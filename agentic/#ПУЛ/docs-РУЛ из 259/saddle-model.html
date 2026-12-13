@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Седловая точка: одна модель агента и два режима среды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F2EC;--paper-2:#FBFAF7;--ink:#17222E;--ink-soft:#4A5A6A;--rule:#C9D2DA;--rule-soft:#E2E7EC;
+--blue:#1F5C8B;--blue-pale:#E6EEF5;--green:#2E7D5B;--green-pale:#E4F0EA;--amber:#9A6A16;--amber-pale:#F6EEDD;
+--red:#A33A32;--red-pale:#F7E7E5;--violet:#5B4A8A;--violet-pale:#ECE8F5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);
+background-image:linear-gradient(var(--rule-soft) 1px,transparent 1px),linear-gradient(90deg,var(--rule-soft) 1px,transparent 1px);
+background-size:28px 28px;color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.62}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+header.hero{border-bottom:2px solid var(--ink);margin-bottom:32px;padding:50px 0 25px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--green);margin:0 0 13px}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(28px,4.5vw,42px);line-height:1.13;margin:0 0 15px;letter-spacing:-.015em}
+.standfirst{font-family:"IBM Plex Serif",Georgia,serif;font-size:19px;line-height:1.6;max-width:64ch;color:var(--ink-soft);margin:0}
+.sync{margin:24px 0 0;padding:13px 16px;border:1px solid var(--rule);border-left:4px solid var(--blue);background:var(--paper-2);font-size:13.5px}
+.sync p{margin:0;max-width:none}
+section{margin:0 0 58px;scroll-margin-top:20px}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:26px;line-height:1.22;margin:0 0 6px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--blue);display:block;margin-bottom:7px}
+h3{font-size:18px;font-weight:600;margin:30px 0 10px}
+p{margin:0 0 15px;max-width:72ch}ul,ol{margin:0 0 15px;padding-left:22px;max-width:72ch}li{margin-bottom:7px}
+a{color:var(--blue)}code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.9em}
+code{background:var(--blue-pale);padding:1px 5px;border-radius:2px}
+figure{margin:24px 0}
+.svg-scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--paper-2)}
+.svg-scroll svg{display:block;min-width:700px;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:9px;max-width:72ch;line-height:1.5}
+.note{border:1px solid var(--rule);border-left:4px solid var(--amber);background:var(--amber-pale);padding:14px 17px;margin:20px 0;font-size:14.5px}
+.note.green{border-left-color:var(--green);background:var(--green-pale)}
+.note.blue{border-left-color:var(--blue);background:var(--blue-pale)}
+.note.red{border-left-color:var(--red);background:var(--red-pale)}
+.note h4{margin:0 0 7px;font-size:15.5px}.note p:last-child{margin-bottom:0}
+.scroll{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:14.5px}
+.scroll table{min-width:660px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--blue-pale);font-weight:600;font-size:13.5px}
+tbody tr:nth-child(even){background:var(--paper-2)}
+/* переключатель режима */
+.env{border:1px solid var(--ink);background:var(--paper-2);margin:24px 0}
+.env-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+@media (max-width:620px){.env-tabs{grid-template-columns:1fr}}
+.env-tabs button{font-family:inherit;text-align:left;cursor:pointer;padding:14px 17px;background:var(--paper-2);
+  color:var(--ink);border:0;border-right:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:3px}
+.env-tabs button:hover{background:var(--blue-pale)}
+.env-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper-2)}
+.env-tabs button[aria-selected=true] .et-s{color:#A9BDCE}
+.et-t{font-size:16px;font-weight:600}.et-s{font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.env-body{padding:18px}
+.env-body h4{margin:0 0 10px;font-size:16.5px}
+.env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:14px}
+.env-cell{border-top:2px solid var(--rule);padding-top:9px}
+.env-cell b{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-bottom:4px}
+.env-cell span{font-size:14px}
+.c-h{border-top-color:var(--violet)}.c-t{border-top-color:var(--blue)}.c-s{border-top-color:var(--green)}.c-r{border-top-color:var(--red)}
+.env-ex{margin-top:16px;padding:13px 15px;background:#111A24;color:#D6DEE6;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto}
+.env-ex .c{color:#6B7C8C;font-style:italic}.env-ex .g{color:#A8CFA0}.env-ex .w{color:#E0A16A}
+footer{border-top:2px solid var(--ink);padding-top:20px;font-size:13.5px;color:var(--ink-soft)}
+footer h3{margin-top:0}
+</style></head><body><div class="wrap">
+
+<header class="hero">
+<p class="kicker">Агентный слой · единая модель</p>
+<h1>Седловая точка: почему агент покупателя и агент продавца — одна модель, а различает их среда</h1>
+<p class="standfirst">Казалось, что критерий отбора разводит их необратимо: покупатель сжимает корзину, продавец расширяет. Разный знак, а не разные веса. Но разный знак получается только при горизонте в одну сделку. Растяните горизонт до повторяемости — знак исчезает, остаётся общая величина. И тогда различие переезжает с агента на среду, в которой он работает.</p>
+<div class="sync"><p><b>Связано.</b> Классификатор и две оси — <a href="agents-field-map.html">карта поля агентов</a>. Нейтральность выдачи, ст. 19, и мандаты, ст. 15 — <a href="pravila-agentic-articles-14-21.html">статьи 14–21</a>. Два каталога и роли — <a href="agentic-commerce-architecture.html">архитектура агентного слоя</a>. Эскроу как расчётный контур — <a href="payment-platform-agentic-commerce.html">платёжная платформа</a>.</p></div>
+</header>
+
+<section id="one">
+<span class="sec-num">01</span><h2>Одна операция на всех</h2>
+<p>Любой из четырёх агентов делает одно и то же:</p>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:15px;background:var(--paper-2);border:1px solid var(--rule);padding:13px 16px;max-width:none">профиль(история) × каталог → ранжированный набор позиций</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:22%">Агент</th><th style="width:26%">Чья история</th><th style="width:26%">Чей каталог</th><th>Что на выходе</th></tr></thead>
+<tbody>
+<tr><td><b>Покупателя</b></td><td>мои покупки</td><td>чужой</td><td>корзина</td></tr>
+<tr><td><b>Продавца</b></td><td>продажи моего магазина</td><td>свой</td><td>предложение клиенту</td></tr>
+<tr><td><b>Закупщика магазина</b></td><td>продажи моего магазина</td><td>чужой</td><td>заявка поставщику</td></tr>
+<tr><td><b>Системы</b></td><td>агрегат, ничей</td><td>оба</td><td>выдача</td></tr>
+</tbody></table></div>
+<p>Даже словари совпадают. «Что я обычно беру» и «что обычно берут у меня» — одна и та же статистика, посчитанная с разных концов той же сделки. Ассортимент и корзина — тоже одно: множество позиций с частотами. Меняется только, чьё оно.</p>
+</section>
+
+<section id="saddle">
+<span class="sec-num">02</span><h2>Где исчезает разный знак</h2>
+<p>Сжатие и расширение — не противоположности, а два направления от одной точки. Продавец не хочет продать что попало подороже: ему нужно, чтобы клиент вернулся. Покупатель не хочет дешевле любой ценой: ему нужно то же качество дешевле, а не негодная замена. Оба ищут одно — устойчивое совпадение потребности и предложения.</p>
+
+<figure>
+<div class="svg-scroll">
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Седловая поверхность: по оси состава корзины минимум, по оси горизонта максимум, в центре седловая точка устойчивого совпадения">
+<style>
+.sl{font-family:"IBM Plex Sans",sans-serif;font-size:12px;fill:#4A5A6A}
+.sb{font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;font-weight:600;fill:#17222E}
+</style>
+      <path d="M380.0,152.0 L371.8,146.1 L363.5,140.9 L355.3,136.5 L347.0,132.8 L338.8,129.8 L330.6,127.5 L322.3,125.9 L314.1,125.1 L305.8,125.0 L297.6,125.6 L289.3,126.9 L281.1,129.0 L272.9,131.8 L264.6,135.3 L256.4,139.5 L248.1,144.4 L239.9,150.1 L231.7,156.5 L223.4,163.6 L215.2,171.4 L206.9,180.0 L198.7,189.3 L190.4,199.3 L182.2,210.0" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M404.7,182.0 L396.5,176.1 L388.2,170.9 L380.0,166.5 L371.8,162.8 L363.5,159.8 L355.3,157.5 L347.0,155.9 L338.8,155.1 L330.6,155.0 L322.3,155.6 L314.1,156.9 L305.8,159.0 L297.6,161.8 L289.3,165.3 L281.1,169.5 L272.9,174.4 L264.6,180.1 L256.4,186.5 L248.1,193.6 L239.9,201.4 L231.7,210.0 L223.4,219.3 L215.2,229.3 L206.9,240.0" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M429.4,205.5 L421.2,199.6 L413.0,194.4 L404.7,190.0 L396.5,186.3 L388.2,183.3 L380.0,181.0 L371.8,179.4 L363.5,178.6 L355.3,178.5 L347.0,179.1 L338.8,180.4 L330.6,182.5 L322.3,185.3 L314.1,188.8 L305.8,193.0 L297.6,197.9 L289.3,203.6 L281.1,210.0 L272.9,217.1 L264.6,224.9 L256.4,233.5 L248.1,242.8 L239.9,252.8 L231.7,263.5" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M454.2,222.5 L445.9,216.6 L437.7,211.4 L429.4,207.0 L421.2,203.3 L413.0,200.3 L404.7,198.0 L396.5,196.4 L388.2,195.6 L380.0,195.5 L371.8,196.1 L363.5,197.4 L355.3,199.5 L347.0,202.3 L338.8,205.8 L330.6,210.0 L322.3,214.9 L314.1,220.6 L305.8,227.0 L297.6,234.1 L289.3,241.9 L281.1,250.5 L272.9,259.8 L264.6,269.8 L256.4,280.5" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M478.9,233.0 L470.7,227.1 L462.4,221.9 L454.2,217.5 L445.9,213.8 L437.7,210.8 L429.4,208.5 L421.2,206.9 L413.0,206.1 L404.7,206.0 L396.5,206.6 L388.2,207.9 L380.0,210.0 L371.8,212.8 L363.5,216.3 L355.3,220.5 L347.0,225.4 L338.8,231.1 L330.6,237.5 L322.3,244.6 L314.1,252.4 L305.8,261.0 L297.6,270.3 L289.3,280.3 L281.1,291.0" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M503.6,237.0 L495.4,231.1 L487.1,225.9 L478.9,221.5 L470.7,217.8 L462.4,214.8 L454.2,212.5 L445.9,210.9 L437.7,210.1 L429.4,210.0 L421.2,210.6 L413.0,211.9 L404.7,214.0 L396.5,216.8 L388.2,220.3 L380.0,224.5 L371.8,229.4 L363.5,235.1 L355.3,241.5 L347.0,248.6 L338.8,256.4 L330.6,265.0 L322.3,274.3 L314.1,284.3 L305.8,295.0" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M528.4,234.5 L520.1,228.6 L511.9,223.4 L503.6,219.0 L495.4,215.3 L487.1,212.3 L478.9,210.0 L470.7,208.4 L462.4,207.6 L454.2,207.5 L445.9,208.1 L437.7,209.4 L429.4,211.5 L421.2,214.3 L413.0,217.8 L404.7,222.0 L396.5,226.9 L388.2,232.6 L380.0,239.0 L371.8,246.1 L363.5,253.9 L355.3,262.5 L347.0,271.8 L338.8,281.8 L330.6,292.5" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M553.1,225.5 L544.8,219.6 L536.6,214.4 L528.4,210.0 L520.1,206.3 L511.9,203.3 L503.6,201.0 L495.4,199.4 L487.1,198.6 L478.9,198.5 L470.7,199.1 L462.4,200.4 L454.2,202.5 L445.9,205.3 L437.7,208.8 L429.4,213.0 L421.2,217.9 L413.0,223.6 L404.7,230.0 L396.5,237.1 L388.2,244.9 L380.0,253.5 L371.8,262.8 L363.5,272.8 L355.3,283.5" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M577.8,210.0 L569.6,204.1 L561.3,198.9 L553.1,194.5 L544.8,190.8 L536.6,187.8 L528.4,185.5 L520.1,183.9 L511.9,183.1 L503.6,183.0 L495.4,183.6 L487.1,184.9 L478.9,187.0 L470.7,189.8 L462.4,193.3 L454.2,197.5 L445.9,202.4 L437.7,208.1 L429.4,214.5 L421.2,221.6 L413.0,229.4 L404.7,238.0 L396.5,247.3 L388.2,257.3 L380.0,268.0" fill="none" stroke="#B7C4D0" stroke-width="1"/>
+      <path d="M380.0,152.0 L388.2,162.7 L396.5,172.7 L404.7,182.0 L413.0,190.6 L421.2,198.4 L429.4,205.5 L437.7,211.9 L445.9,217.6 L454.2,222.5 L462.4,226.7 L470.7,230.2 L478.9,233.0 L487.1,235.1 L495.4,236.4 L503.6,237.0 L511.9,236.9 L520.1,236.1 L528.4,234.5 L536.6,232.2 L544.8,229.2 L553.1,225.5 L561.3,221.1 L569.6,215.9 L577.8,210.0" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M355.3,136.5 L363.5,147.2 L371.8,157.2 L380.0,166.5 L388.2,175.1 L396.5,182.9 L404.7,190.0 L413.0,196.4 L421.2,202.1 L429.4,207.0 L437.7,211.2 L445.9,214.7 L454.2,217.5 L462.4,219.6 L470.7,220.9 L478.9,221.5 L487.1,221.4 L495.4,220.6 L503.6,219.0 L511.9,216.7 L520.1,213.7 L528.4,210.0 L536.6,205.6 L544.8,200.4 L553.1,194.5" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M330.6,127.5 L338.8,138.2 L347.0,148.2 L355.3,157.5 L363.5,166.1 L371.8,173.9 L380.0,181.0 L388.2,187.4 L396.5,193.1 L404.7,198.0 L413.0,202.2 L421.2,205.7 L429.4,208.5 L437.7,210.6 L445.9,211.9 L454.2,212.5 L462.4,212.4 L470.7,211.6 L478.9,210.0 L487.1,207.7 L495.4,204.7 L503.6,201.0 L511.9,196.6 L520.1,191.4 L528.4,185.5" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M305.8,125.0 L314.1,135.7 L322.3,145.7 L330.6,155.0 L338.8,163.6 L347.0,171.4 L355.3,178.5 L363.5,184.9 L371.8,190.6 L380.0,195.5 L388.2,199.7 L396.5,203.2 L404.7,206.0 L413.0,208.1 L421.2,209.4 L429.4,210.0 L437.7,209.9 L445.9,209.1 L454.2,207.5 L462.4,205.2 L470.7,202.2 L478.9,198.5 L487.1,194.1 L495.4,188.9 L503.6,183.0" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M281.1,129.0 L289.3,139.7 L297.6,149.7 L305.8,159.0 L314.1,167.6 L322.3,175.4 L330.6,182.5 L338.8,188.9 L347.0,194.6 L355.3,199.5 L363.5,203.7 L371.8,207.2 L380.0,210.0 L388.2,212.1 L396.5,213.4 L404.7,214.0 L413.0,213.9 L421.2,213.1 L429.4,211.5 L437.7,209.2 L445.9,206.2 L454.2,202.5 L462.4,198.1 L470.7,192.9 L478.9,187.0" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M256.4,139.5 L264.6,150.2 L272.9,160.2 L281.1,169.5 L289.3,178.1 L297.6,185.9 L305.8,193.0 L314.1,199.4 L322.3,205.1 L330.6,210.0 L338.8,214.2 L347.0,217.7 L355.3,220.5 L363.5,222.6 L371.8,223.9 L380.0,224.5 L388.2,224.4 L396.5,223.6 L404.7,222.0 L413.0,219.7 L421.2,216.7 L429.4,213.0 L437.7,208.6 L445.9,203.4 L454.2,197.5" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M231.7,156.5 L239.9,167.2 L248.1,177.2 L256.4,186.5 L264.6,195.1 L272.9,202.9 L281.1,210.0 L289.3,216.4 L297.6,222.1 L305.8,227.0 L314.1,231.2 L322.3,234.7 L330.6,237.5 L338.8,239.6 L347.0,240.9 L355.3,241.5 L363.5,241.4 L371.8,240.6 L380.0,239.0 L388.2,236.7 L396.5,233.7 L404.7,230.0 L413.0,225.6 L421.2,220.4 L429.4,214.5" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M206.9,180.0 L215.2,190.7 L223.4,200.7 L231.7,210.0 L239.9,218.6 L248.1,226.4 L256.4,233.5 L264.6,239.9 L272.9,245.6 L281.1,250.5 L289.3,254.7 L297.6,258.2 L305.8,261.0 L314.1,263.1 L322.3,264.4 L330.6,265.0 L338.8,264.9 L347.0,264.1 L355.3,262.5 L363.5,260.2 L371.8,257.2 L380.0,253.5 L388.2,249.1 L396.5,243.9 L404.7,238.0" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M182.2,210.0 L190.4,220.7 L198.7,230.7 L206.9,240.0 L215.2,248.6 L223.4,256.4 L231.7,263.5 L239.9,269.9 L248.1,275.6 L256.4,280.5 L264.6,284.7 L272.9,288.2 L281.1,291.0 L289.3,293.1 L297.6,294.4 L305.8,295.0 L314.1,294.9 L322.3,294.1 L330.6,292.5 L338.8,290.2 L347.0,287.2 L355.3,283.5 L363.5,279.1 L371.8,273.9 L380.0,268.0" fill="none" stroke="#CBD6DF" stroke-width="1"/>
+      <path d="M281.1,129.0 L289.3,139.7 L297.6,149.7 L305.8,159.0 L314.1,167.6 L322.3,175.4 L330.6,182.5 L338.8,188.9 L347.0,194.6 L355.3,199.5 L363.5,203.7 L371.8,207.2 L380.0,210.0 L388.2,212.1 L396.5,213.4 L404.7,214.0 L413.0,213.9 L421.2,213.1 L429.4,211.5 L437.7,209.2 L445.9,206.2 L454.2,202.5 L462.4,198.1 L470.7,192.9 L478.9,187.0" fill="none" stroke="#A33A32" stroke-width="2.4"/>
+      <path d="M478.9,233.0 L470.7,227.1 L462.4,221.9 L454.2,217.5 L445.9,213.8 L437.7,210.8 L429.4,208.5 L421.2,206.9 L413.0,206.1 L404.7,206.0 L396.5,206.6 L388.2,207.9 L380.0,210.0 L371.8,212.8 L363.5,216.3 L355.3,220.5 L347.0,225.4 L338.8,231.1 L330.6,237.5 L322.3,244.6 L314.1,252.4 L305.8,261.0 L297.6,270.3 L289.3,280.3 L281.1,291.0" fill="none" stroke="#1F5C8B" stroke-width="2.4"/>
+      <circle cx="380.0" cy="210.0" r="6.5" fill="#2E7D5B" stroke="#FBFAF7" stroke-width="2"/>
+      <!--состав уже 281,129-->
+      <!--состав шире 479,187-->
+      <!--горизонт: сделка 479,233-->
+      <!--горизонт: поток 281,291-->
+<text class="sl" x="196" y="126">состав уже</text>
+<text class="sl" x="486" y="184">состав шире</text>
+<text class="sl" x="486" y="238">горизонт: сделка</text>
+<text class="sl" x="196" y="296">горизонт: поток</text>
+<text class="sb" x="398" y="205">седло</text>
+<text class="sl" x="30" y="352">Красная ось — состав корзины. По ней у обеих сторон минимум: сузил лишнего — недобрал нужного, расширил — вернули товар.</text>
+<text class="sl" x="30" y="372">Синяя ось — горизонт. По ней максимум: чем дальше смотришь, тем ценнее совпадение. Ни одному нет смысла уходить из центра.</text>
+</svg>
+</div>
+<figcaption>Разный знак получается, только если обе стороны оптимизируют одну сделку — то есть смотрят вдоль красной оси и не видят синей. Это не развилка модели, а близорукая постановка задачи с обеих сторон.</figcaption>
+</figure>
+
+<div class="note green">
+<h4>Что это меняет в формуле</h4>
+<p>Критерий отбора перестаёт быть параметром со знаком. Остаётся один критерий и один параметр — <b>горизонт</b>. Покупатель и продавец различаются не тем, что максимизируют, а тем, чью повторяемость видят: свою корзину во времени или свой поток клиентов.</p>
+</div>
+</section>
+
+<section id="env">
+<span class="sec-num">03</span><h2>Но седло — свойство среды, а не агента</h2>
+<p>Седло существует там, где есть повторяемость. У персоны она есть: девять лет чеков, постоянная корзина, регулярные группы. У продавца тоже: клиент, который вернулся. А у разовой сделки с незнакомым продавцом её нет — и там знак снова расходится, потому что завтра не наступит.</p>
+
+<div class="note blue">
+<h4>Зачем в Системе эскроу — с этой стороны</h4>
+<p>Эскроу создаёт повторяемость там, где её нет. Продавец рискует не одной сделкой, а участием: репутацией, местом в реестре, доступом к каталогу. Горизонт удлиняется искусственно, и седло появляется там, где на голом рынке его не было бы.</p>
+<p>Отсюда вывод, ради которого всё: <b>один и тот же агент в среде с эскроу сходится к седлу, а на разовом рынке — нет.</b> Значит у модели два входа, а не один: принципал и режим среды.</p>
+</div>
+
+<p>И режима ровно два — они у вас уже есть, это два каталога.</p>
+
+<div class="env">
+  <div class="env-tabs" id="env-tabs" role="tablist" aria-label="Режим среды"></div>
+  <div class="env-body" id="env-body" role="tabpanel" tabindex="0"></div>
+</div>
+
+<div class="note red">
+<h4>Чего агент не должен делать в белом каталоге</h4>
+<p>Не переносить туда доверие, заработанное зелёным. Рейтинг продавца рынка получен вне Системы и ничем не обеспечен; обещание срока — не обязательство; «обычно берут вместе с этим» построено на чужих данных, которых мы не видели. Агент вправе показать позицию рынка и обязан пометить её как разовую.</p>
+</div>
+</section>
+
+<section id="dev">
+<span class="sec-num">04</span><h2>Что из этого следует для разработки</h2>
+
+<h3>Модель сводится к одной</h3>
+<p>Один модуль профиля, один модуль подбора, четыре агента как четыре записи в реестре. Разница — какой адаптер истории подключён и какой каталог доступен.</p>
+
+<h3>Горизонт — параметр подбора, а не константа внутри</h3>
+<p>Функция подбора принимает горизонт аргументом. Одна строка в сигнатуре, если написать её в спринте С2, и хирургия, если добавлять потом.</p>
+
+<h3>Горизонт выводится из режима позиции, а не задаётся вызовом</h3>
+<p>Это важнее, чем кажется. Если горизонт свободный параметр, ничто не мешает выставить агенту покупателя продавцовский. Останется только обещание этого не делать. Если он производная от того, из какого каталога позиция, — злоупотребление невозможно, а не запрещено.</p>
+<p>Тот же принцип, на котором держится ст. 19: место в выдаче не продаётся не потому, что запрещено, а потому что в схеме нет поля для платного места. Норма держится отсутствием механизма.</p>
+
+<div class="note">
+<h4>Практически для закупщика</h4>
+<p>В спринте С3, где считаются медианы и сравниваются магазины, у каждой позиции появляется режим. Для 🟢 агент считает повторяемость и вправе рекомендовать замену SKU с опорой на исполнение. Для ⚪ — считает сделку разовой, опирается только на проверяемое: цену, факт наличия, свою историю покупок в этом магазине. Разделять код при этом не нужно: это один агент, знающий, где он находится.</p>
+</div>
+</section>
+
+<footer>
+<h3>Связи в пул</h3>
+<p>Классификатор агента, две оси и Agent Card — <a href="agents-field-map.html">agents-field-map.html</a>. Нормы агентного слоя — <a href="pravila-agentic-articles-14-21.html">pravila-agentic-articles-14-21.html</a>, полный текст — <a href="pravila-sistemy-red3-edinyi.html">pravila-sistemy-red3-edinyi.html</a>. Роли и мандаты — <a href="agentic-commerce-architecture.html">agentic-commerce-architecture.html</a>. Эскроу и рельсы — <a href="payment-platform-agentic-commerce.html">payment-platform-agentic-commerce.html</a>. Каналы и храповик — <a href="sku-visibility-seller.html">sku-visibility-seller.html</a>.</p>
+<p><b>Обратные ссылки не проставлены</b> — документ новый. При пересборке добавить ссылку сюда в <span class="mono">agents-field-map</span> и <span class="mono">agentic-commerce-architecture</span>.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var E=[
+    {t:'🟢 Каталог Системы', s:'повторяемая среда — эскроу, реестр, репутация',
+     h:'Седло есть. Агент вправе считать вдолгую.',
+     cells:[
+      ['Горизонт','поток сделок, а не эта одна','c-h'],
+      ['Чему можно верить','сроку, наличию, гарантии — они обеспечены участием','c-t'],
+      ['Что можно рекомендовать','замену SKU внутри группы с опорой на исполнение продавца','c-s'],
+      ['Чем рискует продавец','участием: репутацией, местом в реестре, доступом к каталогу','c-r']],
+     ex:'<span class="c">// подбор для позиции 🟢</span>\n' +
+        'horizon = <span class="g">RECURRING</span>\n' +
+        'trust   = { срок: <span class="g">да</span>, наличие: <span class="g">да</span>, рейтинг: <span class="g">да</span> }\n' +
+        'замена  = разрешена, вес исполнения ≥ веса цены <span class="c">(ст. 19)</span>'},
+    {t:'⚪ Каталог рынка', s:'разовая среда — ни эскроу, ни реестра, ни последствий',
+     h:'Седла нет. Завтра не наступит, знак снова расходится.',
+     cells:[
+      ['Горизонт','одна сделка','c-h'],
+      ['Чему можно верить','только проверяемому: цене и своей истории покупок здесь','c-t'],
+      ['Что можно рекомендовать','позицию — да, замену привычного SKU на неё — нет','c-s'],
+      ['Чем рискует продавец','ничем: он вне Системы и последствий не несёт','c-r']],
+     ex:'<span class="c">// подбор для позиции ⚪</span>\n' +
+        'horizon = <span class="w">ONE_SHOT</span>\n' +
+        'trust   = { срок: <span class="w">нет</span>, наличие: <span class="w">нет</span>, рейтинг: <span class="w">нет</span> }\n' +
+        'замена  = не предлагать, показать рядом с пометкой'}
+  ];
+  var cur=0;
+  var tabs=document.getElementById('env-tabs'), body=document.getElementById('env-body');
+  E.forEach(function(x,i){
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('role','tab');
+    b.innerHTML='<span class="et-t">'+x.t+'</span><span class="et-s">'+x.s+'</span>';
+    b.addEventListener('click',function(){cur=i;render();});
+    tabs.appendChild(b);
+  });
+  function render(){
+    Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute('aria-selected',i===cur?'true':'false');});
+    var x=E[cur];
+    body.innerHTML='<h4>'+x.h+'</h4><div class="env-grid">'+
+      x.cells.map(function(c){return '<div class="env-cell '+c[2]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';}).join('')+
+      '</div><pre class="env-ex">'+x.ex+'</pre>';
+  }
+  render();
+})();
+</script></body></html>

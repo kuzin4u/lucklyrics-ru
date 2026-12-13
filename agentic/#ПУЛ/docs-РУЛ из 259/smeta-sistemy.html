@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смета: разработка, L-модель, развёртывание, эксплуатация</title>
+<style>
+:root{--paper:#F7F2E6;--surface:#FFFDF7;--ink:#22190F;--muted:#6B5C48;--rule:#DDD1B7;
+  --amber:#B4721F;--hop:#43705A;--alarm:#A33B2A;--blue:#2F5375;
+  --scale:linear-gradient(90deg,#F2D699 0%,#E0B65C 18%,#C98A33 38%,#A85F22 60%,#7A3C16 80%,#2B1608 100%);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 90px}
+h1,h2,h3,.ui{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:25px;line-height:1.22;margin:0 0 6px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.sync{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--amber);
+  padding:14px 18px;margin:26px 0 0;font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.sync b{color:var(--ink)}
+.strip{height:12px;background:var(--scale);margin:18px 0 24px}
+.hero{padding-top:38px}
+.lede{font-size:19px;line-height:1.5;max-width:64ch}
+.kicker{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;color:var(--muted);margin:0 0 8px}
+.toc{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--amber);
+  padding:18px 22px;margin:24px 0 0}
+.toc .th{font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.toc a{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;padding:5px 0;
+  color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--amber)}
+.toc .n{display:inline-block;min-width:26px;color:var(--muted);font-weight:700;font-size:13px}
+section{padding-top:44px;scroll-margin-top:16px}
+.sec-head{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--rule);padding-top:16px}
+.num{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:14px;color:#fff;background:var(--ink);padding:3px 8px;flex:none}
+.sub{color:var(--muted);font-size:15px;margin:2px 0 18px;font-family:"Segoe UI",system-ui,sans-serif}
+.scroll{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-family:"Segoe UI",system-ui,sans-serif}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.done{color:var(--hop)}.left{color:var(--alarm)}
+.note{background:var(--surface);border:1px solid var(--rule);padding:15px 18px;margin:18px 0;font-size:16px}
+.note p:last-child{margin:0}
+.good{border-left:4px solid var(--hop)}
+.warn{border-left:4px solid var(--alarm)}
+.info{border-left:4px solid var(--blue)}
+ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.panel{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;margin:16px 0}
+.sl{display:grid;grid-template-columns:1fr 120px;gap:4px 14px;align-items:center;
+  font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
+.sl label{grid-column:1/3;color:var(--muted);font-size:12.5px;margin-bottom:-3px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+.vv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.res{font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;padding:12px 14px;margin-top:14px;
+  border:1px solid var(--rule);background:var(--paper);border-left:4px solid var(--amber)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 104px;gap:10px;align-items:center;margin-bottom:9px;
+  font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
+.track{position:relative;height:24px;background:#EFE7D5;border:1px solid var(--rule)}
+.fill{position:absolute;left:0;top:0;bottom:0}
+.f1{background:var(--hop)}.f2{background:var(--amber)}.f3{background:var(--blue)}.f4{background:var(--muted)}
+.bv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:18px;
+  font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
+html{scroll-behavior:smooth}
+@media (max-width:640px){
+  body{font-size:16px}.sec-head{gap:10px}.grid2{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:104px 1fr 84px;font-size:13px}
+}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sync">
+    <b>Синхронизировано с <a href="pravila-sistemy-red3-edinyi.html">Правилами системы ред. 3</a> · пул документов Системы</b><br>
+    Опора: <a href="pochemu-marketpleys-razvitie-gruppy.html">почему маркетплейс — развитие группы</a> (разделы 14 и 16),
+    <a href="l-model.html">L-модель</a>,
+    <a href="vertikal-fermentacii.html">вертикаль ферментации</a>,
+    <a href="model-servisov-sistemy.html">модель сервисов Системы</a>,
+    <a href="infra-cost-copay-model.html">затраты на инфраструктуру и co-payment</a>,
+    <a href="50-plan-realizacii-red3.html">план реализации ред. 3</a>,
+    <a href="47-reestr-planov-realizacii.html">реестр планов реализации</a>.
+  </div>
+
+  <div class="hero">
+    <p class="kicker">Смета проекта · четыре составляющие затрат</p>
+    <h1>Что стоит построить, достроить, развернуть и содержать</h1>
+    <div class="strip" role="presentation"></div>
+    <p class="lede">Четыре разные суммы, которые постоянно смешивают: сколько стоит ядро Системы
+      целиком, сколько стоит надстроить над ним L-модель, сколько стоит запуск в работу
+      и во что обходится год эксплуатации. Отдельной строкой — что из этого уже сделано.</p>
+  </div>
+
+  <nav class="toc" aria-label="Содержание">
+    <div class="th">Содержание</div>
+    <a href="#s1"><span class="n">01</span>Как считаем</a>
+    <a href="#s2"><span class="n">02</span>Блок 1 · Ядро Системы с нуля</a>
+    <a href="#s3"><span class="n">03</span>Что уже сделано — отдельная оценка</a>
+    <a href="#s4"><span class="n">04</span>Блок 2 · L-модель поверх ядра</a>
+    <a href="#s5"><span class="n">05</span>Блок 3 · Развёртывание</a>
+    <a href="#s6"><span class="n">06</span>Блок 4 · Эксплуатация, в год</a>
+    <a href="#s7"><span class="n">07</span>Сводка</a>
+    <a href="#s8"><span class="n">08</span>Что кому предъявлять</a>
+    <a href="#s9"><span class="n">09</span>Сроки с Claude Code</a>
+  </nav>
+
+  <section id="s1">
+    <div class="sec-head"><span class="num">01</span><h2>Как считаем</h2></div>
+    <p class="sub">Недели как основная единица, деньги как производная</p>
+
+    <p>Объём работ измеряется неделями одного разработчика — так проект строится фактически,
+      и так оценка проверяема. Деньги получаются умножением: либо на вменённую ставку,
+      если работу делаете вы, либо на рыночную стоимость подряда, если заказывать со стороны.
+      Вторая всегда выше: подрядчик добавляет управление, аналитику, приёмку и свою маржу.</p>
+
+    <div class="panel">
+      <div class="grid2">
+        <div>
+          <div class="sl">
+            <label for="rate">Вменённая ставка своей работы, ₽ в месяц</label>
+            <input id="rate" type="range" min="100000" max="700000" step="25000" value="350000">
+            <div class="vv"><span id="vRate"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sl">
+            <label for="mult">Коэффициент подряда к своей стоимости</label>
+            <input id="mult" type="range" min="1" max="3" step="0.1" value="1.7">
+            <div class="vv"><span id="vMult"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="ui" style="font-size:13px;color:var(--muted);margin:10px 0 0">
+        Все денежные значения в таблицах ниже пересчитываются от этих двух параметров.
+        Недели — фиксированные оценки объёма и от ставки не зависят.</p>
+    </div>
+
+    <div class="note info">
+      <p><b>Что в оценку не входит.</b> Стоимость привлечения участников, маркетинг,
+        банковские комиссии и эквайринг — это не затраты на построение, а операционные
+        расходы, зависящие от оборота. Они разобраны в
+        <a href="pochemu-marketpleys-razvitie-gruppy.html#s16">разделе 16 основного документа</a>.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="sec-head"><span class="num">02</span><h2>Блок 1 · Ядро Системы с нуля</h2></div>
+    <p class="sub">Сколько стоит вся Система, если строить её от пустого репозитория</p>
+
+    <div class="scroll"><table id="t1">
+      <tr><th>Подсистема</th><th class="n">Всего недель</th><th class="n">Сделано</th><th class="n">Осталось</th><th class="n">Стоимость остатка</th></tr>
+      <tr data-k="code"><td>Схема данных, миграции, справочники</td><td class="n" data-w="6">6</td><td class="n done" data-d="4">4</td><td class="n left" data-l="2">2</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Аутентификация, кабинет продавца</td><td class="n" data-w="5">5</td><td class="n done" data-d="4.5">4,5</td><td class="n left" data-l="0.5">0,5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Магазины, SKU, видимости</td><td class="n" data-w="7">7</td><td class="n done" data-d="5">5</td><td class="n left" data-l="2">2</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Каталог, поиск, ранжирование</td><td class="n" data-w="6">6</td><td class="n done" data-d="2">2</td><td class="n left" data-l="4">4</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Корзина, заказ, субзаказы, согласия</td><td class="n" data-w="8">8</td><td class="n done" data-d="6">6</td><td class="n left" data-l="2">2</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Уровни участия, храповик, тарифы</td><td class="n" data-w="4">4</td><td class="n done" data-d="3.5">3,5</td><td class="n left" data-l="0.5">0,5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Клиринг: роли, сплит, ручной режим</td><td class="n" data-w="9">9</td><td class="n done" data-d="3">3</td><td class="n left" data-l="6">6</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Эскроу и банковский контур</td><td class="n" data-w="8">8</td><td class="n done" data-d="0">0</td><td class="n left" data-l="8">8</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Агентный канал и внешний API</td><td class="n" data-w="5">5</td><td class="n done" data-d="2">2</td><td class="n left" data-l="3">3</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Правила, договоры, контур персональных данных</td><td class="n" data-w="6">6</td><td class="n done" data-d="4">4</td><td class="n left" data-l="2">2</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Тесты, мониторинг, документация</td><td class="n" data-w="6">6</td><td class="n done" data-d="2.5">2,5</td><td class="n left" data-l="3.5">3,5</td><td class="n money"></td></tr>
+      <tr class="tot"><td>Итого ядро</td><td class="n" id="t1w">70</td><td class="n done" id="t1d">36,5</td><td class="n left" id="t1l">33,5</td><td class="n" id="t1m"></td></tr>
+    </table></div>
+
+    <div class="res" id="r1"></div>
+
+    <div class="note warn">
+      <p><b>Три позиции остатка — не разработка, а решения.</b> Эскроу и банковский контур
+        стоят восемь недель только после того, как выбран расчётный банк. Клиринг в части
+        ролей SYSTEM и FINANCE упирается в то же. А ручной режим клиринга — первая неделя
+        из этих девяти — не требует банка вовсе и снимает зависимость на старте.</p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="sec-head"><span class="num">03</span><h2>Что уже сделано</h2></div>
+    <p class="sub">Отдельная оценка созданного, а не потраченного</p>
+
+    <p>Сделанное имеет две разные цены. Первая — что оно стоило по факту: недели вашей работы.
+      Вторая — во сколько обошлось бы заказчику получить тот же результат подрядом.
+      Вторая цифра и есть та, которую имеет смысл называть в переговорах,
+      потому что она отвечает на вопрос «что я получаю в момент входа».</p>
+
+    <div class="scroll"><table>
+      <tr><th>Что готово</th><th>Состояние</th></tr>
+      <tr><td>Схема данных в копейках, идемпотентность, субзаказы</td><td class="done">работает</td></tr>
+      <tr><td>Аутентификация продавца, защита маршрутов, кабинет</td><td class="done">работает</td></tr>
+      <tr><td>Магазины, SKU, две видимости, создание витрины</td><td class="done">работает</td></tr>
+      <tr><td>Создание заказа с записью согласий</td><td class="done">работает</td></tr>
+      <tr><td>Шкала участия с храповиком</td><td class="done">работает</td></tr>
+      <tr><td>Агент покупателя на двойном каталоге</td><td class="done">прототип</td></tr>
+      <tr><td>Пул документов и правила, 115 файлов без битых ссылок</td><td class="done">работает</td></tr>
+      <tr><td>Схема в репозитории отстаёт от продакшена</td><td class="left">разрыв</td></tr>
+      <tr><td>Понижение уровня магазина отдаёт 409 вместо разрешения</td><td class="left">разрыв</td></tr>
+    </table></div>
+
+    <div class="panel">
+      <div class="bar-row"><div>Стоило по факту</div><div class="track"><div class="fill f1" id="bDone"></div></div><div class="bv" id="vDone"></div></div>
+      <div class="bar-row"><div>Стоило бы подрядом</div><div class="track"><div class="fill f2" id="bDoneM"></div></div><div class="bv" id="vDoneM"></div></div>
+      <div class="res" id="r3"></div>
+    </div>
+
+    <div class="note good">
+      <p><b>Два разрыва из таблицы стоят половины недели, но обесценивают многое.</b>
+        Схема в репозитории не позволяет воссоздать продакшен с нуля, а это значит,
+        что формально готовность ядра ниже заявленной: восстановить среду по репозиторию
+        нельзя. Это первое, что проверит любой технический аудит со стороны заказчика
+        или инвестора.</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <div class="sec-head"><span class="num">04</span><h2>Блок 2 · L-модель поверх ядра</h2></div>
+    <p class="sub">Что добавляет вторая петля к готовой Системе</p>
+
+    <p>L-модель — не отдельная система, а набор надстроек над тем же ядром: одни правки
+      в схеме, другие в витрине, третьи в клиринге. Ниже — полный состав с признаком,
+      требует ли работа банка, правки ядра или регуляторной подготовки.</p>
+
+    <div class="scroll"><table id="t2">
+      <tr><th>Работа</th><th>Зависит от</th><th class="n">Недель</th><th class="n">Стоимость</th></tr>
+      <tr data-k="code"><td>Разделение товара и предложения в схеме</td><td>—</td><td class="n" data-w="4">4</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Атрибуты партии и реестр партий</td><td>—</td><td class="n" data-w="5">5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Паспорт партии и прослеживаемость на этикетке</td><td>реестр партий</td><td class="n" data-w="3.5">3,5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Подбор эквивалентной замены</td><td>реестр партий</td><td class="n" data-w="1.5">1,5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Калькулятор рецептуры со сборкой корзины</td><td>реестр партий</td><td class="n" data-w="3.5">3,5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Биржа излишков и бывшего в употреблении</td><td>—</td><td class="n" data-w="2">2</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Закрытая витрина и договорный прайс для группы А</td><td>—</td><td class="n" data-w="3">3</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Роль FINANCE, отсрочка, кредитный лимит</td><td>банк</td><td class="n" data-w="2.5">2,5</td><td class="n money"></td></tr>
+      <tr data-k="design"><td>Предмет клиринга БРОНЬ и доска мощностей</td><td>правка ядра</td><td class="n" data-w="5">5</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Комиссия за приведённого участника</td><td>—</td><td class="n" data-w="1">1</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Геозависимая выдача для горизонтали</td><td>—</td><td class="n" data-w="4">4</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Маркировка и поэкземплярный учёт в заказе</td><td>регуляторика</td><td class="n" data-w="3">3</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Обучение, база технологов, каталог услуг</td><td>—</td><td class="n" data-w="1">1</td><td class="n money"></td></tr>
+      <tr class="tot"><td>Итого L-модель</td><td></td><td class="n" id="t2w">39</td><td class="n" id="t2m"></td></tr>
+    </table></div>
+
+    <div class="res" id="r4"></div>
+
+    <div class="note info">
+      <p><b>Двадцать одна неделя из тридцати девяти ни от чего не зависит.</b>
+        Разделение товара и предложения, реестр партий и всё, что на нём стоит,
+        биржа излишков, закрытая витрина, комиссия за приведённого и геозависимая выдача
+        делаются без банка, без правки ядра и без регуляторных согласований.
+        Это больше половины L-модели.</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="sec-head"><span class="num">05</span><h2>Блок 3 · Развёртывание</h2></div>
+    <p class="sub">Что стоит перевести построенное в рабочее состояние</p>
+
+    <div class="scroll"><table id="t3">
+      <tr><th>Работа</th><th class="n">Недель</th><th class="n">Разовые расходы</th><th class="n">Стоимость работ</th></tr>
+      <tr data-k="ext"><td>Перенос в российскую юрисдикцию, облако, сети</td><td class="n" data-w="4">4</td><td class="n">—</td><td class="n money"></td></tr>
+      <tr data-k="code"><td>Миграция базы, отсечение тестовых записей, проверка</td><td class="n" data-w="2">2</td><td class="n">—</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Юрлицо, договоры присоединения, контур персональных данных</td><td class="n" data-w="2">2</td><td class="n">80–200 тыс ₽</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Домены, сертификаты, почта, электронный документооборот</td><td class="n" data-w="1">1</td><td class="n">20–50 тыс ₽</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Подключение расчётного банка со своей стороны</td><td class="n" data-w="3">3</td><td class="n">по тарифам банка</td><td class="n money"></td></tr>
+      <tr data-k="ext"><td>Онбординг первых участников, загрузка каталога</td><td class="n" data-w="3">3</td><td class="n">—</td><td class="n money"></td></tr>
+      <tr class="tot"><td>Итого развёртывание</td><td class="n" id="t3w">15</td><td class="n">100–250 тыс ₽</td><td class="n" id="t3m"></td></tr>
+    </table></div>
+
+    <div class="res" id="r5"></div>
+
+    <div class="note warn">
+      <p><b>Первые две строки — жёсткий гейт, а не пожелание.</b> Пока база вне российской
+        юрисдикции, реальные покупатели не могут оформлять заказы: запись согласия
+        необратима, и первая же такая запись создаёт нарушение. Шесть недель этого блока
+        должны быть пройдены до первого настоящего заказа, независимо от готовности всего остального.</p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <div class="sec-head"><span class="num">06</span><h2>Блок 4 · Эксплуатация, в год</h2></div>
+    <p class="sub">Во что обходится год работы после запуска</p>
+
+    <div class="panel">
+      <div class="grid2">
+        <div>
+          <div class="sl">
+            <label for="cloud">Облако, база, хранилище, ₽ в месяц</label>
+            <input id="cloud" type="range" min="5000" max="200000" step="5000" value="35000">
+            <div class="vv"><span id="vCloud"></span></div>
+          </div>
+          <div class="sl">
+            <label for="admin">Бухгалтерия и юридическое сопровождение, ₽ в месяц</label>
+            <input id="admin" type="range" min="0" max="120000" step="5000" value="25000">
+            <div class="vv"><span id="vAdmin"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sl">
+            <label for="supp">Поддержка и развитие, % от объёма разработки в год</label>
+            <input id="supp" type="range" min="0" max="50" step="5" value="25">
+            <div class="vv"><span id="vSupp"></span></div>
+          </div>
+          <div class="sl">
+            <label for="lic">Сервисы, лицензии, ЭДО, подписи, ₽ в год</label>
+            <input id="lic" type="range" min="0" max="300000" step="10000" value="60000">
+            <div class="vv"><span id="vLic"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll" style="margin-top:14px"><table><tbody id="t4"></tbody></table></div>
+      <div class="res" id="r6"></div>
+    </div>
+
+    <div class="note info">
+      <p><b>Эквайринг и банковские комиссии сюда не входят.</b> Они считаются процентом
+        от оборота и покрываются тарифом расчётов, а не бюджетом содержания.
+        Совместное содержание инфраструктуры участниками — тоже отдельная статья,
+        и оно уменьшает эту сумму по мере роста числа участников.</p>
+    </div>
+  </section>
+
+  <section id="s7">
+    <div class="sec-head"><span class="num">07</span><h2>Сводка</h2></div>
+    <p class="sub">Четыре составляющие рядом</p>
+
+    <div class="panel">
+      <div class="bar-row"><div>Ядро, остаток</div><div class="track"><div class="fill f1" id="sb1"></div></div><div class="bv" id="sv1"></div></div>
+      <div class="bar-row"><div>L-модель</div><div class="track"><div class="fill f2" id="sb2"></div></div><div class="bv" id="sv2"></div></div>
+      <div class="bar-row"><div>Развёртывание</div><div class="track"><div class="fill f3" id="sb3"></div></div><div class="bv" id="sv3"></div></div>
+      <div class="bar-row"><div>Эксплуатация, год</div><div class="track"><div class="fill f4" id="sb4"></div></div><div class="bv" id="sv4"></div></div>
+      <div class="res" id="r7"></div>
+    </div>
+
+    <div class="scroll"><table>
+      <tr><th>Блок</th><th class="n">Недель</th><th>Когда нужен</th><th>Кто платит по логике модели</th></tr>
+      <tr><td>Ядро, остаток</td><td class="n" id="w1">33,5</td><td>до первых участников</td><td>Организатор, частично заказчик</td></tr>
+      <tr><td>L-модель</td><td class="n" id="w2">39</td><td>волнами, вслед за спросом</td><td>заказчик — выигрыш его</td></tr>
+      <tr><td>Развёртывание</td><td class="n" id="w3">15</td><td>перед первым реальным заказом</td><td>Организатор</td></tr>
+      <tr><td>Эксплуатация</td><td class="n">ежегодно</td><td>после запуска</td><td>тариф и совместное содержание</td></tr>
+    </table></div>
+  </section>
+
+  <section id="s8">
+    <div class="sec-head"><span class="num">08</span><h2>Что кому предъявлять</h2></div>
+    <p class="sub">Одни и те же цифры звучат по-разному в разных разговорах</p>
+
+    <div class="scroll"><table>
+      <tr><th style="width:22%">Кому</th><th>Какая цифра работает</th><th>Какую называть не надо</th></tr>
+      <tr><td>Заказчику</td><td>Стоимость L-модели под его случай и срок до результата</td>
+        <td>Полную стоимость ядра — он спросит, почему платит за платформу</td></tr>
+      <tr><td>Банку</td><td>Развёртывание и готовность расчётного контура</td><td>Стоимость витрины</td></tr>
+      <tr><td>Инвестору</td><td>Сделанное в оценке подряда — это созданный актив</td>
+        <td>Вменённую ставку своей работы: она занижает актив</td></tr>
+      <tr><td>Институту развития</td><td>Развёртывание и эксплуатация — это то, что финансируют грантом</td>
+        <td>Прибыль и капитализацию</td></tr>
+    </table></div>
+
+    <div class="note good">
+      <p><b>Главная цифра для переговоров с заказчиком.</b> Не общий бюджет, а стоимость
+        двадцати одной недели, которые не зависят ни от банка, ни от правки ядра,
+        ни от регуляторики. Это половина L-модели, она даёт больше половины эффекта
+        и может быть начата на следующий день после рукопожатия.</p>
+    </div>
+  </section>
+
+  <section id="s9">
+    <div class="sec-head"><span class="num">09</span><h2>Сроки с Claude Code</h2></div>
+    <p class="sub">Переключатель наверху пересчитывает все блоки сметы</p>
+
+    <p>Общий коэффициент ускорения к смете применять нельзя: работа неоднородна.
+      Код по готовой спецификации сжимается кратно, проектные решения — слабо,
+      а ожидание банка, регистрация оператора персональных данных и онбординг участников
+      не сжимаются вовсе.</p>
+
+    <div class="panel">
+      <div class="row" id="ccBox" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="opt" data-v="0" aria-pressed="true" style="font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;border:1px solid var(--rule);background:var(--paper);padding:9px 14px;cursor:pointer">Без Claude Code</button>
+        <button class="opt" data-v="1" aria-pressed="false" style="font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;border:1px solid var(--rule);background:var(--paper);padding:9px 14px;cursor:pointer">С Claude Code</button>
+      </div>
+
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <div class="sl">
+            <label for="kCode">Коэффициент на код по спецификации</label>
+            <input id="kCode" type="range" min="0.15" max="1" step="0.01" value="0.32">
+            <div class="vv"><span id="vKCode"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sl">
+            <label for="kDes">Коэффициент на проектирование и решения</label>
+            <input id="kDes" type="range" min="0.4" max="1" step="0.05" value="0.75">
+            <div class="vv"><span id="vKDes"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll" style="margin-top:14px"><table>
+        <tr><th>Тип работы</th><th class="n">Недель без</th><th class="n">Недель с Claude Code</th><th>Почему так</th></tr>
+        <tbody id="ccBody"></tbody>
+      </table></div>
+      <div class="res" id="rCC"></div>
+    </div>
+
+    <div class="note warn">
+      <p><b>Одна работа должна быть сделана руками и до всего остального.</b>
+        Пока схема в репозитории отстаёт от продакшена, агент работает по неполной картине
+        и будет уверенно писать код против таблиц, которых в схеме нет. Полнедели,
+        от которых зависит качество следующих сорока.</p>
+    </div>
+
+    <div class="note info">
+      <p><b>Что меняется в способе работы.</b> Сейчас репозиторий ведётся через браузерный
+        интерфейс без локальной копии — так Claude Code не работает, нужен рабочий каталог
+        и терминал. Плюс географическое ограничение доступа: планировать надо исходя
+        из того, откуда ведётся работа.</p>
+      <p><b>И узкое место сместится.</b> С написания кода на приёмку: читать и проверять
+        придётся больше, чем вы написали бы сами, а качество результата упрётся
+        в подробность постановки задачи. Пакеты П0–П9 как раз и есть нужная форма постановки.</p>
+      <p>К денежной части сметы добавится расход на использование инструмента;
+        актуальные тарифы — в <a href="https://docs.claude.com/en/docs/claude-code/overview">документации Claude Code</a>.</p>
+    </div>
+  </section>
+  <footer>
+    Документ пула Системы, прикладной слой. Норма при расхождении —
+    <a href="pravila-sistemy-red3-edinyi.html">Правила системы ред. 3</a>.
+    Опорные документы: <a href="pochemu-marketpleys-razvitie-gruppy.html">почему маркетплейс — развитие группы</a>,
+    <a href="l-model.html">L-модель</a>,
+    <a href="vertikal-fermentacii.html">вертикаль ферментации</a>,
+    <a href="model-servisov-sistemy.html">модель сервисов Системы</a>,
+    <a href="infra-cost-copay-model.html">затраты на инфраструктуру и co-payment</a>,
+    <a href="50-plan-realizacii-red3.html">план реализации</a>,
+    <a href="parametry-i-terminy.html">параметры и термины</a>.
+    <a href="index-pool.html">Указатель пула</a>.
+    <br><br>
+    Оценки объёма в неделях — экспертные допущения для сопоставления величин, а не обязательство
+    по срокам. Денежные значения — производные от настраиваемых ставок, не коммерческое предложение.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cc=0, kCode=document.getElementById('kCode'), kDes=document.getElementById('kDes');
+  var rate=document.getElementById('rate'), mult=document.getElementById('mult'),
+      cloud=document.getElementById('cloud'), admin=document.getElementById('admin'),
+      supp=document.getElementById('supp'), lic=document.getElementById('lic');
+  var W_MONTH=4.33;
+  function m(n){
+    if(n>=1e6) return (n/1e6).toFixed(2).replace('.',',')+' млн ₽';
+    return Math.round(n/1000)+' тыс ₽';
+  }
+  function num(x){ return x.toFixed(1).replace('.',',').replace(',0',''); }
+
+  function weekCost(){ return +rate.value/W_MONTH; }
+  function coef(k){
+    if(!cc) return 1;
+    if(k==='code') return +kCode.value;
+    if(k==='design') return +kDes.value;
+    return 1;
+  }
+
+  function fillTable(id){
+    var t=document.getElementById(id), sumW=0, sumM=0, sumLeft=0;
+    [].forEach.call(t.querySelectorAll('tr'),function(tr){
+      if(tr.classList.contains('tot')) return;
+      var wc=tr.querySelector('[data-w]'), mc=tr.querySelector('.money');
+      if(!wc||!mc) return;
+      var w=parseFloat(wc.dataset.w);
+      var dc=tr.querySelector('[data-d]');
+      var left = dc ? w-parseFloat(dc.dataset.d) : w;
+      var eff = left*coef(tr.dataset.k||'ext');
+      var lc=tr.querySelector('[data-l]');
+      if(lc) lc.textContent=num(eff);
+      if(!dc) wc.textContent=num(eff);
+      sumW+=w; sumLeft+=eff; sumM+=eff*weekCost();
+      mc.textContent=m(eff*weekCost());
+    });
+    return {w:sumW,money:sumM,left:sumLeft};
+  }
+
+  function calc(){
+    document.getElementById('vRate').textContent=(+rate.value/1000)+' тыс';
+    document.getElementById('vMult').textContent=(+mult.value).toFixed(1).replace('.',',');
+    document.getElementById('vCloud').textContent=(+cloud.value/1000)+' тыс';
+    document.getElementById('vAdmin').textContent=(+admin.value/1000)+' тыс';
+    document.getElementById('vSupp').textContent=(+supp.value)+' %';
+    document.getElementById('vLic').textContent=(+lic.value/1000)+' тыс';
+
+    document.getElementById('vKCode').textContent=(+kCode.value).toFixed(2).replace('.',',');
+    document.getElementById('vKDes').textContent=(+kDes.value).toFixed(2).replace('.',',');
+    var a=fillTable('t1'), b=fillTable('t2'), c=fillTable('t3');
+    var doneW=36.5, leftW=a.left;
+    document.getElementById('t1l').textContent=num(a.left);
+    document.getElementById('t2w').textContent=num(b.left);
+    document.getElementById('t3w').textContent=num(c.left);
+    document.getElementById('w1').textContent=num(a.left);
+    document.getElementById('w2').textContent=num(b.left);
+    document.getElementById('w3').textContent=num(c.left);
+    document.getElementById('t1m').textContent=m(a.money);
+    document.getElementById('t2m').textContent=m(b.money);
+    document.getElementById('t3m').textContent=m(c.money);
+
+    var full=a.w*weekCost(), fullMkt=full*+mult.value;
+    document.getElementById('r1').textContent=
+      'Ядро целиком — '+num(a.w)+' недели, это '+m(full)+' по вменённой ставке или '+m(fullMkt)+
+      ' подрядом. Сделано '+num(doneW)+', осталось '+num(leftW)+' недель на '+m(a.money)+
+      (cc?' — с учётом ускорения Claude Code.':'.');
+
+    var doneCost=doneW*weekCost(), doneMkt=doneCost*+mult.value, mx=Math.max(doneMkt,1);
+    document.getElementById('bDone').style.width=(doneCost/mx*100)+'%';
+    document.getElementById('bDoneM').style.width='100%';
+    document.getElementById('vDone').textContent=m(doneCost);
+    document.getElementById('vDoneM').textContent=m(doneMkt);
+    document.getElementById('r3').textContent=
+      'Сделанное — '+num(doneW)+' недели, то есть '+num(doneW/W_MONTH)+' месяца работы. По вменённой ставке это '+
+      m(doneCost)+', в оценке подряда — '+m(doneMkt)+'. Готовность ядра '+Math.round(doneW/a.w*100)+
+      ' %, но с оговоркой из врезки ниже.';
+
+    document.getElementById('r4').textContent=
+      'L-модель — '+num(b.left)+' недели'+(cc?' с Claude Code (базовая оценка '+num(b.w)+')':'')+
+      ', '+m(b.money)+' по вменённой ставке, '+m(b.money*+mult.value)+' подрядом. '+
+      'Часть без внешних зависимостей — '+num(21*(cc?+kCode.value:1))+' недели, '+
+      m(21*(cc?+kCode.value:1)*weekCost())+'.';
+    document.getElementById('r5').textContent=
+      'Развёртывание — '+num(c.left)+' недель работ на '+m(c.money)+' плюс 100–250 тыс ₽ разовых расходов. '+
+      'Шесть недель из них — обязательный гейт перед первым реальным заказом.';
+
+    var devYear=(a.w+b.w)*weekCost();
+    var totLeft=leftW+b.left+c.left;
+    var opCloud=+cloud.value*12, opAdmin=+admin.value*12,
+        opSupp=devYear*(+supp.value/100), opLic=+lic.value;
+    var opTotal=opCloud+opAdmin+opSupp+opLic;
+    document.getElementById('t4').innerHTML=
+      '<tr><td>Облако, база, хранилище</td><td class="n">'+m(opCloud)+'</td></tr>'+
+      '<tr><td>Бухгалтерия и юридическое сопровождение</td><td class="n">'+m(opAdmin)+'</td></tr>'+
+      '<tr><td>Поддержка и развитие</td><td class="n">'+m(opSupp)+'</td></tr>'+
+      '<tr><td>Сервисы, лицензии, ЭДО, подписи</td><td class="n">'+m(opLic)+'</td></tr>'+
+      '<tr class="tot"><td>Итого в год</td><td class="n">'+m(opTotal)+'</td></tr>';
+    document.getElementById('r6').textContent=
+      'Год эксплуатации — '+m(opTotal)+', то есть '+m(opTotal/12)+' в месяц. '+
+      'Поддержка и развитие считаются от объёма построенного, поэтому эта статья растёт вместе с системой.';
+
+    var vals=[a.money,b.money,c.money,opTotal], mx2=Math.max.apply(null,vals);
+    vals.forEach(function(v,i){
+      document.getElementById('sb'+(i+1)).style.width=(v/mx2*100)+'%';
+      document.getElementById('sv'+(i+1)).textContent=m(v);
+    });
+    document.getElementById('r7').textContent=
+      'Достроить ядро, надстроить L-модель и развернуть — '+num(totLeft)+' недели работ на '+
+      m(a.money+b.money+c.money)+', это '+num(totLeft/W_MONTH)+
+      ' месяца'+(cc?' с Claude Code':' в одиночку')+'. Подрядом та же работа стоила бы '+
+      m((a.money+b.money+c.money)*+mult.value)+'. Плюс '+m(opTotal)+' в год на содержание.';
+
+    var CC=[['Код по готовой спецификации',54,'code','CRUD, миграции, витрины, каталог, тесты, рефакторинг'],
+            ['Проектирование и решения',5,'design','Узкое место — постановка задачи, а не набор текста'],
+            ['Внешние зависимости',28.5,'ext','Банк, юрлицо, оператор ПД, регуляторика, онбординг']];
+    var b1=0,b2=0;
+    document.getElementById('ccBody').innerHTML=CC.map(function(x){
+      var e=x[1]*(x[2]==='code'?+kCode.value:(x[2]==='design'?+kDes.value:1));
+      b1+=x[1]; b2+=e;
+      return '<tr><td>'+x[0]+'</td><td class="n">'+num(x[1])+'</td><td class="n">'+num(e)+
+             '</td><td style="color:var(--muted);font-size:13px">'+x[3]+'</td></tr>';
+    }).join('')+'<tr class="tot"><td>Итого</td><td class="n">'+num(b1)+'</td><td class="n">'+num(b2)+
+      '</td><td style="color:var(--muted);font-size:13px">'+Math.round((1-b2/b1)*100)+' % сокращения</td></tr>';
+    document.getElementById('rCC').textContent=
+      'С Claude Code остаток работ сжимается с '+num(b1)+' до '+num(b2)+' недель — с '+
+      num(b1/W_MONTH)+' до '+num(b2/W_MONTH)+' месяцев. Больше выжать не даёт то, что '+
+      Math.round(28.5/b1*100)+' % объёма — это ожидание других людей, а не работа за клавиатурой. '+
+      (cc?'Переключатель включён: все блоки сметы показывают ускоренные сроки.'
+        :'Переключатель выключен: смета показывает базовые сроки.');
+  }
+  [rate,mult,cloud,admin,supp,lic,kCode,kDes].forEach(function(x){x.addEventListener('input',calc);});
+  var ccBox=document.getElementById('ccBox');
+  ccBox.addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    cc=+b.dataset.v;
+    [].forEach.call(ccBox.querySelectorAll('.opt'),function(x){
+      var on = x===b;
+      x.setAttribute('aria-pressed', on?'true':'false');
+      x.style.background = on ? 'var(--ink)' : 'var(--paper)';
+      x.style.color = on ? '#fff' : 'var(--ink)';
+      x.style.borderColor = on ? 'var(--ink)' : 'var(--rule)';
+    });
+    calc();
+  });
+  ccBox.querySelector('.opt').style.background='var(--ink)';
+  ccBox.querySelector('.opt').style.color='#fff';
+  calc();
+})();
+</script>
+</body>
+</html>

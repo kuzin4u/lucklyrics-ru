@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сложность конфигурации — матрица, онбординг, правило ветвлений · У Нас Вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#7b2ff7; --brand-d:#5f1fd6; --brand-l:#f0e9fe; --pink:#ff5fa2;
+  --ink:#241a33; --soft:#6b5f7a; --rule:#e6def2; --paper:#f8f6fc; --card:#fff;
+  --ok:#0B6B57; --ok-l:#e6f5f0; --warn:#8a6810; --warn-l:#fbf4e3; --bad:#a4243b; --bad-l:#fbeaed;
+  --sidebar:#1e1430;
+  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.shell{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+@media(max-width:960px){.shell{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;inset:0 auto 0 0;width:258px;z-index:70;overflow-y:auto}}
+.side{background:var(--sidebar);color:#e9e3f5;padding:16px 0 40px;overflow-y:auto;position:sticky;top:0;height:100vh}
+.side .brand{padding:0 18px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.side .brand b{display:block;font-size:15px}
+.side .brand small{font-size:10.5px;opacity:.6}
+.side .grp{font-size:10.5px;letter-spacing:.06em;color:#8d80a5;padding:13px 18px 5px;font-weight:600}
+.side a{display:flex;gap:9px;padding:8px 18px;color:#d8cfe9;text-decoration:none;font-size:13px}
+.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side a .num{font-family:var(--mono);font-size:11px;opacity:.55;min-width:20px}
+.topbar{background:#fff;border-bottom:1px solid var(--rule);padding:12px 26px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40}
+.topbar h1{font-size:16.5px;margin:0;font-weight:800}
+.topbar .sub{font-size:12.5px;color:var(--soft)}
+.burger{display:none;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer}
+@media(max-width:960px){.burger{display:block}}
+.topbar .right{margin-left:auto;display:flex;gap:9px}
+.ghost{border:1px solid var(--rule);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--brand);color:var(--brand-d)}
+main{padding:26px 26px 90px;max-width:920px}
+@media(max-width:600px){main{padding:18px 15px 70px}}
+h2.h{font-size:23px;font-weight:800;margin:38px 0 8px;letter-spacing:-.02em;scroll-margin-top:70px}
+h2.h:first-child{margin-top:0}
+h3.sh{font-size:17px;font-weight:700;margin:24px 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lead{color:var(--soft);font-size:14.5px;max-width:74ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--brand-l);color:var(--brand-d);padding:1px 6px;border-radius:5px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 22px;margin:16px 0}
+.card.acc{border-left:4px solid var(--brand)}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:800}
+
+/* калькулятор матрицы */
+.calc{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 22px;margin:18px 0}
+.axis{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.axis:last-of-type{border-bottom:none}
+.axis .tgl{width:42px;height:24px;border-radius:14px;border:none;background:var(--rule);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s}
+.axis .tgl::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.axis .tgl[aria-pressed="true"]{background:var(--brand)}
+.axis .tgl[aria-pressed="true"]::after{transform:translateX(18px)}
+.axis .nm{flex:1;min-width:180px;font-size:14px;font-weight:600}
+.axis .nm span{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.axis .cnt{font-family:var(--mono);font-size:13px;color:var(--soft);white-space:nowrap}
+.axis.off{opacity:.45}
+.axis .kind{font-size:10.5px;font-weight:700;border-radius:9px;padding:2px 8px}
+.k-flow{background:var(--bad-l);color:var(--bad)}
+.k-mod{background:var(--warn-l);color:var(--warn)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:720px){.out{grid-template-columns:1fr}}
+.out div{border-radius:12px;padding:13px 15px;border:1px solid var(--rule)}
+.out .l{font-size:11.5px;color:var(--soft)}
+.out .v{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.out .n{font-size:11.5px;color:var(--soft);margin-top:2px}
+.out .full{background:var(--bad-l);border-color:#eec9d0}
+.out .prof{background:var(--ok-l);border-color:#c6e6db}
+.formula{font-family:var(--mono);font-size:12.5px;color:var(--soft);margin-top:12px;word-break:break-word}
+.calc2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin:18px 0}
+@media(max-width:820px){.calc2{grid-template-columns:1fr}}
+.ctl-h{font-size:10.5px;letter-spacing:.05em;font-weight:700;color:var(--soft);margin:4px 0 6px}
+.calc2 .axis{padding:7px 0;gap:9px}
+.calc2 .axis .nm{font-size:13px;min-width:120px}
+.calc2 .axis .nm span{font-size:11px}
+.calc2 .axis .tgl{width:36px;height:21px}
+.calc2 .axis .tgl::after{width:15px;height:15px}
+.calc2 .axis .tgl[aria-pressed="true"]::after{transform:translateX(15px)}
+.calc2 .axis .kind{display:none}
+.rng{display:block;font-size:12.5px;color:var(--soft);margin:9px 0 0}
+.rng b{color:var(--ink);float:right;font-family:var(--mono);font-size:12.5px}
+.rng input{width:100%;margin-top:3px;accent-color:var(--brand)}
+.layers{display:flex;flex-direction:column;gap:8px}
+.lay{border:1px solid var(--rule);border-radius:11px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.lay .t{font-size:12.5px;font-weight:700}
+.lay .t small{display:block;font-weight:500;color:var(--soft);font-size:11px}
+.lay .n{font-family:var(--mono);font-size:15px;font-weight:700;text-align:right}
+.lay .n small{display:block;font-size:10.5px;color:var(--soft);font-weight:500;font-family:var(--sans)}
+.lay.l1{background:var(--ok-l);border-color:#c6e6db}
+.lay.l3{background:var(--warn-l);border-color:#eddcae}
+.lay.l4{background:var(--brand-l);border-color:#ddd0f8}
+.tot2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tot2 div{border:1px solid var(--rule);border-radius:11px;padding:9px 12px}
+.tot2 .l{font-size:10.5px;color:var(--soft)}
+.tot2 .v{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.fnote{font-size:11.5px;color:var(--soft);margin-top:9px;line-height:1.45}
+
+/* шаги мастера */
+.steps{counter-reset:s;margin:16px 0}
+.step{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:15px 18px 15px 56px;margin-bottom:10px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;
+  background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.step h4{margin:0 0 3px;font-size:15px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.step .t{font-family:var(--mono);font-size:12px;color:var(--brand-d);background:var(--brand-l);border-radius:9px;padding:1px 8px;font-weight:600}
+.step p{margin:0;font-size:13.5px;color:var(--soft)}
+.step.crit{border-left:4px solid var(--pink)}
+.total-line{display:flex;justify-content:space-between;font-weight:700;padding:10px 18px;background:var(--brand-l);border-radius:12px;font-size:14px}
+
+/* таблицы */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.tbl th{text-align:left;font-size:11.5px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr.grp td{background:#faf8fe;font-weight:700}
+.pill{font-size:10.5px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap}
+.p-data{background:var(--ok-l);color:var(--ok)}
+.p-one{background:var(--warn-l);color:var(--warn)}
+.p-bad{background:var(--bad-l);color:var(--bad)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.warn-box{background:var(--warn-l);border:1px solid #eddcae;border-radius:14px;padding:15px 19px;margin:16px 0;font-size:13.5px}
+.warn-box b{display:block;margin-bottom:4px}
+.ok-box{background:var(--ok-l);border:1px solid #c6e6db;border-radius:14px;padding:15px 19px;margin:16px 0;font-size:13.5px}
+.ok-box b{display:block;margin-bottom:4px}
+ul.tight{margin:0 0 12px;padding-left:20px;max-width:74ch}
+ul.tight li{margin-bottom:6px}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:18px;color:var(--soft);font-size:12.5px}
+footer a{color:var(--brand-d)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="brand"><b>Сложность конфигурации</b><small>приложение Б к ТЗ · У Нас Вкус</small></div>
+    <div class="grp">Разделы</div>
+    <a href="#m1"><span class="num">1</span>Матрица сочетаний</a>
+    <a href="#m1b"><span class="num">1.1</span>Живой расчёт</a>
+    <a href="#m1c"><span class="num">1.2</span>Как сжать матрицу</a>
+    <a href="#m1d"><span class="num">1.3</span>Что схлопываем и чем платим</a>
+    <a href="#m1e"><span class="num">1.4</span>Четыре слоя проверки</a>
+    <a href="#m1f"><span class="num">1.5</span>Неопределённая семантика</a>
+    <a href="#m2"><span class="num">2</span>Мастер онбординга</a>
+    <a href="#m2b"><span class="num">2.1</span>30 минут по шагам</a>
+    <a href="#m2c"><span class="num">2.2</span>Что нужно построить</a>
+    <a href="#m3"><span class="num">3</span>Данные, а не ветвления</a>
+    <a href="#m3b"><span class="num">3.1</span>Разбор наших 65</a>
+    <a href="#m3c"><span class="num">3.2</span>Проверка подрядчика</a>
+    <div class="grp">Связанные</div>
+    <a href="decisions-appendix.html"><span class="num">А</span>Принятые решения</a>
+    <a href="plan-work-testing.html"><span class="num">В</span>План работ и тестирования</a>
+    <a href="axes-detail.html"><span class="num">Г</span>Оси: клиент и разработка</a>
+    <a href="estimate-calculator.html"><span class="num">Д</span>Минимум и расширения</a>
+    <a href="transferability-map.html"><span class="num">Е</span>Карта переносимости</a>
+    <a href="config-questionnaire.html"><span class="num">→</span>Вопросник</a>
+    <a href="index.html"><span class="num">→</span>Витрина</a>
+  </nav>
+
+  <div>
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Разделы">☰</button>
+      <div>
+        <h1>Приложение Б. Сложность конфигурации</h1>
+        <div class="sub">Матрица тестирования · мастер онбординга · правило ветвлений</div>
+      </div>
+      <div class="right"><a class="ghost" href="decisions-appendix.html">Приложение А</a></div>
+    </div>
+
+    <main>
+
+      <h2 class="h" id="m1">1. Почему считать надо сочетания, а не параметры</h2>
+      <p class="lead">Параметры складываются, сочетания перемножаются. Шестьдесят пять настроек не создают шестидесяти пяти проблем — их создают четыре-пять осей, которые ветвят один и тот же поток заказа.</p>
+
+      <h3 class="sh">Два вида параметров</h3>
+      <p><b>Данные</b> — не ветвят ничего. Название бренда, палитра, тексты, состав каталога, тарифы доставки, категории. Их может быть двести, матрица тестирования не вырастет ни на строку: код один и тот же, меняется содержимое переменной. Проверяется один раз — «подставилось ли».</p>
+      <p><b>Оси потока</b> — меняют маршрут заказа или денег. Их у нас пять-шесть, и вот они перемножаются между собой, потому что заказ проходит через все сразу: он одновременно чем-то исполняется, как-то оплачивается, откуда-то списывает остаток и пришёл по какому-то каналу.</p>
+      <p>Сценарий тестирования — это не «проверить настройку», а «провести сделку от корзины до денег при конкретном сочетании всех осей». Отсюда произведение.</p>
+
+      <h3 class="sh" id="m1b">1.1. Живой расчёт для нашего проекта</h3>
+      <p class="lead">Матрица считается по четырём слоям сразу: на уровне логики перебор бесплатен и делается полным, живьём гоняются только профили. Крутите оси и параметры методики — числа пересчитываются.</p>
+      <div class="calc2">
+        <div class="ctl">
+          <div class="ctl-h">ОСИ КОНФИГУРАЦИИ</div>
+          <div id="axes"></div>
+          <div class="ctl-h" style="margin-top:12px">ПАРАМЕТРЫ МЕТОДИКИ</div>
+          <label class="rng">Минут на живой сквозной прогон <b><span id="vMin">25</span></b><input type="range" id="rMin" min="10" max="60" step="5" value="25"></label>
+          <label class="rng">Поддерживаемых профилей <b><span id="vProf">6</span></b><input type="range" id="rProf" min="3" max="12" step="1" value="6"></label>
+          <label class="rng">Точечных живых проверок <b><span id="vSpot">5</span></b><input type="range" id="rSpot" min="0" max="12" step="1" value="5"></label>
+          <label class="rng">Проходов человеком <b><span id="vHum">3</span></b><input type="range" id="rHum" min="1" max="6" step="1" value="3"></label>
+          <label class="rng">Логика покрыта автотестами <b><span id="vCov">100</span>%</b><input type="range" id="rCov" min="40" max="100" step="10" value="100"></label>
+        </div>
+        <div class="res">
+          <div class="ctl-h">РЕГРЕСС ПО СЛОЯМ</div>
+          <div class="layers">
+            <div class="lay l1"><div class="t">L1 · Логика<small>полный перебор, машина</small></div><div class="n"><span id="l1n">—</span><small id="l1t">—</small></div></div>
+            <div class="lay l2"><div class="t">L2 · Стык с моками<small>полный перебор, наша сторона контракта</small></div><div class="n"><span id="l2n">—</span><small id="l2t">—</small></div></div>
+            <div class="lay l3"><div class="t">L3 · Живое<small>профили против Ozon и платежей</small></div><div class="n"><span id="l3n">—</span><small id="l3t">—</small></div></div>
+            <div class="lay l4"><div class="t">L4 · Человек<small>суждение и эргономика</small></div><div class="n"><span id="l4n">—</span><small id="l4t">—</small></div></div>
+          </div>
+          <div class="tot2">
+            <div><div class="l">Написать один раз</div><div class="v" id="tPrep">—</div></div>
+            <div><div class="l">Полный регресс</div><div class="v" id="tReg">—</div></div>
+          </div>
+          <div class="fnote" id="fnote"></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <b>Что означает непроверенное сочетание</b>
+        Это не «незамеченная опечатка в вёрстке». Оси, которые перемножаются, — это исполнение, деньги и остаток. Ошибка в непройденном сочетании выглядит так: заказ с Ozon в режиме FBO списал остаток со своего склада и одна банка продана дважды; или заказ с флагом расчёта через Систему ушёл в прямой возврат ЮKassa и деньги вернулись из чужого кармана. Такие дефекты не находятся глазами на витрине — они находятся деньгами.
+      </div>
+
+      <h3 class="sh" id="m1c">1.2. Как сотни сценариев превращаются в полтора десятка</h3>
+      <p>Полный перебор не нужен и вреден: он оплачивается временем, а половина комбинаций в жизни не встречается — например, «расчёт через Систему» вместе с «раздельными пулами остатков» не имеет смысла, пока Система не подключена. Работают три приёма.</p>
+      <ul class="tight">
+        <li><b>Пресеты вместо конструктора.</b> Фиксируем три-четыре профиля и объявляем их поддерживаемыми: «Ozon FBS + прямые расчёты» (профиль запуска), «Ozon FBO + прямые расчёты», «смешанный FBS/FBO», позже «через Систему». Остальные сочетания технически возможны, но не заявлены как проверенные. Это ровно логика пресетов из вашей линейки сервисов — уровни вовлечения как готовые наборы переключателей.</li>
+        <li><b>Разрезание осей по слоям.</b> Автономия агента-ответчика перемножается только внутри модуля ответов и никогда не встречается с осью резерва остатков — их сценарии тестируются отдельно и складываются, а не умножаются. Условие: между слоями нет общего состояния.</li>
+        <li><b>Инвариант вместо перебора.</b> Часть свойств проверяется один раз для всех сочетаний: «сумма сплитов равна сумме заказа», «остаток после заказа уменьшился ровно на количество», «ответ агента не содержит ссылки». Такие проверки пишутся как автотест на уровне логики и снимают целые пласты ручных прогонов.</li>
+      </ul>
+      <div class="ok-box">
+        <b>Практический вывод для ТЗ</b>
+        В раздел приёмки вносится не «протестировать все настройки», а список поддерживаемых профилей и матрица «профиль × критический сценарий». Всё, что вне списка, — не дефект, а неподдерживаемая конфигурация. Это защищает и вас, и подрядчика: объём проверки становится конечным и заранее известным.
+      </div>
+
+
+      <h3 class="sh" id="m1d">1.3. Что схлопываем в первой волне и чем за это платим</h3>
+      <p class="lead">Разбор по каждой оси: какое значение фиксируем, во что превращается ось, какой функционал при этом не появляется и что нужно, чтобы вернуть его позже. Ни одна ось не удаляется из модели — фиксируется значение, точка расширения остаётся.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Ось</th><th>Решение первой волны</th><th>Было → стало</th><th>Чего не будет</th><th>Цена возврата</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Режим исполнения</b></td>
+            <td>Не схлопываем — решение принято по бизнес-причине</td>
+            <td>3 → 3</td>
+            <td>Запрещаем смешанную корзину: товары FBS и FBO нельзя положить в один заказ, витрина разделяет на два</td>
+            <td>Смешанный заказ — отдельная разработка сборки и отгрузки</td>
+          </tr>
+          <tr>
+            <td><b>Способ расчёта</b></td>
+            <td>Только прямой. Адаптер Системы написан как заглушка, возвращает «не подключено»</td>
+            <td>2 → 1</td>
+            <td>Эскроу нельзя показать клиенту и нельзя продать как преимущество до второй волны</td>
+            <td>Реализация второго адаптера и один профиль в приёмку — дни, не недели: интерфейс уже есть</td>
+          </tr>
+          <tr>
+            <td><b>Схема резерва</b></td>
+            <td>Одна схема — буфер: на площадку отдаём остаток минус страховой запас</td>
+            <td>3 → 1</td>
+            <td>Нет тонкого управления остатком; страховой запас физически простаивает</td>
+            <td>Общий пул требует мгновенной синхронизации и обработки гонок — это отдельная задача</td>
+          </tr>
+          <tr>
+            <td><b>Источник заказа</b></td>
+            <td>Сводим к двум классам: «сумму считаем мы» и «сумму считает площадка». Конкретный канал — поле, а не ветка</td>
+            <td>4 → 2</td>
+            <td>Ничего: канал по-прежнему виден в кабинете и в аналитике, различается меткой, а не кодом</td>
+            <td>Новый канал — строка в таблице каналов, прогона профиля не требует</td>
+          </tr>
+          <tr>
+            <td><b>Сценарий возврата</b></td>
+            <td>Одна схема — решение оператора кнопкой, возврат идёт через платёжный адаптер</td>
+            <td>3 → 1</td>
+            <td>Нет автоматического возврата по правилу; при росте объёма это ручная работа</td>
+            <td>Автоправило — надстройка над той же операцией адаптера</td>
+          </tr>
+          <tr>
+            <td><b>Автономия агента</b></td>
+            <td>Одна схема — смешанная: 4–5★ агент публикует сам, 1–3★ уходят человеку</td>
+            <td>3 → 1 (и слой изолирован)</td>
+            <td>Режим не переключается из кабинета, меняется правкой конфига</td>
+            <td>Переключатель в кабинете — часы работы, ветка уже одна и та же</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="ok-box">
+        <b>Что получается в приёмке</b>
+        Три режима исполнения × два класса источника = шесть сквозных профилей. Плюс три сценария изолированного слоя агента и два сценария возврата (свой заказ и заказ площадки), которые складываются, а не умножаются. Итого около одиннадцати прогонов — примерно пять часов вместо месяца. Инварианты (сходимость сумм, корректность списания остатка, отсутствие ссылок в ответе агента) закрываются автотестами и в ручную матрицу не входят.
+      </div>
+
+      <h4 style="font-size:15px;font-weight:700;margin:22px 0 6px">Сводная цена в функционале</h4>
+      <p class="lead">Всё, что перечислено, — это не «урезали», а «не реализовали вторую ветку». Поле в данных есть, значение одно, добавление второго значения стоит локальной работы плюс один профиль в приёмку.</p>
+      <ul class="tight">
+        <li>Эскроу и расчёты через Систему — только флаг и заглушка, продавать нельзя</li>
+        <li>Смешанная корзина FBS + FBO — витрина разделяет заказ на два</li>
+        <li>Выбор способа расчёта покупателем на чекауте — не в первой волне</li>
+        <li>Схема резерва не выбирается: страховой запас вместо общего пула</li>
+        <li>Автоматический возврат по правилу — только ручное подтверждение</li>
+        <li>Режим автономии агента не переключается из кабинета</li>
+      </ul>
+
+      <div class="warn-box">
+        <b>Чего схлопывать нельзя</b>
+        Два режима Ozon — решение принято по бизнес-причине и стоит целую ось: продавцы живут в смешанном режиме, а переход после запуска означает переписывание модуля заказов. Классы источника заказа тоже остаются: заказы физически приходят из разных мест и по-разному считают сумму, свести их к одному нельзя. Всё остальное схлопывается без потери архитектуры — только конкретных возможностей, каждая из которых названа выше и имеет известную цену возврата.
+      </div>
+
+
+      <h3 class="sh" id="m1e">1.4. Кто перебирает: четыре слоя и их цена</h3>
+      <p class="lead">Ранняя формулировка «648 сочетаний — это месяц приёмки» была шире, чем следует. Месяц получается только если гонять всё вручную против живых систем. По слоям картина другая.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Слой</th><th>Покрытие</th><th>Кто исполняет</th><th>Написать один раз</th><th>Прогон</th><th>Когда</th></tr></thead>
+        <tbody>
+          <tr><td><b>L1 · Логика</b><br><span style="color:var(--soft);font-size:12.5px">клиринг, списание остатка, резолвер каналов, выбор адаптера, фильтр ответов</span></td>
+              <td>Полный перебор всех сочетаний</td><td>Claude Code генерирует, CI гоняет</td><td>3–5 дней</td><td>секунды</td><td>каждый коммит</td></tr>
+          <tr><td><b>L2 · Стык с моками</b><br><span style="color:var(--soft);font-size:12.5px">формирование запросов к площадке, разбор ответов, обработка отказов</span></td>
+              <td>Полный перебор, но проверяется <b>наша</b> сторона контракта</td><td>Claude Code, CI</td><td>2 дня</td><td>минуты</td><td>каждый коммит</td></tr>
+          <tr><td><b>L3 · Живое</b><br><span style="color:var(--soft);font-size:12.5px">реальный Ozon, реальная касса, реальный вебхук</span></td>
+              <td>Только профили и точечные проверки</td><td>Человек в консоли браузера</td><td>1 день</td><td>4–5 часов</td><td>перед релизом</td></tr>
+          <tr><td><b>L4 · Человек</b><br><span style="color:var(--soft);font-size:12.5px">тон ответа, понятность витрины с телефона, эргономика кабинета</span></td>
+              <td>2–3 прохода по сценариям пользователя</td><td>Человек, лучше не участвовавший в разработке</td><td>0,5 дня</td><td>6–8 часов</td><td>сдача этапа</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Почему живьём нельзя перебирать.</b> Не из-за времени. Ответ на отзыв уходит реальному покупателю и виден площадке; смена цены меняет живую карточку; песочницы у Ozon Seller API в привычном виде нет, ключ боевой. Каждый прогон — действие в реальном мире, а не вычисление. Плюс моё собственное ограничение: из контейнера боевой API недоступен, живые прогоны идут через консоль браузера на вашей стороне.</p>
+      <p><b>Почему моки не заменяют живое.</b> Мок кодирует наши представления о контракте. В вашей же практике живой прогон вскрыл три расхождения, которых мок бы не поймал: числовая колонка вместо буквенной, выдуманный идентификатор категории, отсутствующая колонка в таблице покупателей. L2 даёт уверенность в нашей логике и ноль уверенности в стыке.</p>
+
+      <h3 class="sh" id="m1f">1.5. Неопределённая семантика: где ответа пока нет</h3>
+      <p class="lead">Перебор находит только то, для чего задан ожидаемый результат. Ниже — сочетания, в которых ожидаемого результата пока не существует. Это не дефекты и не тесты: это решения, которые принимает человек, и до их принятия писать тест бессмысленно.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Сочетание</th><th>В чём неопределённость</th><th>Варианты</th><th>Когда решать</th></tr></thead>
+        <tbody>
+          <tr><td><b>FBO + общий пул остатков</b></td><td>Остаток на складе площадки нам не подчиняется — витрина не может им распоряжаться</td><td>Не продавать FBO-товары на витрине · держать отдельный свой запас · показывать «только на Ozon»</td><td><b>До старта</b></td></tr>
+          <tr><td><b>Смешанная корзина FBS + FBO</b></td><td>Решено разделять на два заказа, но не решено, что видит покупатель</td><td>Скрывать FBO на витрине · предупреждать при добавлении · молча делить на два заказа</td><td><b>До старта</b></td></tr>
+          <tr><td><b>Скидка за набор против цены на площадке</b></td><td>Товар в наборе на витрине дешевле, чем на Ozon — площадка отслеживает цену на других площадках и может понизить индекс цен</td><td>Не опускать цену набора ниже площадки · держать наборы как отдельный SKU · принять снижение индекса осознанно</td><td><b>До старта</b></td></tr>
+          <tr><td><b>Источник истины по цене</b></td><td>Менеджер поменял цену прямо в кабинете площадки — чья версия побеждает при следующей синхронизации</td><td>Наша база всегда перезаписывает · площадка выигрывает до ручного разрешения · алерт о расхождении</td><td><b>До старта</b></td></tr>
+          <tr><td><b>Резерв неоплаченного заказа</b></td><td>Сколько держим остаток под заказ в статусе ожидания оплаты и что делаем при истечении</td><td>15 минут · час · до конца дня; возвращать остаток на площадку автоматически или руками</td><td><b>До старта</b></td></tr>
+          <tr><td><b>Частичный возврат набора со скидкой</b></td><td>Вернули 2 позиции из 5 — скидка за количество пересчитывается или сохраняется</td><td>Пересчитать по фактическому остатку · сохранить исходную цену позиций · возврат только целиком</td><td>До приёма платежей</td></tr>
+          <tr><td><b>Отвалившийся ключ площадки</b></td><td>Синхронизация вернула отказ авторизации — как ведёт себя витрина</td><td>Продолжать с последним известным остатком · остановить продажу пересекающихся SKU · только алерт</td><td>До запуска интеграции</td></tr>
+          <tr><td><b>Жалоба на доставку в отзыве по FBO</b></td><td>Зона ответственности площадки, а обещать компенсации агенту запрещено</td><td>Отдельный шаблон с адресацией в поддержку · такие отзывы всегда человеку · не отвечать вовсе</td><td>До включения агента</td></tr>
+          <tr><td><b>Отзывы на витрине против отзывов площадки</b></td><td>Агент-ответчик работает на Ozon; кто отвечает на витрине и общий ли рейтинг</td><td>Единый рейтинг с пометкой источника · раздельные · на витрине отзывы не собираем</td><td>До включения агента</td></tr>
+          <tr><td><b>Один покупатель в двух каналах</b></td><td>Человек купил на Ozon и он же оставил телефон на витрине — это один клиент или два</td><td>Склеивать по телефону · не склеивать · склеивать только по явному согласию</td><td>До программы лояльности</td></tr>
+          <tr><td><b>Заказ из каталога Системы при прямом расчёте</b></td><td>Заказ пришёл сетевым источником, а расчёт настроен прямой — кто платит долю Системы</td><td>Запретить сочетание · брать долю отдельным счётом · такие заказы всегда через Систему</td><td>При подключении Системы</td></tr>
+          <tr><td><b>Снятие проблемного SKU</b></td><td>Решено убрать позицию — снимается везде сразу или только на площадке</td><td>Один флаг на все каналы · отдельно по каналам · снятие только с продажи, карточка остаётся</td><td>До старта</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn-box">
+        <b>Как это влияет на план</b>
+        Восемь из двенадцати помечены «до старта» — они блокируют не разработку целиком, а написание тестов на соответствующие модули. Пока решения нет, разработчик выберет поведение сам, и оно окажется зафиксированным в коде молча. Эти двенадцать вопросов стоит добавить к шестнадцати блокирующим из вопросника и пройти одним заходом.
+      </div>
+
+      <h2 class="h" id="m2">2. Вопросник как мастер онбординга</h2>
+      <p class="lead">Сегодня вопросник производит документ. Мастер производит работающий магазин. Разница не в интерфейсе — в том, куда попадают ответы.</p>
+      <p>В вопроснике ответ ложится в JSON, который читает человек и переносит в код руками. В мастере тот же ответ пишется в запись магазина, и система немедленно применяет его: создаёт магазин, задаёт правила видимости каналов, подставляет палитру, публикует витрину по адресу. Тот же экран, другой адресат — не подрядчик, а платформа.</p>
+
+      <h3 class="sh">Почему это делает лицензию продаваемой</h3>
+      <p>Продажа white-label сегодня выглядит так: переговоры, ТЗ, две недели настройки, потом клиент видит результат. Каждый шаг — точка, где сделка срывается, а вы уже потратили время.</p>
+      <p>С мастером продажа выглядит иначе: клиент за час проходит экраны и видит <b>свою витрину со своим товаром</b>. Дальше разговор идёт не о том, «получится ли», а об условиях. Демонстрация становится бесплатной для вас и убедительной для него — потому что это не макет, а его собственный каталог.</p>
+      <p>Второй эффект — экономика лицензии. При онбординге в два дня вашего времени лицензия за 85 тысяч почти не даёт маржи и не масштабируется: десять клиентов в месяц физически невозможны. При онбординге за час клиент обслуживает себя сам, а ваше время уходит только на нестандартное. Это и есть переход от проекта к продукту.</p>
+
+      <h3 class="sh" id="m2b">2.1. Тридцать минут по шагам</h3>
+      <p class="lead">Норматив взят не с потолка: это метрика приёмки из ТЗ. Замер делается на человеке, который не участвовал в разработке, с секундомером.</p>
+      <div class="steps">
+        <div class="step"><h4>Бренд и адрес <span class="t">3 мин</span></h4><p>Название, слоган, домен или поддомен. Проверка занятости адреса на лету, транслитерация — механика уже отработана в форме создания магазина.</p></div>
+        <div class="step"><h4>Оформление <span class="t">2 мин</span></h4><p>Логотип и акцентный цвет. Палитра подбирается из логотипа автоматически, ручная правка — опция. Живое превью витрины рядом.</p></div>
+        <div class="step crit"><h4>Импорт каталога <span class="t">10 мин · главная точка отвала</span></h4><p>Три пути: CSV, Google Sheets, выгрузка из кабинета маркетплейса. Мастер сам сопоставляет колонки и показывает предпросмотр первых позиций. Здесь ломается онбординг у всех — поэтому пути три, а не один, и обязателен режим «загрузить десять товаров сейчас, остальное позже».</p></div>
+        <div class="step"><h4>Каналы и ключи <span class="t">5 мин</span></h4><p>Отметить каналы, вставить Client-Id и Api-Key площадки. Ключ проверяется живым вызовом сразу — иначе ошибка всплывёт через неделю. Каналы получают схему по умолчанию, магазин не рождается «немым».</p></div>
+        <div class="step"><h4>Платежи <span class="t">5 мин</span></h4><p>Реквизиты и подключение платёжного провайдера, тестовый платёж на рубль. Здесь же выбор способа расчёта — прямой или через Систему, если она подключена.</p></div>
+        <div class="step"><h4>Публикация и контрольный заказ <span class="t">5 мин</span></h4><p>Витрина открывается по адресу, мастер сам оформляет тестовый заказ и показывает его в кабинете. Клиент видит замкнутый круг: товар → витрина → заказ → кабинет.</p></div>
+      </div>
+      <div class="total-line"><span>Итого</span><span>30 минут до работающего магазина</span></div>
+
+      <h3 class="sh" id="m2c">2.2. Что для этого нужно построить</h3>
+      <p>Полторы недели — это оценка при условии, что нижний слой уже готов. Разберём, что именно из него готово.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Компонент</th><th>Состояние</th><th>Что доделать</th></tr></thead>
+        <tbody>
+          <tr><td>Форма создания магазина</td><td>Готова, проверена</td><td>Встроить как шаг мастера</td></tr>
+          <tr><td>Форма импорта товаров</td><td>Готова: быстрый ввод и CSV</td><td>Добавить сопоставление колонок и импорт из выгрузки площадки</td></tr>
+          <tr><td>Авторизация и владение магазином</td><td>Готова, проверена на проде</td><td>Регистрация нового продавца из мастера</td></tr>
+          <tr><td>Схема каналов по умолчанию</td><td>Решение найдено и проверено</td><td>Врезать умолчание при создании магазина</td></tr>
+          <tr><td>Витрина, читающая живые данные</td><td>Готова</td><td>Подключить конфиг бренда вместо констант</td></tr>
+          <tr><td>Провижининг адреса</td><td>Нет</td><td>Поддомен или путь, выпуск сертификата, маршрутизация</td></tr>
+          <tr><td>Проверка ключей площадки</td><td>Нет</td><td>Живой тестовый вызов с понятной диагностикой ошибки</td></tr>
+          <tr><td>Контрольный заказ</td><td>Частично</td><td>Сценарий «создать и показать» одной кнопкой</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Почему вторая волна, а не первая.</b> Мастер автоматизирует настройку того, что уже работает. Пока не закрыт первый живой магазин с реальными заказами и деньгами, автоматизировать нечего — вы зафиксируете в мастере решения, которые сами ещё поменяете. «У Нас Вкус» и есть та первая настройка, которую делают руками: она показывает, какие шаги вообще нужны и где спотыкаешься. Мастер пишется по её следам.</p>
+
+      <h2 class="h" id="m3">3. Конфиг — это данные, а не ветвления</h2>
+      <p class="lead">Формулировка простая, применение конкретное. Ниже — разбор наших параметров по трём категориям и способ проверить подрядчика одним вопросом.</p>
+      <p>Правило звучит так: у параметра должна быть <b>одна точка чтения</b>. Значение живёт в конфиге или в поле записи, читается в одном месте, дальше по коду идёт уже результат, а не условие. Как только параметр читается в пяти местах — он превратился в ветвление, и каждое новое требование придётся вносить во все пять.</p>
+
+      <h3 class="sh" id="m3b">3.1. Разбор наших параметров</h3>
+      <div class="filters" id="pfilters">
+        <button class="chip" data-f="all" aria-pressed="true">Все</button>
+        <button class="chip" data-f="data" aria-pressed="false">Чистые данные</button>
+        <button class="chip" data-f="one" aria-pressed="false">Одна точка ветвления</button>
+        <button class="chip" data-f="bad" aria-pressed="false">Требуют обезвреживания</button>
+      </div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Параметр</th><th>Тип</th><th>Где читается / как обезврежен</th></tr></thead>
+        <tbody id="paramBody"></tbody>
+      </table></div>
+
+      <div class="warn-box">
+        <b>Антипаттерн из вашего же опыта</b>
+        В боевом коде маркетплейса конфигуратор каналов пишет правила видимости, но выдача фильтрует товары по другим полям, а резолвер эффективных каналов не вызывается ни разу. Это ровно тот случай: настройка есть, единственной точки чтения нет, источников истины два. Второй пример — ставка канала, которая записана в конфигураторе, но не доходит до расчёта: клиринг берёт единый сбор. Оба дефекта родились не из сложности задачи, а из отсутствия правила «одна точка чтения».
+      </div>
+
+      <h3 class="sh" id="m3c">3.2. Как проверить подрядчика одним вопросом</h3>
+      <p>На демонстрации любого параметра задаётся вопрос: <b>«покажи в коде все места, где читается это значение»</b>.</p>
+      <ul class="tight">
+        <li><b>Одно-два места</b> — параметр спроектирован правильно, добавление третьего варианта будет стоить час.</li>
+        <li><b>Пять и больше</b> — параметр разлился по коду. Требуйте резолвер: функция, которая отвечает на вопрос «что применяется для этого товара/заказа», и весь остальной код спрашивает её, а не читает поле.</li>
+        <li><b>Значение зашито в нескольких местах и нигде не читается из конфига</b> — настройки нет вообще, есть её имитация в интерфейсе.</li>
+      </ul>
+      <p>Тот же вопрос применим к бренду: если в коде встречается имя конкретного магазина, white-label не сделан, как бы ни выглядел конфиг. Проверяется поиском по исходникам — название бренда не должно встречаться ни разу вне файла конфигурации и тестовых данных.</p>
+      <div class="ok-box">
+        <b>Формулировка для ТЗ</b>
+        «Каждый конфигурируемый параметр имеет единственную точку чтения — функцию-резолвер или загрузку конфига при инициализации. Прямое чтение параметра в бизнес-логике не допускается. Соблюдение проверяется на демонстрации по требованию заказчика.»
+      </div>
+
+      <footer>
+        Приложение Б к техническому заданию «У Нас Вкус» ·
+        <a href="decisions-appendix.html">приложение А: принятые решения</a> ·
+        <a href="config-questionnaire.html">вопросник</a>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ---------- оси и четырёхслойный расчёт ---------- */
+const AXES=[
+ {id:'ff', n:'Режим исполнения', s:'FBS · FBO · смешанный', c:3, on:true, ext:true},
+ {id:'set', n:'Способ расчёта', s:'прямой · через Систему', c:2, on:true, ext:true},
+ {id:'res', n:'Схема резерва остатка', s:'общий пул · раздельные · буфер', c:3, on:true, ext:false},
+ {id:'src', n:'Источник заказа', s:'Ozon · витрина · бот · агент', c:4, on:true, ext:true},
+ {id:'ref', n:'Сценарий возврата', s:'авто · ручной · по правилам площадки', c:3, on:true, ext:true},
+ {id:'aut', n:'Автономия агента', s:'полная · модерация · смешанная', c:3, on:true, ext:false},
+ {id:'pay', n:'Способ оплаты', s:'карта · СБП', c:2, on:false, ext:true}
+];
+const P={min:25,prof:6,spot:5,hum:3,cov:100};
+function renderAxes(){
+  document.getElementById('axes').innerHTML=AXES.map(a=>`
+    <div class="axis ${a.on?'':'off'}">
+      <button class="tgl" data-ax="${a.id}" aria-pressed="${a.on}" aria-label="${a.n}"></button>
+      <div class="nm">${a.n}<span>${a.s}</span></div>
+      <span class="cnt">× ${a.c}</span>
+    </div>`).join('');
+  calc();
+}
+const hrs=m=>m<60?Math.round(m)+' мин':(m/60).toFixed(m<600?1:0).replace('.0','')+' ч';
+const days=d=>d<1?Math.round(d*8)+' ч':(d%1?d.toFixed(1):d)+(d<2?' дн.':' дн.');
+function calc(){
+  const on=AXES.filter(a=>a.on);
+  const full=on.reduce((s,a)=>s*a.c,1);
+  const ext=on.filter(a=>a.ext).reduce((s,a)=>s*a.c,1);
+  const l1=Math.round(full*P.cov/100);
+  const l2=ext*2;                          // успех и отказ контракта
+  const l3=P.prof+P.spot;
+  const l4=P.hum;
+  // прогон
+  const l1sec=Math.max(2,Math.round(l1*0.05)), l2sec=Math.round(l2*2);
+  const l3min=l3*P.min, l4min=l4*150;      // 2,5 часа на проход
+  // подготовка (написать оракулы и обвязку)
+  const prepL1=2+0.4*on.length+(full>300?1:0), prepL2=2, prepL3=1, prepL4=0.5;
+  const prep=prepL1+prepL2+prepL3+prepL4;
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('l1n',l1.toLocaleString('ru-RU')); set('l1t',l1sec<60?l1sec+' сек':Math.round(l1sec/60)+' мин');
+  set('l2n',l2.toLocaleString('ru-RU')); set('l2t',l2sec<60?l2sec+' сек':Math.round(l2sec/60)+' мин');
+  set('l3n',l3); set('l3t',hrs(l3min));
+  set('l4n',l4); set('l4t',hrs(l4min));
+  set('tPrep',days(Math.round(prep*10)/10));
+  set('tReg',hrs(l1sec/60+l2sec/60+l3min+l4min));
+  document.getElementById('fnote').innerHTML=
+    'Полный перебор осей: '+on.map(a=>a.c).join(' × ')+' = <b>'+full+'</b> сочетаний — это объём слоя L1, где перебор бесплатен. '+
+    'Живьём гоняются только '+P.prof+' профилей и '+P.spot+' точечных проверок: цена там не в машинном времени, а в побочных эффектах и боевых ключах. '+
+    'Регресс L1 и L2 запускается на каждый коммит, L3 — перед релизом, L4 — перед сдачей этапа.';
+}
+document.addEventListener('input',e=>{
+  const m={rMin:'min',rProf:'prof',rSpot:'spot',rHum:'hum',rCov:'cov'};
+  if(m[e.target.id]){
+    P[m[e.target.id]]=+e.target.value;
+    const lbl={rMin:'vMin',rProf:'vProf',rSpot:'vSpot',rHum:'vHum',rCov:'vCov'}[e.target.id];
+    document.getElementById(lbl).textContent=e.target.value;
+    calc();
+  }
+});
+/* ---------- таблица параметров ---------- */
+const PARAMS=[
+ ['Каталог и данные',[
+  ['Название, слоган, домен, палитра, логотип','data','Файл конфига бренда, читается один раз при инициализации витрины'],
+  ['Тексты витрины и блоки оформления','data','Тот же конфиг; состав блоков — массив, не набор условий'],
+  ['Состав каталога, категории, цены, остатки','data','Источник истины; код не знает, сколько товаров и какие'],
+  ['Поля SKU и их отображение','data','Схема данных, одинакова для всех селлеров'],
+  ['Тарифы доставки и зоны','data','Таблица тарифов; расчёт читает строку, а не сравнивает города в коде'],
+  ['Ступени скидки за количество','data','Массив порогов; добавить ступень — правка данных']
+ ]],
+ ['Оси потока — по одной точке чтения',[
+  ['Режим исполнения FBS/FBO','one','Поле у SKU; читает обработчик заказа при выборе источника остатка'],
+  ['Способ расчёта DIRECT/SYSTEM','one','Поле у заказа; читает фабрика платёжного адаптера — дальше код работает с интерфейсом'],
+  ['Схема резерва остатка','one','Функция доступного остатка; весь остальной код спрашивает её'],
+  ['Автономия агента-ответчика','one','Одна развилка в очереди публикации ответа: опубликовать или отдать человеку'],
+  ['Провайдер платежей','one','Выбор адаптера при инициализации; витрина и кабинет провайдера не знают'],
+  ['Площадка размещения и окружения','one','Переменные окружения; в коде не встречаются']
+ ]],
+ ['Требуют обезвреживания резолвером',[
+  ['Видимость товара по каналам','bad','Опасно: соблазн писать условие по каналу в каждом месте выдачи. Решение — таблица правил и один резолвер «эффективные каналы для этого SKU», приоритет SKU над категорией над магазином'],
+  ['Правила модерации ответов','bad','Опасно: набор условий по площадкам расползётся по модулю агента. Решение — список правил как данные, один фильтр прогоняет их перед отправкой'],
+  ['Ставки и сборы','bad','Опасно: процент, зашитый в формулу расчёта. Решение — строка тарифа с периодом действия; смена ставки = вставка строки, не правка кода'],
+  ['Состав каналов продаж','bad','Опасно: условия по каналу в оформлении заказа, аналитике и кабинете. Решение — канал как запись со свойствами, код читает свойства'],
+  ['Бренд в white-label','bad','Опасно: любое упоминание конкретного магазина в исходниках. Проверка — поиск по коду, название бренда не встречается вне конфига']
+ ]]
+];
+let pf='all';
+function renderParams(){
+  document.getElementById('paramBody').innerHTML=PARAMS.map(([grp,rows])=>{
+    const vis=rows.filter(r=>pf==='all'||r[1]===pf);
+    if(!vis.length) return '';
+    const label={data:'данные',one:'одна точка',bad:'резолвер'};
+    return `<tr class="grp"><td colspan="3">${grp}</td></tr>`+
+      vis.map(([n,t,d])=>`<tr><td>${n}</td><td><span class="pill p-${t}">${label[t]}</span></td><td>${d}</td></tr>`).join('');
+  }).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.ax){ const a=AXES.find(x=>x.id===b.dataset.ax); a.on=!a.on; renderAxes(); return; }
+  if(b.dataset.f){ pf=b.dataset.f;
+    document.querySelectorAll('#pfilters .chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+    renderParams(); return; }
+  if(b.id==='burger'){ document.getElementById('side').classList.toggle('open'); }
+});
+renderAxes(); renderParams();
+</script>
+</body>
+</html>
