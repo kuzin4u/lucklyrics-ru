@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стать Своим — состав технического задания</title>
+<meta name="description" content="Структура технического задания на систему привлечения и запуска партнёров «Свой в Альфе». Состав разделов и функциональных блоков.">
+<link rel="canonical" href="https://lucklyrics.ru/svoy/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="lucklyrics.ru">
+<meta property="og:url" content="https://lucklyrics.ru/svoy/">
+<meta property="og:title" content="Стать Своим — состав технического задания">
+<meta property="og:description" content="Структура технического задания на систему привлечения и запуска партнёров «Свой в Альфе». Состав разделов и функциональных блоков.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--soft:#fdf2f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+header{border-bottom:3px solid var(--accent);padding-bottom:26px}
+h1{margin:0;font-size:48px;line-height:1.06;letter-spacing:-.025em}
+.sub{margin:14px 0 0;color:var(--mute);font-size:16.5px}
+.ver{margin:12px 0 0;color:var(--mute);font-size:13.5px}
+.lead{margin:30px 0 0;font-size:17px;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{background:var(--soft);border:1px solid #f3d3d4;border-radius:999px;padding:6px 14px;font-size:13.5px}
+.facts b{font-weight:650}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:var(--mute);
+ margin:52px 0 18px;font-weight:600}
+.toc{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:12px 8px}
+.toc>li.sec{display:block;padding:13px 16px;border-bottom:1px solid var(--line);font-size:17px}
+.toc>li.sec:last-child{border-bottom:0}
+.num{display:inline-block;min-width:1.9em;color:var(--accent);font-weight:650}
+.nm{font-weight:600}
+.subs{list-style:none;margin:10px 0 2px;padding:0 0 0 1.9em}
+.subs li{font-size:14.5px;color:#434852;padding:4px 0;display:flex;gap:8px;align-items:baseline}
+.subs li:before{content:"—";color:var(--line);flex:none}
+.p{flex:none;margin-left:auto;font-size:11px;font-weight:650;letter-spacing:.04em;
+ border-radius:5px;padding:2px 6px;border:1px solid}
+.p1{color:#b3151b;background:var(--soft);border-color:#f3d3d4}
+.p2{color:#6b7280;background:#f4f5f7;border-color:var(--line)}
+.p3{color:#9aa1ab;background:#fafbfc;border-color:var(--line)}
+.note{margin:34px 0 0;padding:20px 22px;background:var(--card);border:1px solid var(--line);
+ border-left:3px solid var(--accent);border-radius:12px;font-size:15.5px;color:#434852}
+.note b{color:var(--ink)}
+footer{margin:46px 0 0;color:var(--mute);font-size:13px}
+@media (max-width:620px){
+ .wrap{padding:30px 16px 64px}h1{font-size:33px}
+ .subs li{flex-wrap:wrap}.p{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Стать Своим</h1>
+<p class="sub">Техническое задание v2 · Система привлечения и запуска партнёров «Свой в Альфе»</p>
+<p class="ver">Версия 2.0 · 11.12.2026</p>
+</header>
+
+<p class="lead">Система доводит человека от первого контакта до квалификации A1 и удерживает
+активным, минимизируя ручную работу наставника. Кабинет банка остаётся источником истины:
+второй кабинет не строится, надстраивается тонкий слой привлечения и контроля.</p>
+
+<ul class="facts">
+<li><b>13</b> разделов</li>
+<li><b>12</b> функциональных блоков</li>
+<li><b>10</b> метрик</li>
+<li><b>3</b> релиза</li>
+</ul>
+
+<h2>Состав документа</h2>
+<ul class="toc">
+<li class="sec"><span class="num">0</span><span class="nm">Чем эта версия отличается от первой</span>
+</li>
+<li class="sec"><span class="num">1</span><span class="nm">Цель</span>
+<ul class="subs">
+<li>Что система не делает</li>
+</ul>
+</li>
+<li class="sec"><span class="num">2</span><span class="nm">Принципы разработки</span>
+</li>
+<li class="sec"><span class="num">3</span><span class="nm">Метрики</span>
+</li>
+<li class="sec"><span class="num">4</span><span class="nm">Модель данных</span>
+</li>
+<li class="sec"><span class="num">5</span><span class="nm">Функциональные блоки</span>
+<ul class="subs">
+<li>F1. Единая точка входа и атрибуция<span class="p p1">P1</span></li>
+<li>F2. Квалификация лида<span class="p p1">P1</span></li>
+<li>F3. Клиентский трек<span class="p p1">P1</span></li>
+<li>F4. Партнёрский трек: вход<span class="p p1">P1</span></li>
+<li>F5. Окно A1: запуск новичка<span class="p p1">P1</span></li>
+<li>F6. Таймеры по продуктам<span class="p p1">P1</span></li>
+<li>F7. Справочник продуктов<span class="p p1">P1</span><span class="p p2">P2</span></li>
+<li>F8. Панель наставника<span class="p p1">P1</span><span class="p p3">P3</span></li>
+<li>F9. Дубликация<span class="p p2">P2</span></li>
+<li>F10. Напоминания и реактивация<span class="p p2">P2</span></li>
+<li>F11. Материалы и шаблоны<span class="p p2">P2</span></li>
+<li>F12. Сверка данных и администрирование<span class="p p1">P1</span></li>
+</ul>
+</li>
+<li class="sec"><span class="num">6</span><span class="nm">Ключевые сценарии</span>
+</li>
+<li class="sec"><span class="num">7</span><span class="nm">Интеграции и ограничения</span>
+</li>
+<li class="sec"><span class="num">8</span><span class="nm">Нефункциональные требования</span>
+</li>
+<li class="sec"><span class="num">9</span><span class="nm">Комплаенс</span>
+</li>
+<li class="sec"><span class="num">10</span><span class="nm">Этапы</span>
+<ul class="subs">
+<li>Релиз 1 — «Доводим до первого балла» (6–8 недель)</li>
+<li>Релиз 2 — «Удерживаем и растим баллы» (6 недель)</li>
+<li>Релиз 3 — «Масштабируем команду» (6–8 недель)</li>
+<li>Что сделать до начала разработки</li>
+</ul>
+</li>
+<li class="sec"><span class="num">11</span><span class="nm">Открытые вопросы</span>
+</li>
+<li class="sec"><span class="num">12</span><span class="nm">Критерии приёмки</span>
+</li>
+</ul>
+
+<div class="note"><b>Это оглавление, а не сам документ.</b> Полный текст — требования по каждому
+блоку, модель данных, сценарии, интеграции, этапы и критерии приёмки — передаётся после
+согласования объёма и условий работы.</div>
+
+<footer>Подготовлено на основе разбора маркетинг-плана программы, публичного лендинга
+и личного кабинета партнёра.</footer>
+</div>
+
+<a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
+<style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
+<script>(function(){var M={"alf.html": "Модель Альфа", "calc.html": "Калькулятор дохода", "calc2.html": "Модель баллов и денег", "core.html": "Ядро", "cycle.html": "Цикл месяца", "drivers.html": "Драйверы сделок", "four.html": "Четыре модели", "guide.html": "Инструкция", "kp.html": "Предложение", "kp-v1.html": "Предложение v1", "kp-v2.html": "Предложение v2", "ladder.html": "Лестница", "model.html": "Модель узла", "money.html": "Разговор о деньгах", "panel.html": "Двадцать партнёров", "partner.html": "Предложение партнёру", "partners.html": "Панель партнёров", "sales.html": "Продукты и каналы", "sales-v1.html": "Индекс знаний", "sales-v1-text.html": "Исходный текст", "strategy.html": "Стратегия узла", "work.html": "Рабочий инструмент", "index.html": "Указатель", "soderzhanie.html": "Состав ТЗ"};
+var b=document.getElementById("bk"); if(!b) return;
+var me=(location.pathname.split("/").pop()||"index.html");
+var r=document.referrer||"", f="";
+try{f=decodeURIComponent(r.split("#")[0].split("?")[0].split("/").pop()||"");}catch(e){f="";}
+var ok = f && f!==me && M[f];
+if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.classList.add("on"); }
+else if(me!=="sales-v1.html"){ b.href="sales-v1.html"; b.textContent="← Индекс знаний"; b.classList.add("on"); }
+b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.length>1){e.preventDefault();history.back();} });
+})();</script>
+</body>
+</html>
