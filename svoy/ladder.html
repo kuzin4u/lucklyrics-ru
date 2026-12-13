@@ -236,6 +236,7 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
  var note=g.nextElementSibling, aud=note&&note.nextElementSibling;
  function hide(){ g.style.display="none"; if(aud&&aud.className==="audrow") aud.style.display="none";
   if(note) note.innerHTML="Записи Жанны хранятся в рабочей папке и на сайт не выкладывались: в них звучат фамилии клиентов. Открывать их надо из папки <code>ЖАННА\\Work</code>, рядом с этой страницей."; }
+ if(location.protocol==="file:") return;
  try{ fetch(a.getAttribute("href"),{method:"HEAD"}).then(function(r){ if(!r.ok) hide(); }, hide); }catch(e){ }
 })();</script>
 </body>
