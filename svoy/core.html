@@ -71,7 +71,7 @@ a{color:var(--accent)}
 .cl p{margin:4px 0 0;font-size:13.5px;line-height:1.6}
 .cl .m{color:var(--mute);font-size:12.5px;margin-top:6px}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 0 0}
-</style></head><body><div class="wrap">
+a.vhod{display:inline-block;margin:12px 0 2px;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid currentColor;color:#d4253c}</style></head><body><div class="wrap">
 
 <h1>Ядро: модель личных баллов</h1>
 <p class="lead">Всё, из чего складываются личные баллы одного человека за месяц, с пояснением к каждому параметру: что он означает, кто его определяет и откуда взять его значение. Этот же расчёт подставляется за каждого партнёра первого и второго поколения — <a href="four.html">в развёрнутой модели</a>.</p>
@@ -91,6 +91,8 @@ a{color:var(--accent)}
 <div><div class="note">Сделок всего</div><div class="med" id="rD">0</div></div>
 </div>
 </div>
+<a class="vhod" href="#vhod">↓ Откуда эти числа: все 24 параметра и их значения</a>
+
 
 <div class="card">
 <div class="f">Б = Σ по классам: сделок × активация × (баллов за сделку + доп. условий + доля скорости × баллы за скорость)</div>
@@ -124,7 +126,7 @@ a{color:var(--accent)}
 <p class="m">Самый дорогой класс по витрине и самый непроверенный у нас: условия начисления мы не сверяли, в модели стоит осторожная оценка ниже витринной. Это первое, что стоит уточнить, потому что даже при двенадцати контактах и шести часах на сделку класс всё равно даёт около 870 ₽ в час.</p>
 </div>
 
-<h2>Все параметры, которые на это влияют</h2>
+<h2 id="vhod">Все параметры, которые на это влияют</h2>
 <p class="note" style="margin-top:0">Число сделок по классам — само ядро, остальное только множители поверх него. Отчего зависят сами эти четыре числа и как их увеличить — <a href="drivers.html">на отдельной странице драйверов</a>.</p>
 <div class="card">
 <div class="row">
