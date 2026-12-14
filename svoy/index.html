@@ -137,7 +137,32 @@ a{color:inherit;text-decoration:none}
 .item.old{background:#2a2b31}.item.old b{color:#fff}.item.old span{color:#c2c6cd}.item.old .f{background:#3a3b42;color:#c2c6cd}
 .foot{margin-top:26px;font-size:12.5px;color:#9aa0a8;line-height:1.6}
 .foot a{border-bottom:1px solid #4a4b52}
-.askbox{position:fixed;right:14px;bottom:14px;width:min(360px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:16px 18px;display:none;z-index:30}.askbox.on{display:block}.askbox b{display:block;font-size:16px;margin-bottom:4px}.askbox p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.5}.askbox .x{position:absolute;top:10px;right:12px;background:#eceef1;color:#121418;min-height:30px;width:30px;padding:0;font-size:17px;border-radius:50%}.hero>div{position:relative;z-index:2}.hero .tag{color:#16181d}.hero .tag.v,.hero .tag.r{color:#fff}</style><style>
+.askbox{position:fixed;right:14px;bottom:14px;width:min(360px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:16px 18px;display:none;z-index:30}.askbox.on{display:block}.askbox b{display:block;font-size:16px;margin-bottom:4px}.askbox p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.5}.askbox .x{position:absolute;top:10px;right:12px;background:#eceef1;color:#121418;min-height:30px;width:30px;padding:0;font-size:17px;border-radius:50%}.hero>div{position:relative;z-index:2}.hero .tag{color:#16181d}.hero .tag.v,.hero .tag.r{color:#fff}
+.hero{min-height:0;padding:clamp(14px,2vw,24px);border-radius:28px;grid-template-columns:minmax(0,1fr) 68px;gap:14px;align-items:center}
+.hero h1{font-size:clamp(21px,2.9vw,32px);line-height:1.12;margin:7px 0 0}
+.hero .s{font-size:13.5px;margin-top:6px;opacity:.88}
+.hero .brand{gap:6px;flex-wrap:wrap}
+.hero .tag{font-size:11.5px;padding:4px 10px}
+.hero .av{width:68px;order:2;grid-column:2;justify-self:end}
+.hero>div:not(.av){order:1;grid-column:1}
+.hero .avbtn svg{width:100%;height:100%;display:block}
+.hero .avbtn{width:68px;height:68px;border-radius:20px}
+.hero .avhint{display:none}
+.o1{width:110px;height:110px;right:12%;top:-58px}
+.o2,.o3{display:none}
+.modes{margin:12px 0 0;padding:3px}
+.modes button{padding:8px 14px;font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.quick a{display:block;padding:14px 14px 13px;border-radius:18px;background:var(--panel);text-decoration:none;color:#121418}
+.quick a b{display:block;font-size:15px;line-height:1.18}
+.quick a span{display:block;font-size:12.5px;color:#5b6069;margin-top:5px;line-height:1.35}
+.quick a.hot{background:#121418;color:#fff}.quick a.hot span{color:#9aa0a8}
+@media(min-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr) 132px}
+ .hero .av{width:132px}.hero .avbtn{width:132px;height:132px;border-radius:30px}.hero .avhint{display:block}
+ .quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+</style><style>
 .sec{margin-top:26px}
 .sec>h2{color:#fff;margin:0 0 4px}
 .sec>.sub{color:#9aa0a8;font-size:13.5px;margin:0 0 12px;line-height:1.5}
@@ -166,13 +191,13 @@ a{color:inherit;text-decoration:none}
 .modes button:focus-visible{outline:2px solid var(--vi);outline-offset:2px}
 .mpane{display:none}.mpane.on{display:block}
 .mhint{color:#9aa0a8;font-size:13px;margin:8px 0 0;line-height:1.5}
-.hero{padding-bottom:calc(clamp(20px,3.5vw,40px) + 58px)}
 </style><style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
 </head><body><div class="wrap">
 <header class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div>
  <div class="brand"><span class="tag v" style="font-size:12.5px;padding:6px 14px">Свой в Альфе</span><span class="tag" style="font-size:12.5px;padding:6px 14px">узловой центр</span></div>
  <h1 id="hTitle">Рабочие страницы узла</h1>
  <div class="s" id="hSub">Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.</div>
+ <div class="modes" role="tablist" aria-label="Режим"><button data-m="desc" role="tab">Описание решения</button><button data-m="work" role="tab">Боевой режим</button></div>
 </div><div class="av"><button class="avbtn" id="avbtn" aria-label="Спросить Альфа"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Альф — аватар помощника, v1.1">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
@@ -219,8 +244,13 @@ a{color:inherit;text-decoration:none}
   <!-- искра -->
   <path d="M52 52 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffffff" opacity=".9"/>
 </svg><span class="avhint">Нажми и спроси Альфа</span></button></div></header>
-<div class="modes" role="tablist" aria-label="Режим"><button data-m="desc" role="tab">Описание решения</button><button data-m="work" role="tab">Боевой режим</button></div>
-<p class="mhint">«Описание» — для того, кто видит это впервые: задача, состав, что проверено. «Боевой» — для работы: только страницы, без объяснений. Выбор запоминается.</p>
+<div class="quick">
+ <a class="hot" href="work.html"><b>Что делать сегодня</b><span>План на месяц и замер недели</span></a>
+ <a href="sales.html"><b>Что продавать и кому</b><span>Продукты, поводы, рабочий список</span></a>
+ <a href="partners.html"><b>Задачи партнёрам</b><span>План, факт, разрыв</span></a>
+ <a href="calc.html"><b>Сколько я заработаю</b><span>Быстрая прикидка</span></a>
+</div>
+
 
 <div class="mpane" id="m-desc">
 <div class="kpi">
@@ -465,10 +495,7 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
  function show(m){
   bs.forEach(function(b){b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
   ['work','desc'].forEach(function(x){var e=document.getElementById('m-'+x); if(e) e.classList.toggle('on',x===m)});
-  var T={work:['Рабочие страницы узла',
-   'Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.'],
-   desc:['Что сделано: решение для узлового центра',
-   'Двадцать две рабочие страницы, которые отвечают на три вопроса: сколько здесь можно заработать и из чего эта сумма складывается · что продавцу делать сегодня · где у узла теряются деньги и чья это задача.']};
+  var T={work:['\u0420\u0430\u0431\u043e\u0447\u0438\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b \u0443\u0437\u043b\u0430','\u0427\u0442\u043e \u043f\u0440\u043e\u0434\u0430\u0432\u0430\u0442\u044c, \u043a\u043e\u043c\u0443 \u0438 \u0437\u0430 \u0441\u043a\u043e\u043b\u044c\u043a\u043e \u2014 \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0437\u0430\u0434\u0430\u0447\u0438 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u0430\u043c.'],desc:['\u0427\u0442\u043e \u0441\u0434\u0435\u043b\u0430\u043d\u043e \u0434\u043b\u044f \u0443\u0437\u043b\u043e\u0432\u043e\u0433\u043e \u0446\u0435\u043d\u0442\u0440\u0430','\u0414\u0432\u0430\u0434\u0446\u0430\u0442\u044c \u0434\u0432\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b: \u0447\u0442\u043e \u0441\u0447\u0438\u0442\u0430\u044e\u0442, \u0447\u0435\u043c\u0443 \u0432\u0435\u0440\u0438\u0442\u044c \u0438 \u0447\u0435\u0433\u043e \u043d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442.']};
   document.body.classList.toggle('mdesc', m==='desc');
   var t=document.getElementById('hTitle'), u=document.getElementById('hSub');
   if(t&&T[m]){ t.textContent=T[m][0]; if(u) u.innerHTML=T[m][1]; }
