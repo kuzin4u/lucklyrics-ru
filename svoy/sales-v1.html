@@ -174,9 +174,12 @@ table.ist tr:last-child td{border-bottom:0}
 .hero{padding-bottom:calc(clamp(20px,3.5vw,40px) + 46px)}
 .k .src{margin:4px 0 0 0;display:inline-block}
 .k b .src{vertical-align:middle;font-size:10px;padding:2px 8px;margin-left:8px;font-weight:700}
+.hero a.tag{transition:transform .12s ease}
+.hero a.tag:hover{transform:translateY(-1px)}
+.hero .brand{display:flex;flex-wrap:wrap;gap:6px}
 </style></head><body><div class="wrap">
 <header class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div>
- <div class="brand"><span class="tag v" style="font-size:12.5px;padding:6px 14px">Индекс знаний</span><span class="tag" style="font-size:12.5px;padding:6px 14px">Четыре класса · 19 практик</span><a class="tag" href="index.html" style="font-size:12.5px;padding:6px 14px;text-decoration:none;background:#2a2b31;color:#fff">← Первая страница</a></div>
+ <div class="brand"><a class="tag v" href="#tabs" style="font-size:12.5px;padding:6px 14px;text-decoration:none">Индекс знаний ↓</a><a class="tag" href="#tabs" data-go="cls" style="font-size:12.5px;padding:6px 14px;text-decoration:none">Четыре класса →</a><a class="tag" href="#prak" data-go="prak" style="font-size:12.5px;padding:6px 14px;text-decoration:none">19 практик →</a><a class="tag" href="index.html" style="font-size:12.5px;padding:6px 14px;text-decoration:none;background:#2a2b31;color:#fff">← Первая страница</a></div>
  <h1>Всё, что нужно знать для личных продаж — и что с этим делать прямо сейчас</h1>
  <div class="s">От каждого тезиса — ссылка на продукт, инструмент, канал и на расчёт, из которого взято число · <a class="ln" href="sales-v1-text.html">исходный текст без ссылок</a></div>
 </div><div class="av"><button class="avbtn" id="avbtn" aria-label="Спросить Альфа"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Альф — аватар помощника, v1.1">
@@ -238,7 +241,7 @@ table.ist tr:last-child td{border-bottom:0}
 <p class="note" style="margin:10px 0 0">У значений разное происхождение: что-то взято из условий банка, что-то измерено, остальное — оценка. <a class="src bank" href="#istoch" style="margin-left:0">банк</a> <a class="src meas" href="#istoch" style="margin-left:0">замер</a> <a class="src est" href="#istoch" style="margin-left:0">оценка</a> — <a href="#istoch" style="font-weight:700;border-bottom:1.5px solid currentColor;text-decoration:none">таблица происхождения внизу страницы</a>.</p>
 <p class="lead" style="color:#c2c6cd;margin-top:14px">Страница устроена так: тезис — и сразу под ним, что по нему открыть: страницу продукта у банка, расчёт, из которого взято число, готовый список каналов или поиск, где добрать таких же. Читать подряд не нужно — нужно нажимать.</p>
 
-<nav class="tabs" role="tablist">
+<nav class="tabs" id="tabs" role="tablist">
  <button class="tab on" data-p="cls" role="tab">Четыре класса<span class="opt">4 вопроса</span></button>
  <button class="tab" data-p="prak" role="tab">Девятнадцать практик<span class="opt">5 пакетов</span></button>
  <button class="tab" data-p="ord" role="tab">Порядок</button>
@@ -620,6 +623,13 @@ table.ist tr:last-child td{border-bottom:0}
 <p class="note" style="margin:14px 0 0"><b>Коротко:</b> числа банка твёрдые, числа поведения подогнаны. Они выбраны так, чтобы страница при открытии показывала правдоподобную картину, а не нули. После двух-трёх недель замеров от них почти ничего не остаётся.</p>
 </div>
 
+<script>(function(){
+ document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('click',function(e){
+  var b=document.querySelector('.tab[data-p="'+a.getAttribute('data-go')+'"]');
+  if(!b) return; e.preventDefault(); b.click();
+  var n=document.getElementById('tabs'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'});
+ })});
+})();</script>
 <a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
 <style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
 <script>(function(){var M={"alf.html": "Модель Альфа", "calc.html": "Калькулятор дохода", "calc2.html": "Модель баллов и денег", "core.html": "Ядро", "cycle.html": "Цикл месяца", "drivers.html": "Драйверы сделок", "four.html": "Четыре модели", "guide.html": "Инструкция", "kp.html": "Предложение", "kp-v1.html": "Предложение v1", "kp-v2.html": "Предложение v2", "ladder.html": "Лестница", "model.html": "Модель узла", "money.html": "Разговор о деньгах", "panel.html": "Двадцать партнёров", "partner.html": "Предложение партнёру", "partners.html": "Панель партнёров", "sales.html": "Продукты и каналы", "sales-v1.html": "Индекс знаний", "sales-v1-text.html": "Исходный текст", "strategy.html": "Стратегия узла", "work.html": "Рабочий инструмент", "index.html": "Указатель"};
