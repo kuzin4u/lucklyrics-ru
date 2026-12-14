@@ -157,6 +157,7 @@ a{color:inherit;text-decoration:none}
 .quick a b{display:block;font-size:15px;line-height:1.18}
 .quick a span{display:block;font-size:12.5px;color:#5b6069;margin-top:5px;line-height:1.35}
 .quick a.hot{background:#6b4ef6;color:#fff;box-shadow:0 6px 22px rgba(107,78,246,.35)}.quick a.hot span{color:rgba(255,255,255,.82)}
+.kpi .k.off{cursor:default}
 @media(max-width:759px){
  .kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .kpi .k{padding:10px 10px 11px;border-radius:16px}
@@ -260,11 +261,11 @@ a{color:inherit;text-decoration:none}
  <a href="calc.html"><b>Сколько я заработаю</b><span>Быстрая прикидка</span></a>
 </div>
 <div class="kpi">
- <a class="k k1" href="#sostav"><b>22</b><span>рабочие страницы</span></a>
- <a class="k k2" href="#model"><b>24</b><span>параметра в модели дохода</span></a>
+ <a class="k k1" href="#sostav" data-desc="#sostav" data-work="#spisok"><b>22</b><span>рабочие страницы</span></a>
+ <a class="k k2" href="core.html"><b>24</b><span>параметра в модели дохода</span></a>
  <a class="k k3" href="sales-v1.html"><b>19</b><span>практик продаж в пяти пакетах</span></a>
  <a class="k k4" href="sales.html"><b>56</b><span>организаций в рабочем списке</span></a>
- <a class="k k5" href="#proverka"><b>4</b><span>сверки с настоящими данными</span></a>
+ <a class="k k5" href="#proverka" data-desc="#proverka" data-work="work.html#istoch"><b>4</b><span>сверки с настоящими данными</span></a>
  <a class="k k6" href="#dalshe"><b>3</b><span>вопроса к Жанне</span></a>
 </div>
 
@@ -416,7 +417,7 @@ a{color:inherit;text-decoration:none}
 </div>
 
 <div class="mpane" id="m-work">
-<div class="grp">
+<div class="grp" id="spisok">
  <h2>Начать здесь</h2>
  <p class="sub">Одна страница, из которой открывается всё остальное.</p>
  <div class="items">
@@ -501,6 +502,20 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
 (function(){
  var K='svoy-mode';
  var bs=[].slice.call(document.querySelectorAll('.modes button'));
+ function syncTiles(m){
+  [].slice.call(document.querySelectorAll('.kpi .k')).forEach(function(a){
+   var pm=a.getAttribute(m==='desc'?'data-desc':'data-work');
+   if(pm){ a.setAttribute('href',pm); a.classList.remove('off'); return; }
+   var h=a.getAttribute('data-href')||a.getAttribute('href')||'';
+   if(h.indexOf('#')!==0) return;
+   if(!a.getAttribute('data-href')) a.setAttribute('data-href',h);
+   var t=document.getElementById(h.slice(1));
+   var p=t&&t.closest?t.closest('.mpane'):null;
+   var here = p ? ((p.id==='m-desc'?'desc':'work')===m) : true;
+   if(here){ a.setAttribute('href',a.getAttribute('data-href')); a.classList.remove('off'); }
+   else { a.removeAttribute('href'); a.classList.add('off'); }
+  });
+ }
  function show(m){
   bs.forEach(function(b){b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
   ['work','desc'].forEach(function(x){var e=document.getElementById('m-'+x); if(e) e.classList.toggle('on',x===m)});
@@ -508,37 +523,17 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
   document.body.classList.toggle('mdesc', m==='desc');
   var t=document.getElementById('hTitle'), u=document.getElementById('hSub');
   if(t&&T[m]){ t.textContent=T[m][0]; if(u) u.innerHTML=T[m][1]; }
+  syncTiles(m);
   try{localStorage.setItem(K,m)}catch(e){}
  }
  bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
- [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){
-  var id=a.getAttribute('href').slice(1); if(!id) return;
-  var t=document.getElementById(id); if(!t) return;
-  var p=t.closest ? t.closest('.mpane') : null; if(!p) return;
-  a.addEventListener('click',function(e){
-   e.preventDefault();
-   show(p.id==='m-desc'?'desc':'work');
-   setTimeout(function(){ t.scrollIntoView({block:'start'}); },40);
-  });
- });
  function byHash(h){
-  if(!h) return null;
   if(h==='opisanie') return 'desc';
   if(h==='boevoy') return 'work';
-  var t=document.getElementById(h); if(!t) return null;
-  var p=t.closest ? t.closest('.mpane') : null; if(!p) return null;
-  return p.id==='m-desc' ? 'desc' : 'work';
+  return null;
  }
- window.addEventListener('hashchange',function(){
-  var h=(location.hash||'').replace('#',''), m=byHash(h);
-  if(!m) return; show(m);
-  var t=document.getElementById(h); if(t) setTimeout(function(){t.scrollIntoView({block:'start'})},30);
- });
  var h=(location.hash||'').replace('#','');
  var start = byHash(h);
- if(start && h!=='opisanie' && h!=='boevoy'){
-  setTimeout(function(){var t=document.getElementById(h); if(t) t.scrollIntoView({block:'start'});},60);
- }
  if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
  show(start==='work'?'work':'desc');
 })();
