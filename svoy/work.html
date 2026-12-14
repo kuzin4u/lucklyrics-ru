@@ -75,7 +75,7 @@ details{border:1px solid var(--line);border-radius:10px;padding:0;margin:12px 0;
 summary{padding:11px 15px;cursor:pointer;font-weight:600;font-size:15px}
 details[open] summary{border-bottom:1px solid var(--line)}
 details .in{padding:12px 15px}
-</style></head><body><div class="wrap">
+.src{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;text-decoration:none;margin-left:7px;vertical-align:middle;white-space:nowrap}.src.est{background:#ffd08a;color:#121418}.src.meas{background:#b8f35a;color:#121418}.src.bank{background:#eceef1;color:#121418}.src:hover{filter:brightness(.94)}table.ist{width:100%;border-collapse:collapse;font-size:13.5px}table.ist th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute,#6b7280);padding:0 10px 6px 0;font-weight:700}table.ist td{padding:7px 10px 7px 0;border-top:1px solid var(--line,rgba(0,0,0,.08));vertical-align:top;line-height:1.45}table.ist td.n{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}</style></head><body><div class="wrap">
 
 <h1>Рабочий инструмент: личный план продаж</h1>
 <p class="lead">Практики из <a href="sales.html">описательной модели</a> здесь стали переключателями. Включаете практику — модель двигает тот параметр, на который она действует, и сразу показывает, во что это обойдётся и что даст. Ниже — недельный план из включённого и замер факта, который поправляет модель по вашим настоящим числам.</p>
@@ -93,7 +93,8 @@ details .in{padding:12px 15px}
 <div><div class="note">Из них сверх нынешних</div><div class="med" id="mE">0</div></div>
 </div>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-<span class="tag" id="mBot"></span> <span class="note" id="mBotD"></span><div style="margin-top:10px"><a href="#dNum" style="font-weight:700;border-bottom:2px solid currentColor;text-decoration:none">↓ Откуда эти числа: мои входные данные</a></div>
+<span class="tag" id="mBot"></span> <span class="note" id="mBotD"></span><div style="margin-top:10px"><a href="#dNum" style="font-weight:700;border-bottom:2px solid currentColor;text-decoration:none">↓ Откуда эти числа: мои входные данные</a>
+<p class="note" style="margin:6px 0 0">У значений разное происхождение: что-то взято из условий банка, что-то измерено, остальное — оценка. <a class="src bank" href="#istoch" style="margin-left:0">банк</a> <a class="src meas" href="#istoch" style="margin-left:0">замер</a> <a class="src est" href="#istoch" style="margin-left:0">оценка</a> — <a href="#istoch" style="font-weight:700;border-bottom:1.5px solid currentColor;text-decoration:none">таблица происхождения внизу страницы</a>.</p></div>
 </div>
 </div>
 
@@ -106,7 +107,7 @@ details .in{padding:12px 15px}
 <p class="note" style="margin-top:0"><b>Именно из этих полей считается всё, что написано в шапке.</b> Это ваше нынешнее положение, до всяких практик. Если не знаете точно — оставьте как есть, а потом поправьте замером внизу страницы: он считает настоящие числа из того, что вы за неделю сделали.</p>
 <div class="g2"><div id="n1"></div><div id="n2"></div></div>
 <div class="scroll" style="margin-top:12px">
-<table id="tc"><thead><tr><th>Класс</th><th class="n">Баллов</th><th class="n">Часов на клиента</th><th class="n">Доля внимания, %</th><th class="n">Повод, %</th><th class="n">Б на контакт</th><th class="n">Сделок</th></tr></thead><tbody></tbody></table>
+<table id="tc"><thead><tr><th>Класс</th><th class="n">Баллов<a class="src bank" href="#istoch">банк</a></th><th class="n">Часов на клиента<a class="src est" href="#istoch">оценка</a></th><th class="n">Доля внимания, %<a class="src est" href="#istoch">оценка</a></th><th class="n">Повод, %<a class="src est" href="#istoch">оценка</a></th><th class="n">Б на контакт</th><th class="n">Сделок</th></tr></thead><tbody></tbody></table>
 </div>
 <p class="hint">Доля внимания у класса A считается сама: сто процентов минус доли B, C и D. <b>«Б на контакт»</b> — главная колонка: это конверсия класса, умноженная на его баллы, то есть сколько даёт один контакт, отданный этому классу. Пока у класса значение ниже, чем у A, отдавать ему холодные контакты — убыток, сколько бы баллов ни стоила сама сделка. Зелёным помечены классы, которые догнали или обогнали A.</p>
 </div>
@@ -319,8 +320,15 @@ function gain(i){
 function effortOf(adopt){ var e=0; PR.forEach(function(p,i){ e+=num(p.eff)*(adopt[i]||0); }); return e; }
 
 /* ---------- отрисовка ---------- */
+var SRC={base:'est',reach:'est',refill:'est',pace:'est',hours:'est',place:'est',trust:'est',talk:'est',form:'est',act:'est',rate:'bank'};
+var SRCN={est:'оценка',meas:'замер',bank:'банк'};
+function mark(key){
+  if(!SRC[key] && !(S.meas&&S.meas[key])) return '';
+  var k=(S.meas&&S.meas[key])?'meas':(SRC[key]||'est');
+  return '<a class="src '+k+'" href="#istoch" title="Откуда взято это значение">'+SRCN[k]+'</a>';
+}
 function fld(lab,unit,key,val,step,max){
-  return '<div class="fld"><label><b>'+lab+'</b><span class="u">'+unit+'</span></label>'+
+  return '<div class="fld"><label><b>'+lab+'</b>'+mark(key)+'<span class="u">'+unit+'</span></label>'+
    '<input type="number" data-s="'+key+'" value="'+val+'" step="'+(step||1)+'" min="0"'+(max?' max="'+max+'"':'')+'></div>';
 }
 function drawNums(){
@@ -469,14 +477,15 @@ function drawMeasure(){
 }
 function applyFact(){
   var F=factCalc(), X=eff(A), R=compute(X);
-  if(F.pace>0) S.pace=Math.round(F.pace*10)/10;
-  if(num(FACT.issued)>0) S.act=Math.round(F.act);
+  S.meas=S.meas||{};
+  if(F.pace>0){ S.pace=Math.round(F.pace*10)/10; S.meas.pace=1; }
+  if(num(FACT.issued)>0){ S.act=Math.round(F.act); S.meas.act=1; }
   /* конверсию переносим через разговор: двигаем talk так, чтобы модельная конверсия A совпала с замеренной */
   if(F.conv[0]>0 && R.conv[0]>0){
     var k=F.conv[0]/R.conv[0];
-    S.talk=Math.max(1,Math.min(100,Math.round(num(S.talk)*k)));
+    S.talk=Math.max(1,Math.min(100,Math.round(num(S.talk)*k))); S.meas.talk=1;
   }
-  render();
+  render(); drawNums();
   var m=el('applyMsg');
   m.style.display='';
   m.innerHTML='<b>Перенесено в «мои числа».</b> Темп контактов — '+bal(S.pace)+' в час, активация — '+whole(S.act)+
@@ -542,6 +551,58 @@ el('bApply').onclick=applyFact;
 if(!load()) S=clone(DEF);
 drawNums(); drawFact(); render();
 </script>
+
+<h2 id="istoch">Откуда взяты значения</h2>
+<div class="card">
+<p class="note" style="margin-top:0">Числа в модели имеют три разных происхождения, и верить им надо по-разному. У каждого поля выше стоит пометка, отсылающая сюда.</p>
+
+<h3 style="margin:14px 0 6px;font-size:16px"><span class="src bank">банк</span> &nbsp;проверяемое</h3>
+<div class="scroll">
+<table class="ist">
+<thead><tr><th>Значение</th><th>Откуда</th></tr></thead>
+<tbody>
+<tr><td>Ставки по уровням: А6 — 120 ₽, А7 — 125 ₽, А9 — 135 ₽</td><td>таблица банка. Сверено делением: в выплате узла А9 стоит 170 775 ₽ за 1 265 личных баллов — ровно 135 ₽ за балл</td></tr>
+<tr><td>Пороги уровней А1–А10, квалификация 40 баллов</td><td>таблица банка. Ниже порога месяц оплачивается нулём</td></tr>
+<tr><td>Баллы за продукт по классам</td><td>список начислений банка</td></tr>
+<tr><td>Ставка первого поколения 27 ₽</td><td>уровень Жанны А6</td></tr>
+</tbody></table>
+</div>
+
+<h3 style="margin:18px 0 6px;font-size:16px"><span class="src meas">замер</span> &nbsp;из настоящих данных узла</h3>
+<div class="scroll">
+<table class="ist">
+<thead><tr><th>Значение</th><th>Откуда</th></tr></thead>
+<tbody>
+<tr><td>Уровень А6, двадцать партнёров</td><td>кабинет Жанны</td></tr>
+<tr><td>Ступени лестницы и суммы в них</td><td>посчитаны на её числах</td></tr>
+<tr><td>Выплата узла А9 для сверки</td><td>экран выплаты</td></tr>
+<tr><td>Темп контактов, активация, конверсия разговора</td><td>появляется здесь после первого замера недели: кнопка «Подставить замеренное в модель» на этой странице заменяет оценку фактом, и пометка у поля меняется сама</td></tr>
+</tbody></table>
+</div>
+
+<h3 style="margin:18px 0 6px;font-size:16px"><span class="src est">оценка</span> &nbsp;никто не мерил</h3>
+<div class="scroll">
+<table class="ist">
+<thead><tr><th>Параметр</th><th class="n">Стоит</th><th>Чем обосновано</th></tr></thead>
+<tbody>
+<tr><td>Размер доступной базы</td><td class="n">450</td><td>типичная личная база взрослого человека</td></tr>
+<tr><td>Доля базы за месяц</td><td class="n">35 %</td><td>чтобы база не выгорала за квартал</td></tr>
+<tr><td>Пополнение базы</td><td class="n">25 чел.</td><td>одна рекомендация с каждой сделки</td></tr>
+<tr><td>Темп контактов</td><td class="n">4 в час</td><td>пятнадцать минут на человека</td></tr>
+<tr><td>Часов обхода в месяц</td><td class="n">44</td><td>два часа в день при пятидневке</td></tr>
+<tr><td>Место предложения</td><td class="n">1,00</td><td>разговор вне повода, как точка отсчёта</td></tr>
+<tr><td>Доверие · разговор · оформление</td><td class="n">80 · 62 · 90 %</td><td>подобраны так, чтобы итог вышел похожим на доход одного работающего партнёра</td></tr>
+<tr><td>Активация</td><td class="n">70 %</td><td>самое влиятельное число модели и при этом ничем не подтверждённое: оно множит всё сразу</td></tr>
+<tr><td>Доли внимания по классам</td><td class="n">65 · 30 · 4 · 1 %</td><td>предположение о раскладе работы</td></tr>
+<tr><td>Повод по классам</td><td class="n">55 · 35 · 10 · 5 %</td><td>то же предположение</td></tr>
+<tr><td>Часов на сделку</td><td class="n">1,0 · 1,6 · 2,4 · 6,0</td><td>оценка по трудоёмкости продуктов</td></tr>
+<tr><td>Контактов на сделку</td><td class="n">4 · 10 · 29 · 81</td><td>следствие конверсий, а не счёт</td></tr>
+<tr><td>Доля на скорость · баллов за скорость</td><td class="n">10 % · 24</td><td>взято по аналогии; требует сверки с кабинетом</td></tr>
+</tbody></table>
+</div>
+
+<p class="note" style="margin:14px 0 0"><b>Коротко:</b> числа банка твёрдые, числа поведения подогнаны. Они выбраны так, чтобы страница при открытии показывала правдоподобную картину, а не нули. После двух-трёх недель замеров от них почти ничего не остаётся.</p>
+</div>
 </div>
 <a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
 <style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
