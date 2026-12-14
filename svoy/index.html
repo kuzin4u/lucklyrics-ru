@@ -474,6 +474,10 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
   try{localStorage.setItem(K,m)}catch(e){}
  }
  bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
+ [].slice.call(document.querySelectorAll('a[href*="solution.html"]')).forEach(function(a){
+  a.setAttribute('href','#opisanie');
+  a.onclick=function(e){e.preventDefault();show('desc');scrollTo({top:0,behavior:'smooth'})};
+ });
  var h=(location.hash||'').replace('#','');
  var start = h==='opisanie' ? 'desc' : h==='boevoy' ? 'work' : null;
  if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
