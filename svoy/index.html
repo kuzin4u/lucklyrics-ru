@@ -382,7 +382,6 @@ body.mdesc .hero{padding-bottom:calc(clamp(20px,3.5vw,40px) + 58px)}
  <p class="sub">Одна страница, из которой открывается всё остальное.</p>
  <div class="items">
   <a class="item main" href="sales-v1.html"><b>Личные продажи: всё, что нужно знать</b><span>Четыре класса продуктов, девятнадцать практик, порядок действий. От каждого тезиса — переход на продукт у банка, на расчёт, на готовый список каналов или на поиск, где добрать таких же.</span><span class="f">sales-v1.html</span></a>
-  <a class="item node" href="solution.html"><b>Что сделано: описание решения</b><span>Задача, состав из двадцати двух страниц, что считает модель, что уже сверено с настоящими данными, а что пока предположение — и три вопроса, на которых всё стоит.</span><span class="f">solution.html</span></a>
  </div>
 </div>
 
@@ -476,10 +475,6 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
   try{localStorage.setItem(K,m)}catch(e){}
  }
  bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
- [].slice.call(document.querySelectorAll('a[href*="solution.html"]')).forEach(function(a){
-  a.setAttribute('href','#opisanie');
-  a.onclick=function(e){e.preventDefault();show('desc');scrollTo({top:0,behavior:'smooth'})};
- });
  var h=(location.hash||'').replace('#','');
  var start = h==='opisanie' ? 'desc' : h==='boevoy' ? 'work' : null;
  if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
