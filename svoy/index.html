@@ -521,8 +521,24 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
    setTimeout(function(){ t.scrollIntoView({block:'start'}); },40);
   });
  });
+ function byHash(h){
+  if(!h) return null;
+  if(h==='opisanie') return 'desc';
+  if(h==='boevoy') return 'work';
+  var t=document.getElementById(h); if(!t) return null;
+  var p=t.closest ? t.closest('.mpane') : null; if(!p) return null;
+  return p.id==='m-desc' ? 'desc' : 'work';
+ }
+ window.addEventListener('hashchange',function(){
+  var h=(location.hash||'').replace('#',''), m=byHash(h);
+  if(!m) return; show(m);
+  var t=document.getElementById(h); if(t) setTimeout(function(){t.scrollIntoView({block:'start'})},30);
+ });
  var h=(location.hash||'').replace('#','');
- var start = h==='opisanie' ? 'desc' : h==='boevoy' ? 'work' : null;
+ var start = byHash(h);
+ if(start && h!=='opisanie' && h!=='boevoy'){
+  setTimeout(function(){var t=document.getElementById(h); if(t) t.scrollIntoView({block:'start'});},60);
+ }
  if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
  show(start==='work'?'work':'desc');
 })();
