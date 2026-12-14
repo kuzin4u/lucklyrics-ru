@@ -171,6 +171,11 @@ a{color:inherit;text-decoration:none}
 }
 .hero a.tag{transition:transform .12s ease}
 .hero a.tag:hover{transform:translateY(-1px);background:#fff;color:#121418}
+.kpi .k{background:#2f3340;border:1.5px solid #5b6273;color:#fff}
+.kpi .k b{color:#fff}
+.kpi .k span{color:#a9afb8}
+.kpi .k[href]:hover{border-color:#6b4ef6;background:#373c4c}
+.kpi .k.off{cursor:default;opacity:.85}
 </style><style>
 .sec{margin-top:26px}
 .sec>h2{color:#fff;margin:0 0 4px}
@@ -266,7 +271,7 @@ a{color:inherit;text-decoration:none}
  <a class="k k3" href="sales-v1.html"><b>19</b><span>практик продаж в пяти пакетах</span></a>
  <a class="k k4" href="sales.html"><b>56</b><span>организаций в рабочем списке</span></a>
  <a class="k k5" href="#proverka" data-desc="#proverka" data-work="work.html#istoch"><b>4</b><span>сверки с настоящими данными</span></a>
- <a class="k k6" href="#dalshe"><b>3</b><span>вопроса к Жанне</span></a>
+ <a class="k k6" href="voprosy.html"><b>3</b><span>вопроса к Жанне</span></a>
 </div>
 
 
@@ -475,6 +480,7 @@ a{color:inherit;text-decoration:none}
  <h2>Заказчику и прежние версии</h2>
  <p class="sub">Ничего не удалялось: каждая версия лежит под своим именем.</p>
  <div class="items">
+  <a class="item" href="voprosy.html"><b>Три вопроса, на которых всё стоит</b><span>Выгрузка из кабинета, условия HR-начислений и чем собирать недельный факт — без этого часть модели настроена вслепую.</span><span class="f">voprosy.html</span></a>
   <a class="item old" href="kp-v2.html"><b>Коммерческое предложение</b><span>Текущая версия: что делаем, в какие сроки и за сколько.</span><span class="f">kp-v2.html</span></a>
   <a class="item old" href="soderzhanie.html"><b>Стать Своим — состав ТЗ</b><span>Оглавление технического задания без самого текста.</span><span class="f">soderzhanie.html</span></a>
   <a class="item old" href="sales-v1-text.html"><b>Практики продаж, исходный текст</b><span>То же содержание сплошным текстом, без ссылок и вкладок.</span><span class="f">sales-v1-text.html</span></a>
@@ -494,7 +500,7 @@ var r=document.referrer||"", f="";
 try{ if(r && r.indexOf(location.origin)===0){ var p=r.split("#")[0].split("?")[0]; f=decodeURIComponent(p.split("/").pop()||""); if(!f) f="index.html"; } }catch(e){f="";}
 var ok = f && f!==me && M[f];
 if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.classList.add("on"); }
-else if(me!=="sales-v1.html"&&me!=="index.html"){ b.href="sales-v1.html"; b.textContent="← Индекс знаний"; b.classList.add("on"); }
+else if(me!=="index.html"){ b.href="index.html"; b.textContent="← Первая страница"; b.classList.add("on"); }
 b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.length>1){e.preventDefault();history.back();} });
 })();</script>
 <div class="askbox" id="askbox" role="dialog" aria-label="Спросить Альфа"><button class="x" id="askx" aria-label="Закрыть">×</button><b>Здесь будет чат</b><p>Пока Альф не отвечает словами. Что он умеет делать уже сейчас — в его модели; вопросы по клиенту и продукту — на соседних страницах.</p><div class="chips"><a class="chip go" href="alf.html">Модель Альфа</a><a class="chip" href="sales.html">Каналы и продукты</a><a class="chip" href="partners.html">Панель партнёров</a></div></div><script>(function(){var ab=document.getElementById("avbtn"),bx=document.getElementById("askbox");if(ab&&bx){ab.onclick=function(){bx.classList.add("on")};document.getElementById("askx").onclick=function(){bx.classList.remove("on")};document.addEventListener("keydown",function(e){if(e.key==="Escape")bx.classList.remove("on")});}})();</script>
