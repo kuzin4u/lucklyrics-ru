@@ -156,7 +156,14 @@ a{color:inherit;text-decoration:none}
 .quick a{display:block;padding:14px 14px 13px;border-radius:18px;background:var(--panel);text-decoration:none;color:#121418}
 .quick a b{display:block;font-size:15px;line-height:1.18}
 .quick a span{display:block;font-size:12.5px;color:#5b6069;margin-top:5px;line-height:1.35}
-.quick a.hot{background:#6b4ef6;color:#fff;box-shadow:0 6px 22px rgba(107,78,246,.35)}.quick a.hot span{color:rgba(255,255,255,.82)}
+.quick a{color:#fff}
+.quick a:nth-child(1){background:#1d4ed8;box-shadow:0 6px 22px rgba(29,78,216,.32)}
+.quick a:nth-child(2){background:#0f766e}
+.quick a:nth-child(3){background:#9d174d}
+.quick a:nth-child(4){background:#166534}
+.quick a b{color:#fff}
+.quick a span{color:rgba(255,255,255,.86)}
+.quick a:hover{filter:brightness(1.1)}
 .kpi .k.off{cursor:default}
 @media(max-width:759px){
  .kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
