@@ -627,7 +627,7 @@ table.ist tr:last-child td{border-bottom:0}
  document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('click',function(e){
   var b=document.querySelector('.tab[data-p="'+a.getAttribute('data-go')+'"]');
   if(!b) return; e.preventDefault(); b.click();
-  var n=document.getElementById('tabs'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'});
+  var n=document.getElementById('tabs'); if(n) n.scrollIntoView({block:'start'});
  })});
 })();</script>
 <a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
