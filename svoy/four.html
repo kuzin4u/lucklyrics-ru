@@ -584,7 +584,7 @@ redraw();
 var b=document.getElementById("bk"); if(!b) return;
 var me=(location.pathname.split("/").pop()||"index.html");
 var r=document.referrer||"", f="";
-try{f=decodeURIComponent(r.split("#")[0].split("?")[0].split("/").pop()||"");}catch(e){f="";}
+try{ if(r && r.indexOf(location.origin)===0){ var p=r.split("#")[0].split("?")[0]; f=decodeURIComponent(p.split("/").pop()||""); if(!f) f="index.html"; } }catch(e){f="";}
 var ok = f && f!==me && M[f];
 if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.classList.add("on"); }
 else if(me!=="sales-v1.html"&&me!=="index.html"){ b.href="sales-v1.html"; b.textContent="← Индекс знаний"; b.classList.add("on"); }
