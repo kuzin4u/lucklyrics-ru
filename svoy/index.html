@@ -137,11 +137,41 @@ a{color:inherit;text-decoration:none}
 .item.old{background:#2a2b31}.item.old b{color:#fff}.item.old span{color:#c2c6cd}.item.old .f{background:#3a3b42;color:#c2c6cd}
 .foot{margin-top:26px;font-size:12.5px;color:#9aa0a8;line-height:1.6}
 .foot a{border-bottom:1px solid #4a4b52}
-.askbox{position:fixed;right:14px;bottom:14px;width:min(360px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:16px 18px;display:none;z-index:30}.askbox.on{display:block}.askbox b{display:block;font-size:16px;margin-bottom:4px}.askbox p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.5}.askbox .x{position:absolute;top:10px;right:12px;background:#eceef1;color:#121418;min-height:30px;width:30px;padding:0;font-size:17px;border-radius:50%}.hero>div{position:relative;z-index:2}.hero .tag{color:#16181d}.hero .tag.v,.hero .tag.r{color:#fff}</style></head><body><div class="wrap">
+.askbox{position:fixed;right:14px;bottom:14px;width:min(360px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:16px 18px;display:none;z-index:30}.askbox.on{display:block}.askbox b{display:block;font-size:16px;margin-bottom:4px}.askbox p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.5}.askbox .x{position:absolute;top:10px;right:12px;background:#eceef1;color:#121418;min-height:30px;width:30px;padding:0;font-size:17px;border-radius:50%}.hero>div{position:relative;z-index:2}.hero .tag{color:#16181d}.hero .tag.v,.hero .tag.r{color:#fff}</style><style>
+.sec{margin-top:26px}
+.sec>h2{color:#fff;margin:0 0 4px}
+.sec>.sub{color:#9aa0a8;font-size:13.5px;margin:0 0 12px;line-height:1.5}
+.box{background:var(--card);border-radius:28px;padding:18px 20px;margin-top:10px}
+.box h3{margin:0 0 6px;font-size:17px}
+.box p{margin:0 0 10px;line-height:1.55;font-size:14.5px}
+.box p:last-child{margin-bottom:0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.lst{margin:0;padding-left:18px;line-height:1.6;font-size:14.5px}
+.lst li{margin-bottom:5px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:0 10px 6px 0;font-weight:700}
+.tbl td{padding:7px 10px 7px 0;border-top:1px solid rgba(0,0,0,.08);vertical-align:top}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl a{font-weight:700;border-bottom:1.5px solid currentColor;text-decoration:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel);margin:0 4px 4px 0;white-space:nowrap}
+.pill.ok{background:var(--lm)}.pill.no{background:#ffd08a}.pill.hot{background:var(--acc);color:#fff}
+.big2{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.foot{margin-top:28px;font-size:12.5px;color:#9aa0a8;line-height:1.6}
+.hero>div{position:relative;z-index:2}
+.hero .tag{color:#16181d}.hero .tag.v,.hero .tag.r{color:#fff}
+</style><style>
+.modes{display:inline-flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px;margin:16px 0 2px}
+.modes button{all:unset;cursor:pointer;font:700 13.5px/1 inherit;padding:9px 16px;border-radius:999px;color:#5b6069;white-space:nowrap}
+.modes button.on{background:#121418;color:#fff}
+.modes button:focus-visible{outline:2px solid var(--vi);outline-offset:2px}
+.mpane{display:none}.mpane.on{display:block}
+.mhint{color:#9aa0a8;font-size:13px;margin:8px 0 0;line-height:1.5}
+</style><style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
+</head><body><div class="wrap">
 <header class="hero"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div>
  <div class="brand"><span class="tag v" style="font-size:12.5px;padding:6px 14px">Свой в Альфе</span><span class="tag" style="font-size:12.5px;padding:6px 14px">узловой центр</span></div>
- <h1>Рабочие страницы узла</h1>
- <div class="s">Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.</div>
+ <h1 id="hTitle">Рабочие страницы узла</h1>
+ <div class="s" id="hSub">Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.</div>
 </div><div class="av"><button class="avbtn" id="avbtn" aria-label="Спросить Альфа"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Альф — аватар помощника, v1.1">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
@@ -188,7 +218,164 @@ a{color:inherit;text-decoration:none}
   <!-- искра -->
   <path d="M52 52 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffffff" opacity=".9"/>
 </svg><span class="avhint">Нажми и спроси Альфа</span></button></div></header>
+<div class="modes" role="tablist" aria-label="Режим"><button data-m="desc" role="tab">Описание решения</button><button data-m="work" role="tab">Боевой режим</button></div>
+<p class="mhint">«Описание» — для того, кто видит это впервые: задача, состав, что проверено. «Боевой» — для работы: только страницы, без объяснений. Выбор запоминается.</p>
 
+<div class="mpane" id="m-desc">
+<div class="kpi">
+ <a class="k k1" href="#sostav"><b>22</b><span>рабочие страницы</span></a>
+ <a class="k k2" href="#model"><b>24</b><span>параметра в модели дохода</span></a>
+ <a class="k k3" href="sales-v1.html"><b>19</b><span>практик продаж в пяти пакетах</span></a>
+ <a class="k k4" href="sales.html"><b>56</b><span>организаций в рабочем списке</span></a>
+ <a class="k k5" href="#proverka"><b>4</b><span>сверки с настоящими данными</span></a>
+ <a class="k k6" href="#dalshe"><b>3</b><span>вопроса к Жанне</span></a>
+</div>
+<div class="sec">
+<h2>Задача</h2>
+<p class="sub">С чем пришли и что в этом было неудобно.</p>
+<div class="box">
+<p>Доход узлового центра складывается из продаж двадцати партнёров, но увидеть эти продажи нечем. Кабинет банка показывает <b>баллы</b> — и только их, раз в месяц, задним числом. Из чего балл сложился — сколько человек партнёр обошёл, где разговор сорвался, активировал ли клиент карту — не видно никому, включая самого партнёра.</p>
+<p>Отсюда три разрыва, которые и нужно было закрыть:</p>
+<ul class="lst">
+<li><b>Партнёр не знает, что даст больше.</b> Решения принимаются на ощупь: обойти десять человек или дожать одного, брать кредитку или карту, стоит ли вообще тратить вечер на HR-разговор.</li>
+<li><b>Узел не знает, где потерялось.</b> Месяц закончился хуже плана — но непонятно, не нашли клиентов, не довели до оформления, не успели активировать или просто недобрали до уровня.</li>
+<li><b>Разговор о деньгах идёт в обещаниях.</b> Нового партнёра зовут словами «тут можно хорошо заработать», и первый же месяц это опровергает.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec" id="model">
+<h2>Что лежит в основе</h2>
+<p class="sub">Одна модель, из которой считают все страницы. Она не описывает программу словами, она её считает.</p>
+<div class="box">
+<p>Доход выводится цепочкой, где каждый шаг умножается на следующий. Ни одно звено нельзя перепрыгнуть, и слабейшее определяет весь результат:</p>
+<table class="tbl">
+<tr><td><b>Охват</b></td><td>размер базы × доля, которую уместно тронуть за месяц, + новые люди</td></tr>
+<tr><td><b>Потолок</b></td><td>меньшее из двух: сколько успеваете по времени и сколько людей доступно</td></tr>
+<tr><td><b>Конверсия</b></td><td>повод × место × доверие × разговор × оформление, минус отказы — отдельно по каждому классу</td></tr>
+<tr><td><b>Сделки</b></td><td>контакты × доля внимания классу × его конверсия</td></tr>
+<tr><td><b>Баллы</b></td><td>сделки × баллы класса + надбавка за скорость, всё это × активация</td></tr>
+<tr><td><b>Деньги</b></td><td>баллы × ставка уровня — и ставка применяется ко всему месяцу задним числом</td></tr>
+</table>
+<p style="margin-top:12px">Всего <b>24 параметра</b>. У каждого записано, что он означает, кто его задаёт — банк, рынок или сам продавец — и откуда взять его значение. Параметры банка внесены по его же таблице: пороги уровней от А1 до А10, ставки за свой балл от 100 до 140 ₽, ставки за первое и второе поколение, порог квалификации в 40 личных баллов, ниже которого месяц оплачивается нулём.</p>
+</div>
+<div class="g2">
+<div class="box"><h3>Четыре класса вместо «продуктов»</h3><p>Продукты сведены в четыре класса по тому, что они стоят продавцу и что приносят: <b>A</b> — карта и Госуслуги, 13 баллов за час работы; <b>B</b> — кредитка и расчётный счёт, 15 баллов за 1,6 часа; <b>C</b> — КАСКО и эквайринг, 25 за 2,4 часа; <b>D</b> — HR-кандидат, 90 за шесть часов.</p><p>Главная колонка не «баллов за сделку», а <b>баллов на контакт</b>: сколько даёт один человек, отданный этому классу. У A это 2,66, у B — 1,49. Поэтому холодный контакт, отданный классу B, — убыток, пока не поднят повод. С поводом картина переворачивается: у C становится 2,13, у D — 3,33.</p></div>
+<div class="box"><h3>Разрыв из четырёх частей</h3><p>Разница между планом и фактом раскладывается без остатка на четыре причины, и у каждой свой ответ: <b>не сделано</b> — клиентов не нашли, переносится; <b>потеряно на сроках</b> — оформлено, но активация сгорела, вернуть нельзя; <b>в резерве</b> — в работе, окно ещё открыто; <b>падение ставки</b> — недобрали до уровня, и это ударило по всем баллам месяца сразу.</p><p>Разложение сходится к рублю: на проверке 10 490 ₽ разрыва разложились как 4 180 + 2 310 + 3 410 + 590.</p></div>
+</div>
+</div>
+<div class="sec" id="sostav">
+<h2>Из чего состоит решение</h2>
+<p class="sub">Двадцать две страницы, четыре слоя. Каждая открывается в браузере, ничего не устанавливается, данные остаются в браузере того, кто их ввёл.</p>
+
+<div class="box">
+<h3>Слой 1. Работа каждый день</h3>
+<p>То, что открывается перед обходом и в конце недели.</p>
+<table class="tbl">
+<tr><td><a href="sales-v1.html">Индекс знаний</a></td><td>Всё, что нужно знать для личных продаж: четыре класса, 19 практик, порядок действий. От каждого тезиса — переход на продукт у банка, на расчёт или на готовый список каналов. 202 ссылки.</td></tr>
+<tr><td><a href="work.html">Рабочий инструмент</a></td><td>Личный план продаж. Практики включаются переключателями, модель сразу показывает цену и отдачу. Внутри — недельный план и замер факта, который правит модель по настоящим числам продавца.</td></tr>
+<tr><td><a href="sales.html">Продукты и каналы</a></td><td>Что говорить по каждому классу и где искать. 56 организаций Москвы с телефонами, адресами, статусом и датой следующего шага.</td></tr>
+<tr><td><a href="drivers.html">Драйверы сделок</a></td><td>Восемнадцать рычагов, ранжированных по весу в рублях: что сдвинуть первым и что это даст.</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h3>Слой 2. Управление узлом</h3>
+<p>То, чем узловой центр ставит задачи и видит, где потерялось.</p>
+<table class="tbl">
+<tr><td><a href="partners.html">Панель партнёров</a></td><td>План месяца каждому — в клиентах, а не в баллах, потому что клиентов партнёр контролирует. Факт — из выгрузки кабинета. Разрыв раскладывается на четыре части, и большая из них превращается в одну задачу на неделю.</td></tr>
+<tr><td><a href="ladder.html">Лестница к Своим</a></td><td>Пять ступеней партнёра на цифрах Жанны: от старта в 8 160 ₽ до сети в 113 250 ₽, с переходами между ними и честным распределением.</td></tr>
+<tr><td><a href="cycle.html">Цикл месяца</a></td><td>План, подбивка, разрыв, коррекция — что делается в какую неделю.</td></tr>
+<tr><td><a href="strategy.html">Стратегия узла</a></td><td>Шесть стратегий в цифрах и где наибольший доход на час работы.</td></tr>
+<tr><td><a href="model.html">Модель узла</a> · <a href="panel.html">Двадцать партнёров</a></td><td>Как сегодняшние двадцать человек раскладываются по ступеням, и прогон двенадцати месяцев: как сейчас и как с инструментом.</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h3>Слой 3. Числа и их происхождение</h3>
+<p>Страницы, которые объясняют, откуда взялась каждая сумма, и позволяют пересчитать на своих данных.</p>
+<table class="tbl">
+<tr><td><a href="core.html">Ядро</a></td><td>Все 24 параметра личных баллов с пояснением к каждому.</td></tr>
+<tr><td><a href="four.html">Четыре модели</a></td><td>Выплата как сумма четырёх слагаемых: свои продажи, первое поколение, второе, бонусы.</td></tr>
+<tr><td><a href="calc2.html">Модель баллов и денег</a> · <a href="calc.html">Калькулятор</a></td><td>Подставить свои продажи и команду — получить выплату с уровнем банка и ступенью узла.</td></tr>
+<tr><td><a href="guide.html">Инструкция</a></td><td>Что означает каждый параметр, таблица уровней банка и шесть ошибок при чтении расчёта.</td></tr>
+<tr><td><a href="raschety.xlsx">Расчёты в Excel</a></td><td>Те же числа таблицей, чтобы считать и править у себя.</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h3>Слой 4. Разговор с человеком</h3>
+<table class="tbl">
+<tr><td><a href="partner.html">Предложение партнёру</a></td><td>Честный доход по ступеням, когда он увидит первые деньги, что можно обещать, а что нет.</td></tr>
+<tr><td><a href="money.html">Разговор о деньгах</a></td><td>Как говорить о заработке до входа и после: точность вместо обещаний.</td></tr>
+<tr><td><a href="alf.html">Модель помощника «Альф»</a></td><td>Прототип следующего шага: помощник ищет клиентов, размечает их по поводу и подсказывает аргумент.</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sec">
+<h2>Как этим пользоваться</h2>
+<p class="sub">Три ритма, каждый на своей странице.</p>
+<div class="g2">
+<div class="box"><h3>Каждый день</h3><p>Открыть <a href="sales.html">рабочий список</a>, взять следующих по дате, после сделки отметить статус. Спорный вопрос по продукту — в <a href="sales-v1.html">индексе знаний</a>, оттуда ссылка на страницу банка.</p></div>
+<div class="box"><h3>Раз в неделю</h3><p>Вписать в <a href="work.html">рабочий инструмент</a>, что было на самом деле: контакты, разговоры, оформления, активации. Модель сравнит с собственным предположением и поправит себя. Снять галочки, собрать новую неделю.</p></div>
+<div class="box"><h3>Раз в месяц</h3><p>Выгрузить баллы из кабинета, вставить в <a href="partners.html">панель партнёров</a>. Панель посчитает разрыв по каждому, разложит его на четыре части и выдаст по одной задаче на партнёра.</p></div>
+</div>
+</div>
+<div class="sec" id="proverka">
+<h2>Что проверено, а что нет</h2>
+<p class="sub">Разделение жёсткое: проверенное названо проверенным, остальное — предположением. Это важнее любой другой строки в этом описании.</p>
+
+<div class="box">
+<h3><span class="pill ok">проверено</span></h3>
+<ul class="lst">
+<li><b>Условия программы</b> — пороги уровней, ставки за балл и за поколения, порог квалификации в 40 баллов — внесены по таблице банка и сверены с кабинетом уровня А6.</li>
+<li><b>Расчёт выплаты</b> сверен с настоящей выплатой узла уровня А9: модель повторяет её.</li>
+<li><b>Разложение разрыва</b> сходится без остатка: 10 490 ₽ = 4 180 + 2 310 + 3 410 + 590.</li>
+<li><b>Ступени лестницы</b> посчитаны на числах Жанны: 80 своих баллов на старте дают 8 160 ₽, 155 баллов — 16 275 ₽, с командой в 2 850 баллов выходит 113 250 ₽.</li>
+</ul>
+</div>
+
+<div class="box">
+<h3><span class="pill no">предположение, нужен замер</span></h3>
+<ul class="lst">
+<li><b>Стартовые числа в инструментах — образец, а не замер.</b> База 450 человек, 44 часа обхода в месяц, активация 70 %, конверсия разговора 62 % — я взял их как разумную отправную точку. Первая же неделя замера их заменит, и суммы изменятся.</li>
+<li><b>Условия HR-начислений</b> — 90 баллов за кандидата. Самое большое непроверенное число во всей модели: его вес таков, что ошибка в нём искажает выбор стратегии.</li>
+<li><b>Число контактов на сделку</b> по каждому классу — взято из разговоров, не из счёта.</li>
+<li><b>Можно ли делиться вознаграждением с каналом</b> — вопрос к банку, от ответа зависит целый класс стратегий.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec" id="dalshe">
+<h2>Чего не хватает и что дальше</h2>
+<p class="sub">Честно о том, где решение сейчас обрывается.</p>
+
+<div class="box">
+<h3>Главный разрыв: факт от партнёров</h3>
+<p>Панель партнёров считает по двум источникам. Баллы из кабинета — это проверяемое, но они приходят раз в месяц и не говорят, <i>где</i> потерялось. Второй источник — что партнёр делал за неделю: контакты, разговоры, оформления. Сегодня его собирать нечем.</p>
+<p>Копировать числа руками не выйдет: десять партнёров — это сорок вставок в месяц у узла и по четыре у каждого, и первым бросит самый слабый, то есть именно тот, за кем нужно следить.</p>
+<p>Рабочее решение — <b>телеграм-бот</b>: в пятницу он сам спрашивает четыре числа, ответы падают в таблицу, панель читает таблицу. Бот напоминает сам, в этом вся разница. Заводится бесплатно, приёмник пишется на скрипте Google без сервера. Промежуточный вариант на неделю — гугл-форма: делается за час, но напоминать придётся узлу.</p>
+</div>
+
+<div class="box">
+<h3>Три вопроса, на которых всё стоит</h3>
+<table class="tbl">
+<tr><td class="n">1</td><td><b>Первые три строки настоящей выгрузки из кабинета.</b> Нужны только названия столбцов — без фамилий и телефонов. Без этого разбор выгрузки в панели настроен вслепую.</td></tr>
+<tr><td class="n">2</td><td><b>Условия HR-начислений.</b> За что именно даются 90 баллов и когда они засчитываются.</td></tr>
+<tr><td class="n">3</td><td><b>Как собираем факт с партнёров</b> — форма на этой неделе или сразу бот.</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h3>Что лежит рядом, но на сайт не выложено</h3>
+<p>Пять видеозаписей Жанны и две аудиозаписи, 152 МБ — исходный материал, из которого собраны ступени лестницы и числа классов. В них звучат фамилии клиентов, поэтому решение об их публикации принимается отдельно.</p>
+</div>
+</div>
+<p class="foot">Все страницы считают по открытым условиям программы и по замерам узла; каждое число либо выводится из параметров, которые можно поправить, либо помечено как непроверенное. Тарифы и сроки перед разговором с клиентом берутся из витрины в кабинете: в открытых источниках они противоречат друг другу. Прежние версии страниц сохраняются и не удаляются.</p>
+</div>
+
+<div class="mpane" id="m-work">
 <div class="grp">
  <h2>Начать здесь</h2>
  <p class="sub">Одна страница, из которой открывается всё остальное.</p>
@@ -255,7 +442,6 @@ a{color:inherit;text-decoration:none}
   <a class="item old" href="kp-v1.html"><b>Предложение, версия 1</b><span>Второй вариант предложения.</span><span class="f">kp-v1.html</span></a>
  </div>
 </div>
-
 <p class="foot">Страницы считают по открытым данным программы и по замерам узла. Тарифы и сроки перед разговором берутся из витрины в кабинете: в открытых источниках они противоречат друг другу. Записи и выгрузки с фамилиями клиентов на сайт не выкладываются и хранятся в рабочей папке.</p>
 </div>
 
@@ -271,4 +457,28 @@ if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.cla
 else if(me!=="sales-v1.html"&&me!=="index.html"){ b.href="sales-v1.html"; b.textContent="← Индекс знаний"; b.classList.add("on"); }
 b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.length>1){e.preventDefault();history.back();} });
 })();</script>
-<div class="askbox" id="askbox" role="dialog" aria-label="Спросить Альфа"><button class="x" id="askx" aria-label="Закрыть">×</button><b>Здесь будет чат</b><p>Пока Альф не отвечает словами. Что он умеет делать уже сейчас — в его модели; вопросы по клиенту и продукту — на соседних страницах.</p><div class="chips"><a class="chip go" href="alf.html">Модель Альфа</a><a class="chip" href="sales.html">Каналы и продукты</a><a class="chip" href="partners.html">Панель партнёров</a></div></div><script>(function(){var ab=document.getElementById("avbtn"),bx=document.getElementById("askbox");if(ab&&bx){ab.onclick=function(){bx.classList.add("on")};document.getElementById("askx").onclick=function(){bx.classList.remove("on")};document.addEventListener("keydown",function(e){if(e.key==="Escape")bx.classList.remove("on")});}})();</script></body></html>
+<div class="askbox" id="askbox" role="dialog" aria-label="Спросить Альфа"><button class="x" id="askx" aria-label="Закрыть">×</button><b>Здесь будет чат</b><p>Пока Альф не отвечает словами. Что он умеет делать уже сейчас — в его модели; вопросы по клиенту и продукту — на соседних страницах.</p><div class="chips"><a class="chip go" href="alf.html">Модель Альфа</a><a class="chip" href="sales.html">Каналы и продукты</a><a class="chip" href="partners.html">Панель партнёров</a></div></div><script>(function(){var ab=document.getElementById("avbtn"),bx=document.getElementById("askbox");if(ab&&bx){ab.onclick=function(){bx.classList.add("on")};document.getElementById("askx").onclick=function(){bx.classList.remove("on")};document.addEventListener("keydown",function(e){if(e.key==="Escape")bx.classList.remove("on")});}})();</script>
+<script>
+(function(){
+ var K='svoy-mode';
+ var bs=[].slice.call(document.querySelectorAll('.modes button'));
+ function show(m){
+  bs.forEach(function(b){b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
+  ['work','desc'].forEach(function(x){var e=document.getElementById('m-'+x); if(e) e.classList.toggle('on',x===m)});
+  var T={work:['Рабочие страницы узла',
+   'Всё, что собрано по программе: что продавать, кому, за сколько — и как ставить задачи партнёрам. Начинать с первой карточки.'],
+   desc:['Что сделано: решение для узлового центра',
+   'Двадцать две рабочие страницы, которые отвечают на три вопроса: сколько здесь можно заработать и из чего эта сумма складывается · что продавцу делать сегодня · где у узла теряются деньги и чья это задача.']};
+  var t=document.getElementById('hTitle'), u=document.getElementById('hSub');
+  if(t&&T[m]){ t.textContent=T[m][0]; if(u) u.innerHTML=T[m][1]; }
+  try{localStorage.setItem(K,m)}catch(e){}
+ }
+ bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
+ var h=(location.hash||'').replace('#','');
+ var start = h==='opisanie' ? 'desc' : h==='boevoy' ? 'work' : null;
+ if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
+ show(start==='work'?'work':'desc');
+})();
+</script>
+</div>
+</body></html>
