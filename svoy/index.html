@@ -511,6 +511,16 @@ b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.len
   try{localStorage.setItem(K,m)}catch(e){}
  }
  bs.forEach(function(b){b.onclick=function(){show(b.dataset.m)}});
+ [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){
+  var id=a.getAttribute('href').slice(1); if(!id) return;
+  var t=document.getElementById(id); if(!t) return;
+  var p=t.closest ? t.closest('.mpane') : null; if(!p) return;
+  a.addEventListener('click',function(e){
+   e.preventDefault();
+   show(p.id==='m-desc'?'desc':'work');
+   setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'start'}); },40);
+  });
+ });
  var h=(location.hash||'').replace('#','');
  var start = h==='opisanie' ? 'desc' : h==='boevoy' ? 'work' : null;
  if(!start){ try{start=localStorage.getItem(K)}catch(e){} }
