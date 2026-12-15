@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ядро: модель личных баллов</title>
+<meta name="description" content="Все параметры, из которых складываются личные баллы «Свой в Альфе»: что каждый означает, кто его определяет и откуда взять его значение. Сгруппированы по смыслу, отсортированы по замеренному влиянию.">
+<style>
+:root{--ink:#16181d;--mute:#6b7280;--line:#e3e5ea;--bg:#fbfbfc;--card:#fff;--accent:#d8232a;--accent-soft:#fdf2f2;--ok:#0f6e56;--ok-soft:#e1f5ee;--bank:#1f4e79;--bank-soft:#eaf1f8;--you:#6b3fa0;--you-soft:#f2ecfa;--meas:#8a5a00;--meas-soft:#fdf3e0;--alf:#0b6b75;--alf-soft:#e2f2f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:34px 0 10px;font-weight:600}
+h3{font-size:16px;margin:18px 0 4px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.scroll{overflow-x:auto}#tp{min-width:600px}
+tr.dt td{padding-right:0}
+tr.dt .in{position:sticky;left:0;width:296px;max-width:296px}
+tr.dt dl{max-width:296px}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.g td{background:#f6f7f9;padding-top:11px;padding-bottom:9px}
+tr.g .gn{font-weight:600;font-size:14.5px}
+tr.g .gd{color:var(--mute);font-size:12.5px;font-weight:400}
+tr.dt td{background:#fcfcfd;padding:0 8px 14px}
+tr.dt .in{border-left:2px solid var(--line);padding:2px 0 2px 14px;margin-top:2px}
+tr.dt dl{margin:0;font-size:13.5px;line-height:1.6;max-width:760px}
+tr.dt dt{font-weight:600;margin-top:9px;color:var(--ink)}
+tr.dt dd{margin:1px 0 0;color:#3f444d}
+input[type=number]{width:100%;max-width:88px;font:inherit;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+button:hover{background:#f3f4f6}
+button.ex{all:unset;cursor:pointer;display:block;font:inherit;font-size:14px;line-height:1.4}
+button.ex:hover .nm{text-decoration:underline}
+button.ex .nm{font-weight:500}
+button.ex .nm:before{content:"\25b8  ";color:var(--mute);font-size:11px}
+button.ex.o .nm:before{content:"\25be  "}
+button.ex .sd{display:block;color:var(--mute);font-size:12px;line-height:1.4;margin-top:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.big{font-size:34px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.med{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.k{font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--accent-soft);color:var(--accent)}
+.tag.bank{background:var(--bank-soft);color:var(--bank)}
+.tag.you{background:var(--you-soft);color:var(--you)}
+.tag.meas{background:var(--meas-soft);color:var(--meas)}
+.tag.alf{background:var(--alf-soft);color:var(--alf);font-weight:600}
+.acts2{margin:12px 0 4px}
+.achip{display:inline-block;font-size:12px;line-height:1.3;padding:6px 10px;border:1px solid var(--line);border-radius:7px;margin:0 5px 5px 0;text-decoration:none;color:var(--bank);background:#fff;white-space:nowrap}
+.achip.alf{background:var(--alf-soft);border-color:#bcdde1;color:var(--alf);font-weight:600}
+.sp{height:6px;border-radius:3px;background:#eceef2;overflow:hidden;min-width:54px}
+.sp i{display:block;height:100%;background:var(--ink)}
+a{color:var(--accent)}
+.zero{color:var(--mute)}
+.cl{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fcfcfd}
+.cl h3{margin-top:0}
+.cl p{margin:4px 0 0;font-size:13.5px;line-height:1.6}
+.cl .m{color:var(--mute);font-size:12.5px;margin-top:6px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 0 0}
+</style></head><body><div class="wrap">
+
+<h1>Ядро: модель личных баллов</h1>
+<p class="lead">Всё, из чего складываются личные баллы одного человека за месяц, с пояснением к каждому параметру: что он означает, кто его определяет и откуда взять его значение. Этот же расчёт подставляется за каждого партнёра первого и второго поколения — <a href="four.html">в развёрнутой модели</a>.</p>
+
+<div class="hero">
+<div class="note">Денег за месяц</div>
+<div class="big" id="rMoney">0 ₽</div>
+<div class="note" id="rSub"></div>
+<div class="grid4" style="margin-top:18px">
+<div><div class="note">Баллов</div><div class="med" id="rB">0</div></div>
+<div><div class="note">Часов</div><div class="med" id="rH">0</div></div>
+<div><div class="note">Контактов</div><div class="med" id="rC">0</div></div>
+<div><div class="note">Рублей за час</div><div class="med" id="rPH">0</div></div>
+</div>
+<div class="grid2" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+<div><div class="note">Квалификация</div><div style="margin-top:4px"><span class="tag" id="rQ"></span></div></div>
+<div><div class="note">Сделок всего</div><div class="med" id="rD">0</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="f">Б = Σ по классам: сделок × активация × (баллов за сделку + доп. условий + доля скорости × баллы за скорость)</div>
+<p class="hint">Балл начисляется за выполненное условие, а не за человека — это видно в детализации клиента в кабинете. Поэтому у каждого класса две разные колонки: баллы за сам продукт и число дополнительных условий, которые тот же клиент закрывает сверх него.</p>
+</div>
+
+<h2>Что считается сделкой каждого класса</h2>
+<p class="note" style="margin-top:0">Классы — не банковская классификация, а наша. Банк платит за условия по каждому продукту; мы сгруппировали продукты по тому, <i>как</i> они продаются: сколько времени занимают, сколько людей нужно обойти и сколько приносят.</p>
+
+<div class="cl">
+<h3>A — карта, Госуслуги, траты</h3>
+<p>Клиент оформляет дебетовую карту по вашей ссылке, подтверждает вход через Госуслуги и начинает ей пользоваться. <b>Сделка считается состоявшейся в момент оформления продукта</b>, а не когда человек согласился «посмотреть», и не когда начислился балл.</p>
+<p class="m">Баллы идут не за карту, а за каждое выполненное условие по отдельности: пополнение от 10 000 ₽ в первом месяце — балл, от 30 000 ₽ — ещё балл, оплата ЖКУ или штрафов — ещё. Поэтому в кабинете один клиент стоит 1 балл, а другой 8. Самый массовый класс и самый быстрый: около часа на сделку, четыре контакта на одну.</p>
+</div>
+
+<div class="cl">
+<h3>B — кредитка, РКО, регистрация бизнеса</h3>
+<p>Кредитная карта, расчётный счёт для ИП или ООО, регистрация бизнеса через банк. Сделка считается, когда банк одобрил и продукт открыт.</p>
+<p class="m">Дороже класса A, но добавляется то, чего в A нет: решение принимает банк, и по кредитным продуктам бывает отказ. Поэтому контактов на сделку больше — семь против четырёх, — и часть работы уходит впустую не по вашей вине.</p>
+</div>
+
+<div class="cl">
+<h3>C — КАСКО, эквайринг</h3>
+<p>Страхование автомобиля и торговый эквайринг. Сделка считается по заключённому договору.</p>
+<p class="m">Здесь нельзя продать «вообще»: нужен конкретный повод у конкретного человека — он покупает машину или открывает точку. Поэтому цикл длинный, контактов десять на сделку, зато один клиент приносит сразу 25 баллов.</p>
+</div>
+
+<div class="cl">
+<h3>D — HR-кандидат до договора</h3>
+<p>Вы приводите не клиента, а человека, который устраивается работать — в банк или в его партнёрскую сеть. Сделка считается, когда он дошёл до трудового договора.</p>
+<p class="m">Самый дорогой класс по витрине и самый непроверенный у нас: условия начисления мы не сверяли, в модели стоит осторожная оценка ниже витринной. Это первое, что стоит уточнить, потому что даже при двенадцати контактах и шести часах на сделку класс всё равно даёт около 870 ₽ в час.</p>
+</div>
+
+<h2>Все параметры, которые на это влияют</h2>
+<p class="note" style="margin-top:0">Число сделок по классам — само ядро, остальное только множители поверх него. Отчего зависят сами эти четыре числа и как их увеличить — <a href="drivers.html">на отдельной странице драйверов</a>.</p>
+<div class="card">
+<div class="row">
+<span class="note">Влияние считать на</span>
+<select id="metric">
+<option value="money">деньги за месяц</option>
+<option value="points">баллы за месяц</option>
+<option value="perhour">рубли за час</option>
+<option value="contacts">контакты за месяц</option>
+</select>
+<button id="all">Раскрыть все пояснения</button>
+<button id="reset">Сбросить</button>
+</div>
+<p class="note" style="margin-top:4px">Нажмите на название параметра — откроется пояснение: что это, кто определяет, откуда взять число и почему это важно. Группы и строки внутри них отсортированы по влиянию: каждый параметр меняется на одну пятую вниз и вверх, остальные держатся. Порядок пересчитывается, когда вы уходите из поля ввода, — чтобы таблица не прыгала под руками.</p>
+<div class="leg">
+<span><span class="tag bank">банк</span> задано извне, менять нельзя</span>
+<span><span class="tag you">вы</span> ваше решение и ваша работа</span>
+<span><span class="tag meas">замер</span> надо измерить, пока стоит оценка</span>
+</div>
+<div class="scroll">
+<table id="tp"><thead><tr><th style="width:40%">Параметр</th><th style="width:110px">Кто определяет</th><th class="n" style="width:96px">Значение</th><th class="n" style="width:104px">Влияние</th><th style="width:88px">Доля</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="hint" id="pnote"></p>
+</div>
+
+<h2>Альф — четвёртый в этой таблице</h2>
+<p class="note" style="margin:0 0 10px">В колонке «Кто определяет» было трое: банк задаёт баллы и ставку, замер даёт факт, вы ведёте разговор. Четвёртый — <b>Альф</b>: помощник, который берёт на себя поиск и напоминания. Он не продаёт вместо вас и не меняет ни одного числа, которое ставит банк. В таблице выше его строки помечены значком <span class="tag alf">Альф</span>, а внутри каждой раскрытой карточки появился пункт «Что берёт на себя Альф».</p>
+<div class="card">
+<div class="scroll">
+<table>
+<thead><tr><th style="width:150px">Что делает</th><th style="width:34%">Какие параметры двигает</th><th>Что остаётся человеку</th></tr></thead>
+<tbody>
+<tr><td><b>Ищет и размечает</b></td>
+<td>Контактов на сделку · Часов на сделку · Сделок по каждому классу</td>
+<td>Разговор и оформление. Список приходит готовым, решение за вами.</td></tr>
+<tr><td><b>Напоминает</b></td>
+<td>Активация · Доля на скорость</td>
+<td>Ничего: напоминания уходят сами. Это самая дорогая его работа — оба параметра множители.</td></tr>
+<tr><td><b>Подсказывает второе</b></td>
+<td>Доп. условий по каждому классу</td>
+<td>Предложить. Альф только говорит, кому и когда.</td></tr>
+<tr><td><b>Не трогает</b></td>
+<td>Баллов за сделку · Баллов за скорость · Ставка балла</td>
+<td>И вам тоже нечего: эти три строки задаёт банк. Их можно только сверить в кабинете.</td></tr>
+</tbody></table>
+</div>
+<div class="acts2">
+<a class="achip alf" href="alf.html">Открыть модель Альфа</a>
+<a class="achip" href="sales.html">Свойства продуктов и каналы</a>
+<a class="achip" href="drivers.html">Сколько даёт каждый драйвер</a>
+<a class="achip" href="https://svoy.alfabank.ru/" target="_blank" rel="noopener">Кабинет: сверить банковские строки</a>
+</div>
+<p class="hint">Числа в таблице выше от появления Альфа не меняются сами по себе: он меняет их только через работу, которую сделал вместо вас. Чтобы увидеть цену его работы в рублях — поставьте в поле «Активация» долю, которую ждёте от напоминаний, и сравните сумму с нынешней.</p>
+</div>
+
+<h2>Что из этой таблицы следует</h2>
+<div class="card" id="concl"></div>
+
+<h2>Что факт, что оценка</h2>
+<div class="card">
+<p><b>Факт.</b> Балл даётся за выполненное условие: «пополнение счёта от 10 000 ₽ в первом месяце» — 1 балл, «от 30 000 ₽» — ещё 1, «оплата ЖКУ» — ещё 1. Поэтому в списке личных клиентов один человек стоит 1 балл, а другой 8.</p>
+<p><b>Факт.</b> Ставка своего балла на уровне А6 — 120 ₽, на А9 — 135 ₽. Подтверждено делением фактического начисления на число баллов.</p>
+<p><b>Факт.</b> Без активации — 500 ₽ одной операцией за 45 дней — клиент не даёт баллов вовсе.</p>
+<p><b>Оценка.</b> Доля активации, часы на сделку, контакты на сделку и число доп. условий по классам — из нашего замера, а не из кабинета. Баллы за продукты требуют сверки с витриной: банк их менял. В пояснении к каждому параметру помечено, кто его определяет и что с ним делать.</p>
+</div>
+
+<p class="note" style="margin-top:28px">Считает в браузере, ничего не отправляет. Введённое сохраняется в этом браузере.</p>
+
+<script>
+var CL=['A','B','C','D'];
+var DEF={cls:[[23,4,8,5,1.0],[5,7,15,1,1.6],[0,10,25,0,2.4],[0,12,60,0,6.0]],
+         act:70, spd:10, spdB:24, rate:120, qual:40};
+var GROUPS=[
+ ['Сколько работы','Единственное, чем человек управляет напрямую: сколько сделок он доводит до продукта за месяц.'],
+ ['Что это за клиент','Насколько ценен один доведённый клиент. Баллы за продукт задаёт банк, число доп. условий — то, что можно вытащить из уже приведённого человека.'],
+ ['Доведение до денег','Множители, через которые проходит каждая сделка. Действуют на всё сразу.'],
+ ['Чего это стоит времени','На сумму эти параметры не влияют вовсе. Они определяют, какой ценой она получена и сколько людей придётся обойти.'],
+ ['Цена балла','Задаётся банком по уровню, а уровень получается из баллов всей структуры за месяц.']
+];
+var WHO={bank:['банк','bank'], you:['вы','you'], meas:['замер','meas'], alf:['Альф','alf']};
+var CLNAME=['карта, Госуслуги, траты','кредитка, РКО, регистрация','КАСКО, эквайринг','HR-кандидат до договора'];
+
+var DEALS=[
+ ['Сколько клиентов класса A доведено до оформленного продукта за месяц.',
+  'Вы — это единственная группа параметров, которой узел управляет напрямую. Сколько сделок сделали, столько и стоит.',
+  'Из кабинета: раздел личных клиентов за месяц, число строк по этому типу продукта. Не из своей записной книжки — в кабинете видно только то, что банк зачёл.',
+  'Прямая пропорция: завысили число сделок на пятую часть — завысили выплату на пятую часть. Ошибка ничем не компенсируется. Между оформлением и баллом стоит ещё активация, она учитывается отдельной строкой.'],
+ ['Сколько клиентов класса B доведено до одобренного и открытого продукта за месяц.',
+  'Вы — но с поправкой: окончательное решение принимает банк, и часть поданных заявок отсеивается.',
+  'Из кабинета за месяц. Отдельно стоит записать, сколько заявок было подано: отношение даст вам настоящую долю одобрения.',
+  'Если поставить сюда поданные заявки вместо открытых продуктов, модель завысит результат ровно на долю отказов. Сами отказы спрятаны в строке «контактов на сделку».'],
+ ['Сколько договоров КАСКО и эквайринга заключено за месяц.',
+  'Скорее событие в жизни клиента, чем вы: покупка машины, открытие точки. Вы определяете только то, попал ли такой человек в поле зрения.',
+  'Из кабинета за месяц. Если сейчас ноль, поставьте ожидаемое число — страница сразу покажет, стоит ли вообще заходить в класс.',
+  'Легко переоценить: один удачный месяц с двумя КАСКО не означает двух КАСКО каждый месяц.'],
+ ['Сколько приведённых кандидатов дошло до трудового договора за месяц.',
+  'Вы приводите, банк оформляет. Условие начисления — заключённый договор, а не собеседование и не отклик.',
+  'Условия по этому классу мы не сверяли. Спросите в банке, за что именно и в какой момент начисляется балл, прежде чем ставить сюда число.',
+  'Класс дорогой, поэтому и ошибка дорогая: одна такая сделка весит примерно столько же, сколько семь клиентов класса A.']
+];
+var PTS=[
+ ['Сколько баллов банк даёт за выполненные условия одного клиента класса A.',
+  'Банк, через витрину продуктов и условий. Цифра не вечная: банк её менял и будет менять.',
+  'Из детализации клиента в кабинете: там видны отдельные строки вида «Пополнение счёта от 10 000 ₽ в 1-м месяце — 135 ₽, 1 балл». Сложите строки типичного клиента и поставьте сюда.',
+  'Это не «балл за человека». Если взять число из рекламного материала вместо детализации, модель разойдётся с кабинетом в разы.'],
+ ['Сколько баллов даёт один открытый продукт класса B.',
+  'Банк. По кредитным продуктам и РКО условия устроены иначе, чем по карточным, поэтому проверять надо отдельно.',
+  'Детализация клиента в кабинете по уже прошедшей сделке этого типа.',
+  'Класс редкий, но дорогой: ошибка в баллах за сделку умножается на всё число сделок класса.'],
+ ['Сколько баллов даёт заключённый договор КАСКО или эквайринга.',
+  'Банк и страховая часть продукта. По эквайрингу начисление может зависеть от оборота точки — это стоит уточнить.',
+  'Детализация по прошедшей сделке; своей нет — спросить у того, у кого была.',
+  'Если начисление действительно зависит от оборота, то «25 баллов» окажется средним по очень разным клиентам, и для планирования такое среднее почти бесполезно.'],
+ ['Сколько баллов даёт доведённый до договора HR-кандидат.',
+  'Банк. По витрине это самый дорогой класс, в модели стоит осторожная оценка ниже витринной.',
+  'Требует прямого вопроса в банк. Это самая крупная непроверенная цифра во всей модели.',
+  'Завышение здесь опаснее прочего: класс настолько дорогой, что на нём легко построить план, который не выполнится.']
+];
+var EXTRA=[
+ ['Сколько ещё условий закрывает тот же клиент класса A сверх базового продукта — по баллу за каждое.',
+  'Вы и клиент вместе, уже после сделки. Это звонок «переведите сюда зарплату», «оплатите с этой карты ЖКУ», «пополните счёт до тридцати тысяч».',
+  'Замер: возьмите десять своих клиентов за прошлый месяц, посмотрите в детализации, сколько баллов у каждого, вычтите баллы за сам продукт и усредните.',
+  'Самый дешёвый балл в системе: клиент уже есть, искать никого не надо. Недооценив этот параметр, вы недооцените и то, сколько денег лежит в уже приведённых людях.'],
+ ['Сколько дополнительных условий закрывает клиент класса B сверх открытого продукта.',
+  'Вы и клиент. По РКО это обороты по счёту, по кредитке — первые покупки.',
+  'Замер по своим прошедшим сделкам этого класса.',
+  'Значение небольшое, влияние тоже небольшое. На этот параметр не стоит тратить время, пока не разобрались с классом A.'],
+ ['Дополнительные условия у клиента класса C.',
+  'Вы и клиент. По эквайрингу это обороты точки, по КАСКО — обычно ничего.',
+  'Замер; пока сделок нет, строка честно показывает, что влияния нет.',
+  'Параметр ни на что не влияет, пока в классе ноль сделок, — это видно прямо в таблице.'],
+ ['Дополнительные условия по HR-классу.',
+  'Скорее всего их нет вовсе: человек либо вышел на работу, либо нет.',
+  'Уточнить вместе с условиями самого класса.',
+  'Ставить сюда что-либо до разговора с банком — значит выдумывать.']
+];
+var HOURS=[
+ ['Сколько вашего времени уходит на одну сделку класса A целиком: поиск, разговоры, оформление, доведение.',
+  'Только замер. Ни норматив, ни чужие слова, ни «по ощущениям»: это главный параметр, который превращает деньги в работу.',
+  'Неделю записывать время по каждой сделке. Грубая оценка: разделите фактически отработанные часы месяца на число сделок.',
+  'На сумму не влияет ни на рубль. Зато от него зависит, сколько сделок вообще поместится в месяц, — а это и есть настоящее ограничение узла.'],
+ ['Время на одну сделку класса B, включая работу по заявкам, которые банк не одобрил.',
+  'Замер. Важно включить сюда и отказы: они съедают время, но не дают баллов.',
+  'Записать время по всем поданным заявкам, а потом разделить на число открытых продуктов, а не на число заявок.',
+  'Если считать только по успешным сделкам, класс B будет выглядеть выгоднее, чем он есть.'],
+ ['Время на один договор КАСКО или эквайринга.',
+  'Замер. Цикл длинный и рваный: разговор, ожидание события у клиента, оформление.',
+  'Записывать по календарю, а не по памяти: здесь легко забыть разговоры, которые были месяц назад.',
+  'Недооценка часов делает дорогой класс обманчиво выгодным.'],
+ ['Время на одного HR-кандидата до договора.',
+  'Замер, но замерять пока нечего: класс не отработан.',
+  'Оценить после первых двух-трёх кандидатов.',
+  'Шесть часов — наша оценка. Если она ошибочна, меняется вывод о том, выгоднее ли HR обычных продаж.']
+];
+var CONT=[
+ ['Сколько людей нужно тронуть, чтобы получить одну сделку класса A. Величина, обратная конверсии.',
+  'Замер. Это ваша личная конверсия, она не берётся из чужой статистики.',
+  'Считать за месяц: все разговоры о продукте, включая отказы и «потом», разделить на число сделок.',
+  'На деньги не влияет вовсе. Зато показывает, хватит ли вам круга знакомых: сто двадцать семь контактов в месяц — это весь телефонный список за квартал.'],
+ ['Контактов на одну открытую сделку класса B.',
+  'Замер. Больше, чем в классе A, потому что сюда попадают и отказы банка.',
+  'Все разговоры о кредитных и бизнес-продуктах за месяц, делённые на число открытых продуктов.',
+  'Параметр отвечает за исчерпание круга: чем он выше, тем быстрее заканчиваются люди, которым есть что предложить.'],
+ ['Контактов на один договор класса C.',
+  'Замер. Высокое значение здесь не означает плохой работы: нужен человек с конкретным поводом.',
+  'Записывать все разговоры, где продукт вообще упоминался.',
+  'Десять контактов на сделку означают, что класс нельзя масштабировать усилием — только расширением круга.'],
+ ['Контактов на одного доведённого HR-кандидата.',
+  'Замер, но замерять пока нечего: по этому классу ни одного доведённого кандидата не было.',
+  'Считать по первым кандидатам: все разговоры о работе в банке, делённые на число дошедших до договора.',
+  'Двенадцать контактов — самое высокое значение в модели, и это главный довод против того, чтобы строить план на HR-классе.']
+];
+
+var ALF={
+ deals:['Альф приносит готовый список: кто платит за чужую карту, у кого меняется зарплатный проект. Ваше — разговор и оформление.','Альф размечает, у кого есть ИП или ООО, и не даёт тратить контакт на тех, у кого бизнеса нет.','Альф следит за датами: когда заканчивается полис, когда взята машина, когда открыта точка. Здесь он решает главную беду класса — отсутствие повода.','Альф собирает тех, кто в поиске работы, из каналов занятости и отдаёт карточкой с доводами для разговора.'],
+ pts:'Не трогает: цифру задаёт банк. Альф только показывает её в карточке клиента, чтобы было видно, сколько стоит этот разговор.',
+ extra:'Альф подсказывает второе предложение уже приведённому клиенту и напоминает о нём, пока повод не остыл.',
+ act:'Альф напоминает клиенту потратить 500 ₽ до сорок пятого дня — сам, без вас. Здесь от помощника больше всего толку: параметр — множитель, и действует на каждую сделку сразу.',
+ spd:'Альф ведёт отсчёт шестидесяти дней по каждому клиенту и подталкивает закрыть три группы условий вовремя.',
+ spdB:'Не трогает: величину задаёт банк.',
+ hours:'Альф снимает поиск — самую долгую часть часа. Остаются разговор и оформление.',
+ cont:'Альф отсеивает тех, кому продукт сейчас не нужен: контактов на одну сделку требуется меньше.',
+ rate:'Не трогает напрямую: ставка по уровню. Но уровень складывается из баллов трёх поколений: чем больше делают партнёры с Альфом, тем выше ставка у вас.',
+};
+var P=[];
+function buildParams(){
+  P=[];
+  CL.forEach(function(L,i){
+    P.push({g:0,n:'Сделок · '+L,d:CLNAME[i],who:'you',alf:ALF.deals[i],alfMoves:true,full:DEALS[i],
+      get:function(S){return S.cls[i][0];}, set:function(S,v){S.cls[i][0]=v;}, step:1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:1,n:'Баллов за сделку · '+L,d:'за сам продукт',who:'bank',alf:ALF.pts,full:PTS[i],
+      get:function(S){return S.cls[i][2];}, set:function(S,v){S.cls[i][2]=v;}, step:1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:1,n:'Доп. условий · '+L,d:'сверх продукта, по баллу каждое',who:'you',alf:ALF.extra,alfMoves:true,full:EXTRA[i],
+      get:function(S){return S.cls[i][3];}, set:function(S,v){S.cls[i][3]=v;}, step:1});
+  });
+  P.push({g:2,n:'Активация',d:'доля клиентов, потративших 500 ₽ за 45 дней, %',who:'meas',alf:ALF.act,alfMoves:true,
+    full:['Доля клиентов, которые потратили 500 ₽ одной операцией в течение 45 дней после оформления. Без этого клиент не даёт баллов вовсе — ни одного.',
+          'Порог и срок задаёт банк, саму долю определяете вы: от того, напомнили ли клиенту, зависит, станет он баллами или нулём.',
+          'Замер: разделите число клиентов, у которых в кабинете появились баллы, на число оформленных за тот же месяц продуктов.',
+          'Самый сильный параметр ядра, потому что он множитель, а не слагаемое: действует на каждую сделку каждого класса сразу. В развёрнутой модели он выходит на первое место вообще — через ядро он множит и свои продажи, и оба поколения партнёров.'],
+    get:function(S){return S.act;}, set:function(S,v){S.act=v;}, step:1});
+  P.push({g:2,n:'Доля на скорость',d:'доля клиентов, закрывших три группы за 60 дней, %',who:'meas',alf:ALF.spd,alfMoves:true,
+    full:['Доля клиентов, успевших закрыть три группы условий за 60 дней: за скорость банк доплачивает отдельно.',
+          'Сроки и состав групп — банк. Долю — вы, темпом работы с клиентом в первые два месяца.',
+          'Требует сверки с кабинетом: в модели стоит оценка в десять процентов, взятая по аналогии, а не из выгрузки.',
+          'Наименее проверенный параметр модели. Если доплата за скорость устроена иначе, чем мы предположили, изменится не вся сумма, а примерно её пятнадцатая часть.'],
+    get:function(S){return S.spd;}, set:function(S,v){S.spd=v;}, step:1});
+  P.push({g:2,n:'Баллов за скорость',d:'сколько даёт выполненный разгон',who:'bank',alf:ALF.spdB,
+    full:['Сколько баллов добавляет клиент, уложившийся в срок по трём группам условий.',
+          'Банк. Величина идёт поверх обычных баллов того же клиента.',
+          'Требует сверки. Двадцать четыре балла — наша оценка.',
+          'Работает в паре с предыдущей строкой: влияние у них одинаковое, потому что в формуле они перемножаются. Проверять надо сразу обе или ни одну.'],
+    get:function(S){return S.spdB;}, set:function(S,v){S.spdB=v;}, step:1});
+  CL.forEach(function(L,i){
+    P.push({g:3,n:'Часов на сделку · '+L,d:'вместе с поиском клиента',who:'meas',alf:ALF.hours,alfMoves:true,full:HOURS[i],
+      get:function(S){return S.cls[i][4];}, set:function(S,v){S.cls[i][4]=v;}, step:0.1});
+  });
+  CL.forEach(function(L,i){
+    P.push({g:3,n:'Контактов на сделку · '+L,d:'сколько людей тронуть ради одной сделки',who:'meas',alf:ALF.cont,alfMoves:true,full:CONT[i],
+      get:function(S){return S.cls[i][1];}, set:function(S,v){S.cls[i][1]=v;}, step:1});
+  });
+  P.push({g:4,n:'Ставка своего балла',d:'рублей за балл на текущем уровне',who:'bank',alf:ALF.rate,
+    full:['Сколько рублей банк платит за один ваш личный балл.',
+          'Банк, по уровню. Уровень выбирается раз в месяц по сумме баллов трёх поколений: А6 — 120 ₽ за свой балл, А7 — 125 ₽, А9 — 135 ₽.',
+          'Из условий программы. Проверяется делением фактического начисления на число баллов.',
+          'Ставка применяется ко всему объёму месяца сразу, а не по частям: перешли порог в последний день — весь месяц пересчитался по новой ставке. Поэтому влияние у неё точно такое же, как у активации: обе действуют на всё.'],
+    get:function(S){return S.rate;}, set:function(S,v){S.rate=v;}, step:1});
+}
+
+var S=null, SORTED=[], METRIC='money', OPEN={};
+
+function num(x){return isFinite(x)?x:0;}
+function money(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';}
+function bal(v){return (Math.round(v*10)/10).toLocaleString('ru-RU').replace(/ /g,' ');}
+function whole(v){return Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');}
+function el(id){return document.getElementById(id);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function lc(t){return t.charAt(0).toLowerCase()+t.slice(1);}
+function par(v){var d=v%100,e=v%10,w='параметров';
+  if(d<11||d>14){if(e===1)w='параметр';else if(e>=2&&e<=4)w='параметра';}
+  return v+' '+w;}
+
+function compute(S){
+  var B=0,H=0,C=0,D=0, ac=Math.min(num(S.act),100)/100, sp=Math.min(num(S.spd),100)/100;
+  S.cls.forEach(function(c){
+    B+=num(c[0])*ac*(num(c[2])+num(c[3])+sp*num(S.spdB));
+    H+=num(c[0])*num(c[4]); C+=num(c[0])*num(c[1]); D+=num(c[0]);
+  });
+  var M=B*num(S.rate);
+  return {B:B,H:H,C:C,D:D,M:M,PH:H>0?M/H:0};
+}
+function metricOf(S){
+  var R=compute(S);
+  if(METRIC==='points') return R.B;
+  if(METRIC==='perhour') return R.PH;
+  if(METRIC==='contacts') return R.C;
+  return R.M;
+}
+function fmtMetric(v){
+  if(METRIC==='points') return bal(v)+' Б';
+  if(METRIC==='contacts') return whole(v);
+  return money(v);
+}
+function influence(p){
+  var a=clone(S); p.set(a, num(p.get(S))*0.8); var lo=metricOf(a);
+  var b=clone(S); p.set(b, num(p.get(S))*1.2); var hi=metricOf(b);
+  return Math.abs(hi-lo);
+}
+
+function sortRows(){
+  P.forEach(function(p){ p.inf=influence(p); });
+  var gs=GROUPS.map(function(g,i){
+    var rows=P.filter(function(p){return p.g===i;});
+    rows.sort(function(a,b){return b.inf-a.inf;});
+    var tot=0; rows.forEach(function(r){tot+=r.inf;});
+    return {i:i,rows:rows,tot:tot};
+  });
+  gs.sort(function(a,b){return b.tot-a.tot;});
+  SORTED=gs;
+}
+
+var LBL=['Что это','Кто определяет','Откуда взять число','Почему это важно'];
+function details(p){
+  var h='<div class="in"><dl>';
+  p.full.forEach(function(t,i){ h+='<dt>'+LBL[i]+'</dt><dd>'+t+'</dd>'; });
+  if(p.alf) h+='<dt style="color:var(--alf)">Что берёт на себя Альф</dt><dd>'+p.alf+'</dd>';
+  return h+'</dl></div>';
+}
+
+function drawTable(){
+  var tb=el('tp').querySelector('tbody'); tb.innerHTML='';
+  var mx=0; P.forEach(function(p){ if(p.inf>mx) mx=p.inf; });
+  SORTED.forEach(function(g){
+    var tr=document.createElement('tr'); tr.className='g';
+    tr.innerHTML='<td colspan="3"><span class="gn">'+GROUPS[g.i][0]+'</span><br><span class="gd">'+GROUPS[g.i][1]+'</span></td>'+
+      '<td class="n k" data-gt="'+g.i+'"><b>'+fmtMetric(g.tot)+'</b></td><td class="n" style="color:var(--mute);font-size:12px">вся группа</td>';
+    tb.appendChild(tr);
+    g.rows.forEach(function(p){
+      var id=P.indexOf(p), w=WHO[p.who];
+      var r=document.createElement('tr');
+      r.innerHTML='<td><button class="ex'+(OPEN[id]?' o':'')+'" data-ex="'+id+'"><span class="nm">'+p.n+'</span><span class="sd">'+p.d+'</span></button></td>'+
+        '<td><span class="tag '+w[1]+'">'+w[0]+'</span>'+(p.alf&&p.alfMoves?' <span class="tag alf">Альф</span>':'')+'</td>'+
+        '<td class="n"><input type="number" data-p="'+id+'" step="'+p.step+'" min="0"></td>'+
+        '<td class="n k'+(p.inf<=0?' zero':'')+'" data-inf="'+id+'">'+(p.inf>0?fmtMetric(p.inf):'не влияет')+'</td>'+
+        '<td><div class="sp"><i data-sp="'+id+'" style="width:'+(mx>0?p.inf/mx*100:0)+'%"></i></div></td>';
+      tb.appendChild(r);
+      r.querySelector('input').value=p.get(S);
+      var d=document.createElement('tr'); d.className='dt'; d.setAttribute('data-dt',id);
+      d.style.display=OPEN[id]?'':'none';
+      d.innerHTML='<td colspan="5">'+details(p)+'</td>';
+      tb.appendChild(d);
+    });
+  });
+}
+
+function updateNumbers(){
+  var R=compute(S);
+  el('rMoney').textContent=money(R.M);
+  el('rB').textContent=bal(R.B);
+  el('rH').textContent=bal(R.H);
+  el('rC').textContent=whole(R.C);
+  el('rPH').textContent=money(R.PH);
+  el('rD').textContent=whole(R.D);
+  el('rSub').textContent=bal(R.B)+' Б × '+num(S.rate)+' ₽ · '+whole(R.D)+' сделок · '+bal(R.H)+' ч';
+  var q=el('rQ');
+  if(R.B>=num(S.qual)){q.className='tag ok';q.textContent=bal(R.B)+' Б из '+num(S.qual)+' Б — есть';}
+  else {q.className='tag bad';q.textContent=bal(R.B)+' Б из '+num(S.qual)+' Б — выплата ноль';}
+
+  P.forEach(function(p){ p.inf=influence(p); });
+  var mx=0; P.forEach(function(p){ if(p.inf>mx) mx=p.inf; });
+  P.forEach(function(p,i){
+    var c=document.querySelector('[data-inf="'+i+'"]');
+    if(c){ c.textContent = p.inf>0? fmtMetric(p.inf) : 'не влияет'; c.className='n k'+(p.inf<=0?' zero':''); }
+    var s=document.querySelector('[data-sp="'+i+'"]');
+    if(s) s.style.width=(mx>0?p.inf/mx*100:0)+'%';
+  });
+  SORTED.forEach(function(g){
+    var t=0; g.rows.forEach(function(r){t+=r.inf;}); g.tot=t;
+    var c=document.querySelector('[data-gt="'+g.i+'"]');
+    if(c) c.innerHTML='<b>'+fmtMetric(t)+'</b>';
+  });
+  note(); concl(); save();
+}
+
+function note(){
+  var zero=P.filter(function(p){return p.inf<=0;}).length;
+  var atzero=P.filter(function(p){return num(p.get(S))===0;}).length;
+  var m={money:'деньгах за месяц',points:'баллах',perhour:'рублях за час',contacts:'контактах'}[METRIC];
+  el('pnote').innerHTML='Влияние измерено в '+m+': на столько меняется результат, если качнуть параметр на пятую часть вниз и вверх.'+
+    (zero>0? ' Строк, которые на выбранную величину не влияют вовсе: <b>'+zero+'</b>. Это не лишние параметры — просто они отвечают за другое, переключите величину и они проявятся.' : '')+
+    (atzero>0? ' Отдельно: <b>'+par(atzero)+'</b> стоят на нуле, а нуль качать нечем — пятая часть от нуля тоже нуль. Поставьте в такой параметр хоть что-нибудь, и его влияние сразу проявится. Так и надо смотреть, стоит ли вообще заходить в класс, которым сейчас не занимаются.' : '');
+}
+
+function concl(){
+  var all=P.slice().sort(function(a,b){return b.inf-a.inf;});
+  var top=all.slice(0,3), gTop=SORTED[0];
+  var cnt={bank:0,you:0,meas:0}; P.forEach(function(p){ if(p.inf>0) cnt[p.who]++; });
+  var h='<p><b>Сильнее всего на выбранную величину действуют:</b> '+
+    top.map(function(p){return lc(p.n)+' ('+fmtMetric(p.inf)+')';}).join(', ')+'.</p>';
+  h+='<p>Самая весомая группа — «'+lc(GROUPS[gTop.i][0])+'», '+fmtMetric(gTop.tot)+' суммарного размаха.</p>';
+  h+='<p>Из тех параметров, которые на выбранную величину вообще влияют, <b>'+cnt.bank+'</b> задаёт банк, <b>'+cnt.you+'</b> определяете вы сами, <b>'+cnt.meas+'</b> берутся из замера и потому могут оказаться другими, чем в модели. Последняя группа и есть список того, что стоит проверить первым делом.</p>';
+  if(METRIC==='money'){
+    h+='<p>Активация и ставка банка весят одинаково — и это не совпадение. Оба параметра множители, а не слагаемые: действуют на каждую сделку каждого класса сразу. Разница в том, что ставку задаёт банк и трогать её нельзя, а активация целиком в ваших руках. Выходит, единственный параметр такой же силы, как тариф банка, — это доведение клиента до пятисот рублей.</p>';
+    h+='<p>Вся группа «чего это стоит времени» показывает ноль, и это не ошибка. Часы и контакты не меняют сумму ни на рубль. Они решают другое: сколько этой суммы помещается в месяц. Переключите величину на «рубли за час», и группа поднимется почти на самый верх.</p>';
+  }
+  el('concl').innerHTML=h;
+}
+
+function save(){ try{localStorage.setItem('svoy-core-v2',JSON.stringify({S:S,m:METRIC,o:OPEN}));}catch(e){} }
+function load(){ try{var x=JSON.parse(localStorage.getItem('svoy-core-v2'));
+  if(x&&x.S&&x.S.cls){S=x.S;METRIC=x.m||'money';OPEN=x.o||{};return true;} }catch(e){} return false; }
+function rebuild(){ sortRows(); drawTable(); updateNumbers(); }
+
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.getAttribute && t.getAttribute('data-p')!==null){ P[+t.getAttribute('data-p')].set(S, num(parseFloat(t.value))); updateNumbers(); }
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.getAttribute && t.getAttribute('data-p')!==null) rebuild();
+  if(t.id==='metric'){ METRIC=t.value; rebuild(); }
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest? e.target.closest('[data-ex]') : null;
+  if(!b) return;
+  var id=b.getAttribute('data-ex');
+  OPEN[id]=!OPEN[id];
+  b.className='ex'+(OPEN[id]?' o':'');
+  var d=document.querySelector('[data-dt="'+id+'"]');
+  if(d) d.style.display=OPEN[id]?'':'none';
+  save();
+});
+el('all').onclick=function(){
+  var anyClosed=P.some(function(p,i){return !OPEN[i];});
+  P.forEach(function(p,i){ OPEN[i]=anyClosed; });
+  this.textContent=anyClosed?'Свернуть все пояснения':'Раскрыть все пояснения';
+  drawTable(); updateNumbers();
+};
+el('reset').onclick=function(){ S=clone(DEF); rebuild(); };
+
+if(!load()) S=clone(DEF);
+buildParams();
+el('metric').value=METRIC;
+rebuild();
+</script>
+</div>
+<a class="bkl" id="bk" href="sales-v1.html" rel="nofollow">← Назад</a>
+<style id="bkcss">.bkl{position:fixed;left:12px;bottom:12px;z-index:60;display:none;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.97);color:#16181d;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:0 6px 20px rgba(0,0,0,.2)}.bkl.on{display:inline-flex}.bkl:hover{background:#fff;color:#16181d}@media print{.bkl{display:none!important}}</style>
+<script>(function(){var M={"alf.html": "Модель Альфа", "calc.html": "Калькулятор дохода", "calc2.html": "Модель баллов и денег", "core.html": "Ядро", "cycle.html": "Цикл месяца", "drivers.html": "Драйверы сделок", "four.html": "Четыре модели", "guide.html": "Инструкция", "kp.html": "Предложение", "kp-v1.html": "Предложение v1", "kp-v2.html": "Предложение v2", "ladder.html": "Лестница", "model.html": "Модель узла", "money.html": "Разговор о деньгах", "panel.html": "Двадцать партнёров", "partner.html": "Предложение партнёру", "partners.html": "Панель партнёров", "sales.html": "Продукты и каналы", "sales-v1.html": "Индекс знаний", "sales-v1-text.html": "Исходный текст", "strategy.html": "Стратегия узла", "work.html": "Рабочий инструмент", "voprosy.html": "Вопросы", "index.html": "Первая страница"};
+var b=document.getElementById("bk"); if(!b) return;
+var me=(location.pathname.split("/").pop()||"index.html");
+var r=document.referrer||"", f="";
+try{ if(r && r.indexOf(location.origin)===0){ var p=r.split("#")[0].split("?")[0]; f=decodeURIComponent(p.split("/").pop()||""); if(!f) f="index.html"; } }catch(e){f="";}
+var ok = f && f!==me && M[f];
+if(ok){ b.href=f; b.textContent="← "+M[f]; b.setAttribute("data-h","1"); b.classList.add("on"); }
+else if(me!=="index.html"){ b.href="index.html"; b.textContent="← Первая страница"; b.classList.add("on"); }
+b.addEventListener("click",function(e){ if(b.getAttribute("data-h")&&history.length>1){e.preventDefault();history.back();} });
+})();</script>
+</body></html>
